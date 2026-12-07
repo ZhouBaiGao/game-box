@@ -2,11 +2,21 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.2.9
+- 版本：1.3.0
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
-- 体积约 160 KB（不含 SDK）
+- 体积约 170 KB（不含 SDK）
+- 内置**中文 / English** 一键切换（右上角 `EN` / `中文`，选择记在 localStorage）
 - 1.2.8 起为了可选的全国榜，manifest 声明了 `INTERNET`；**不配置 CFG 时应用不发起任何网络请求**，1.2.7 及更早版本为完全零权限
+
+## 两种形态
+
+| 形态 | 怎么用 | 说明 |
+|---|---|---|
+| **手机版** | 装 `*.apk` | WebView 壳把同一个 `index.html` 装进 APK，无需浏览器 |
+| **电脑版** | 解压 `desktop-*.zip`，双击启动脚本 | 用 Edge / Chrome 以独立窗口打开，窗口居中成卡片；也可直接拖进浏览器 |
+
+代码是同一份：`index.html`。电脑版目录 `desktop/` 只是多了一份启动脚本和说明。
 
 ## 功能
 
@@ -49,16 +59,17 @@
 
 每个版本都有独立的 Release，安装包统一用同一把正式签名密钥重签，可直接覆盖安装。
 
-| 版本 | 说明 | 安装包 |
-|---|---|---|
-| 1.2.9 | 全国榜接通 Supabase，`INTERNET` 权限 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/lewan-gamebox-1.2.9.apk) |
-| 1.2.8 | 本机榜 / 全国榜双页，预置后端配置 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.8/lewan-gamebox-1.2.8.apk) |
-| 1.2.7 | 在线时长实力榜（纯本地、零权限） | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.7/lewan-gamebox-1.2.7.apk) |
-| 1.2.6 | 8+ 适龄提示页，改用正式签名 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.6/lewan-gamebox-1.2.6.apk) |
-| 1.2.5 | 入口重排 + 各棋新手引导 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.5/lewan-gamebox-1.2.5.apk) |
-| 1.2.4 | 重构为「乐玩游戏盒」，加入四个 AI 棋类 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.4/lewan-gamebox-1.2.4.apk) |
-| 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) |
-| 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) |
+| 版本 | 说明 | 手机版 APK | 电脑版 |
+|---|---|---|---|
+| 1.3.0 | 电脑版 + 中英切换（本版） | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/lewan-gamebox-1.3.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/desktop-1.3.0.zip) |
+| 1.2.9 | 全国榜接通 Supabase，`INTERNET` 权限 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/lewan-gamebox-1.2.9.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/desktop-1.2.9.zip) |
+| 1.2.8 | 本机榜 / 全国榜双页，预置后端配置 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.8/lewan-gamebox-1.2.8.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.8/desktop-1.2.8.zip) |
+| 1.2.7 | 在线时长实力榜（纯本地、零权限） | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.7/lewan-gamebox-1.2.7.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.7/desktop-1.2.7.zip) |
+| 1.2.6 | 8+ 适龄提示页，改用正式签名 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.6/lewan-gamebox-1.2.6.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.6/desktop-1.2.6.zip) |
+| 1.2.5 | 入口重排 + 各棋新手引导 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.5/lewan-gamebox-1.2.5.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.5/desktop-1.2.5.zip) |
+| 1.2.4 | 重构为「乐玩游戏盒」，加入四个 AI 棋类 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.4/lewan-gamebox-1.2.4.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.4/desktop-1.2.4.zip) |
+| 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
+| 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
 全部版本的源码快照（每版含从 APK 提取的 `game.html` + 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/all-versions-source.zip)
 

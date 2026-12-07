@@ -313,6 +313,20 @@
 .rk-state { padding: 26px 16px; text-align: center; font-size: 12.5px; color: #b39bab; }
 #localPane.hidden, #cloudPane.hidden { display: none; }
 .rk-badge-me { font-size: 10px; font-weight: 800; color: #fff; background: #d98fb5; border-radius: 6px; padding: 1px 5px; margin-left: 6px; }
+
+/* ---------- 英文排版微调 ---------- */
+body.lang-en .home-head h1{font-size:20px;letter-spacing:0;line-height:1.2}
+body.lang-en .hlinks .pvlink{font-size:12px;padding:6px 8px}
+body.lang-en .rk-stat span{font-size:10px}
+body.lang-en .hero span{font-size:13px}
+
+/* ---------- 电脑版：宽屏居中成窗口 ---------- */
+@media (min-width: 900px) {
+  body { align-items: center; padding: 32px 24px; }
+  .screen { max-width: 520px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9);
+            border-radius: 26px; padding: 18px 20px 22px; box-shadow: 0 26px 70px rgba(150,110,160,.18);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
 </style>
 </head>
 <body>
@@ -337,7 +351,7 @@
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.2.9 · 生效日期 2026 年 12 月 7 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.0 · 生效日期 2026 年 12 月 7 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -363,6 +377,7 @@
   <header class="home-head">
     <h1>乐玩游戏盒</h1>
     <div class="hlinks">
+      <button class="pvlink" id="langBtn">EN</button>
       <button class="pvlink" id="rankOpen">🏆 排行榜</button>
       <button class="pvlink" id="pvOpen">隐私政策</button>
     </div>
@@ -492,6 +507,281 @@
 </div>
 
 <script>
+/* ================= i18n：中英双语 ================= */
+var LANG = 'zh';
+try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
+
+var DICT = {
+  /* 通用 */
+  '乐玩游戏盒': 'LeWan Game Box',
+  '返回': 'Back',
+  '重新开局': 'Restart',
+  '保存': 'Save',
+  '玩家': 'Player',
+
+  /* 适配龄提示 */
+  '适龄提示 8+': 'Age Rating 8+',
+  '休闲益智合集，适合': 'A casual puzzle collection, suitable for',
+  '8 周岁及以上': 'ages 8 and up',
+  '无暴力、恐怖、赌博与付费抽奖内容': 'No violence, horror, gambling or paid loot boxes',
+  '建议单次游戏不超过 1 小时': 'Keep a single session under 1 hour',
+  '依据《网络游戏适龄提示》团体标准标注': 'Labeled per the group standard for age-appropriate game ratings',
+  '我已了解，继续': 'I understand, continue',
+
+  /* 隐私政策 */
+  '隐私政策': 'Privacy Policy',
+  '乐玩游戏盒 · 版本 1.3.0 · 生效日期 2026 年 12 月 7 日': 'LeWan Game Box · v1.3.0 · Effective Dec 7, 2026',
+  '一、我们不收集任何信息': '1. We collect no information',
+  '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
+  '二、应用权限': '2. Permissions',
+  '未申请任何 Android 权限。安装时出现的「未知来源」提示是系统安全机制，与应用权限无关。': 'No Android permissions are requested. The "unknown source" warning at install time is a system safety prompt and has nothing to do with app permissions.',
+  '三、本地数据': '3. Local data',
+  '只在你的设备本地保存两项设置：是否看过新手引导、是否已同意本政策。不上传，卸载即清除。': 'Only two settings are kept on your device: whether tutorials were seen and whether this policy was accepted. Nothing is uploaded; uninstalling clears them.',
+  '四、第三方与共享': '4. Third parties & sharing',
+  '不集成任何统计、广告或第三方 SDK，不存在数据共享、转让或公开披露。': 'No analytics, ads or third-party SDKs are bundled. No data is shared, transferred or disclosed.',
+  '五、儿童隐私与联系': '5. Children & contact',
+  '本应用不收集任何用户信息，适合全年龄使用。如有疑问请联系：待填写联系邮箱。': 'No user information is collected; the app is suitable for all ages. Questions: contact email to be filled in.',
+  '不同意': 'Decline',
+  '同意并继续': 'Agree & continue',
+  '需要同意后才能使用': 'Agreement required',
+  '本应用不收集任何个人信息，隐私政策只是把这一点写清楚。': 'This app collects no personal information — the policy simply states that plainly.',
+  '点击下方按钮可以回到政策原文，重新阅读并同意。': 'Tap the button below to go back to the policy and read it again.',
+  '返回隐私政策': 'Back to policy',
+
+  /* 首页 */
+  '🏆 排行榜': '🏆 Leaderboard',
+  '选一个开始玩': 'Pick one to start',
+  '棋类全部是人机对战；消消乐三档模式，还带连击。': 'All board games are versus AI; the match-3 has three modes plus combos.',
+  '4 款棋类 · 人机对战': '4 board games · vs AI',
+  '棋盘类游戏': 'Board Games',
+  '五子棋 · 井字棋 · 四子棋 · 黑白棋': 'Gomoku · Tic-Tac-Toe · Connect Four · Reversi',
+  '休闲消除': 'Casual match-3',
+  '水果消消乐': 'Fruit Match',
+  '三连消除、连击加分，还能和 AI 抢分': 'Match 3, combo bonuses, and race the AI for points',
+
+  /* 棋盘大厅 */
+  'AI 对战': 'vs AI',
+  '五子棋 · 连五': 'Gomoku · Five in a Row',
+  '15×15 棋盘，先连五子者胜': '15×15 board, first to line up five wins',
+  '井字棋 · 三连': 'Tic-Tac-Toe · Three in a Row',
+  '横竖斜三子成线': 'Three in a row, any direction',
+  '四子棋 · 竖线': 'Connect Four · Vertical',
+  '7×6 落子，四子连线': 'Drop into 7×6 grid, connect four',
+  '黑白棋 · 翻转': 'Reversi · Flip',
+  '夹住对方棋子即可翻转': 'Sandwich opponent pieces to flip them',
+  '点棋子进入，每个游戏第一次进入都会先讲规则': 'Tap a card to enter — each game explains its rules on first visit',
+  '棋类': 'Board Games',
+  '点击棋盘落子，AI 会自动应手；右上角 ↻ 重新开局': 'Tap the board to move; the AI answers automatically. ↻ at top right restarts.',
+
+  /* 引导弹层 */
+  '怎么玩': 'How to play',
+  '知道了，开始玩': 'Got it, start playing',
+  '五子棋 · 怎么玩': 'Gomoku · How to play',
+  '你执黑先行，对阵 AI': 'You play black and move first, against AI',
+  '点击棋盘上任意交叉点落下一颗黑子。': 'Tap any intersection to place a black stone.',
+  '你和 AI 轮流落子，横、竖、斜任意方向先连成 5 颗同色棋子的人获胜。': 'You and the AI alternate; first to line up 5 stones horizontally, vertically or diagonally wins.',
+  'AI 会同时进攻和封堵，注意别让它连成四子。': 'The AI attacks and blocks at the same time — do not let it build four.',
+  '想换一局，点右上角 ⟳。': 'To restart, tap ⟳ at top right.',
+  '井字棋 · 怎么玩': 'Tic-Tac-Toe · How to play',
+  '你执 X 先行，对阵 AI': 'You play X and move first, against AI',
+  '点击 3×3 的任意空格，放下你的 X。': 'Tap any empty cell on the 3×3 grid to place your X.',
+  '横、竖、斜任意方向先连成 3 个相同符号的人获胜。': 'First to line up 3 identical marks in any direction wins.',
+  'AI 不会失误，最好的结果是平局。': 'The AI never slips — a draw is the best you can get.',
+  '点右上角 ⟳ 换一局。': 'Tap ⟳ at top right to play again.',
+  '四子棋 · 怎么玩': 'Connect Four · How to play',
+  '你执红棋，对阵 AI': 'You play red, against AI',
+  '点任意一列，棋子会从顶端落到该列最底部。': 'Tap any column; the disc falls to the lowest empty slot.',
+  '你和 AI 轮流落子，横、竖、斜先连成 4 颗同色棋子者获胜。': 'Alternate turns; first to line up 4 same-colour discs wins.',
+  '注意对方在某一列堆到三颗时的威胁。': 'Watch out when the opponent stacks three in one column.',
+  '黑白棋 · 怎么玩': 'Reversi · How to play',
+  '你执黑棋，对阵 AI': 'You play black, against AI',
+  '白点是可落子的位置，点击即可落子。': 'White dots mark legal moves — tap to place.',
+  '落子必须把对方的棋子「夹」在两个你的棋子之间（横竖斜都算），被夹住的会翻转成你的颜色。': 'Your move must sandwich opponent discs between two of yours (any direction); sandwiched discs flip to your colour.',
+  '无子可落时会自动跳过一回合，双方都无子可落时棋局结束。': 'If you have no legal move the turn passes; when neither side can move, the game ends.',
+  '结束时棋子多的一方获胜，四角是最有价值的位置。': 'Whoever holds more discs wins — the four corners are the most valuable squares.',
+
+  /* 消消乐界面 */
+  '分数': 'Score',
+  '步数': 'Moves',
+  '目标': 'Goal',
+  '连击': 'Combo',
+  '我方': 'You',
+  '剩余步数': 'Moves left',
+  '经典': 'Classic',
+  '休闲': 'Casual',
+  '挑战': 'Challenge',
+  '对战': 'Versus',
+  '给我提示': 'Give me a hint',
+  '重新开始': 'Restart',
+  '滑动或依次点击两个相邻水果交换位置': 'Swipe, or tap two adjacent fruits to swap them',
+  '三个及以上同款水果连成线即可消除': 'Line up three or more identical fruits to clear them',
+  '选择模式': 'Choose a mode',
+  '20 步内拿到目标分就过关': 'Clear the target score within 20 moves',
+  '步数不限，随便玩，分数够了就过关': 'Unlimited moves — clear the target whenever you like',
+  '只有 15 步，冲 900 分': 'Only 15 moves — go for 900 points',
+  '和 AI 抢同一张棋盘，谁先到 800 分谁赢': 'Share one board with the AI; first to 800 points wins',
+  '开始游戏，带我走一步': 'Start — walk me through a move',
+  '知道了': 'Got it',
+  '滑动一颗水果到相邻的格子上；也可以先点一颗，再点它旁边那颗，两颗就会交换': 'Swipe a fruit onto a neighbouring cell, or tap one fruit then a neighbour to swap them',
+  '三个及以上同款水果连成一条横线或竖线，就会一起消除，上面的水果落下来补位': 'Three or more identical fruits in a row or column clear together, and the fruits above fall in',
+  '20 步内达到目标分数即可过关，连击和连锁消除得分更高': 'Reach the target score within 20 moves — combos and chains score more',
+  '这样换完连不成三个，再试试旁边这两颗': 'That swap makes no line — try the fruits next to it',
+  '没有可消除的组合，正在重排…': 'No moves left — reshuffling…',
+  '暂时没有可用的组合': 'No valid combo right now',
+  '试试这两颗水果': 'Try these two fruits',
+  '先看这两颗水果，交换它们就能消除': 'Look at these two — swapping them clears a line',
+  '就是这样！三个同款连成线就消除啦 👍': 'Exactly! Three in a row clears them 👍',
+  '你抢到线了！': 'You got there first!',
+  'AI 抢先达标': 'The AI hit the target first',
+  '过关啦！': 'Level cleared!',
+  '步数用完啦': 'Out of moves',
+  '再来一局': 'Play again',
+  '进入下一关': 'Next level',
+  '人机对战': 'vs AI',
+
+  /* 棋局状态 */
+  '轮到你了（黑棋）': 'Your turn (black)',
+  '轮到你了（X）': 'Your turn (X)',
+  '轮到你了（红棋）': 'Your turn (red)',
+  'AI 思考中…': 'AI thinking…',
+  '你执黑先手，先连成五子的人赢': 'You move first with black — five in a row wins',
+  '你执 X 先手，横竖斜连成三个就赢': 'You move first with X — three in a row wins',
+  '你执红棋，任意一列落下，连成四个就赢': 'You play red — drop into any column, connect four wins',
+  '你执黑棋，抢先落子': 'You play black — make the first move',
+  '你赢了！五子连珠 🎉': 'You win! Five in a row 🎉',
+  'AI 连成五子，你输了': 'The AI lined up five — you lose',
+  '棋盘满了，平局': 'Board full — draw',
+  '你赢了！🎉': 'You win! 🎉',
+  'AI 赢了，再来一局': 'AI wins — try again',
+  '平局': 'Draw',
+  'AI 四子连线，你输了': 'The AI connected four — you lose',
+  '你赢了！四子连线 🎉': 'You win! Four connected 🎉',
+  'AI 无子可下，跳过': 'AI has no move — skipped',
+  '你无子可下，跳过一手': 'No legal move for you — turn skipped',
+  '你赢了！': 'You win! ',
+
+  /* 排行榜 */
+  '在线时长实力榜': 'Playtime Leaderboard',
+  '青铜': 'Bronze',
+  '白银': 'Silver',
+  '黄金': 'Gold',
+  '铂金': 'Platinum',
+  '王者': 'King',
+  '本机榜': 'Local',
+  '全国榜': 'Global',
+  '累计在线': 'Total playtime',
+  '单局最长': 'Longest session',
+  '上榜记录': 'Entries',
+  '本机榜 · 只存在你手机里': 'Local · stored on your device only',
+  '全国榜 · 所有玩家共用（需联网）': 'Global · shared by all players (online)',
+  '正在读取…': 'Loading…',
+  '输入昵称（最多 8 字）': 'Nickname (max 8 chars)',
+  '计时从你点进游戏开始，单局待满 20 秒才上榜；退出应用不计时。': 'Timing starts when you enter a game; a session must last 20 s to be listed. Time outside the app is not counted.',
+  '本机榜完全离线；全国榜在你同意后才会上传“昵称 + 时长 + 游戏名”，不含任何设备标识。': 'The local board is fully offline; the global board uploads nickname + duration + game name only after you agree — never any device identifier.',
+  '还没有上榜记录': 'No entries yet',
+  '点进任意游戏待满 20 秒，退出后就会出现在这里': 'Enter any game for 20 seconds and it will show up here',
+  '读取失败：': 'Load failed: ',
+  '检查网络或 CFG 地址': 'Check the network or the CFG URL',
+  '全国榜还是空的，去玩一局把第一条纪录留下吧': 'The global board is empty — play a round and set the first record',
+  '全国榜还没开启。': 'The global board is not enabled yet.',
+  '它需要一个免费的后端来存大家的成绩，我这边没法替你注册账号，所以留了两行配置：': 'It needs a free backend to store everyone\'s scores. This build ships with two config lines left blank:',
+  '1. 去 supabase.com 注册，新建一个免费项目（Free 计划，0 元）': '1. Sign up at supabase.com and create a free project (Free plan, $0)',
+  '2. 进 SQL Editor，执行：': '2. Open the SQL Editor and run: ',
+  '3. 把 Project URL 和 anon public key 填进': '3. Put the Project URL and anon public key into',
+  '顶部': ' at the top of ',
+  '的两行里，重新打包': ' , then rebuild',
+  '配置好之后，这里就会自动显示全国玩家排行。': 'Once configured, the global ranking appears here automatically.',
+  '你': 'You',
+  '游戏': 'Game',
+  '大厅': 'Lobby',
+  '棋盘大厅': 'Board Lobby',
+  '五子棋': 'Gomoku',
+  '井字棋': 'Tic-Tac-Toe',
+  '四子棋': 'Connect Four',
+  '黑白棋': 'Reversi'
+};
+
+var RULES = [
+  [/^第 (\d+) 关$/, 'Level $1'],
+  [/^连击 (\d+) ×([\d.]+)$/, 'Combo $1 ×$2'],
+  [/^人机对战$/, 'vs AI'],
+  [/^今日 (.+)$/, 'Today $1'],
+  [/^共 (\d+) 条$/, '$1 entries'],
+  [/^(\d+) 小时 (\d+) 分$/, '$1h $2m'],
+  [/^(\d+(?:\.\d+)?) 小时$/, '$1h'],
+  [/^(\d+) 分 (\d+) 秒$/, '$1m $2s'],
+  [/^(\d+(?:\.\d+)?) 分钟$/, '$1 min'],
+  [/^(\d+) 分$/, '$1 pts'],
+  [/^(\d+) 秒$/, '$1s'],
+  [/^目标 (\d+) 分，你和 AI 比谁先到$/, 'First to $1 pts wins'],
+  [/^第 (\d+) 关目标 (\d+) 分，达成！$/, 'Level $1 cleared — target $2 pts!'],
+  [/^距离目标 (\d+) 分还差 (\d+) 分$/, '$2 pts to reach the $1-pt target'],
+  [/^你 (\d+) : (\d+) AI$/, 'You $1 : $2 AI'],
+  [/^AI 赢了 (\d+) : (\d+)$/, 'AI wins $1 : $2'],
+  [/^平局 (\d+) : (\d+)$/, 'Draw $1 : $2'],
+  [/^你赢了！(\d+) : (\d+) 🎉$/, 'You win! $1 : $2 🎉']
+];
+
+function en(zh) {
+  if (zh === null || zh === undefined) return zh;
+  var s = String(zh);
+  var lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0];
+  var core = s.trim();
+  if (!core) return s;
+  var numPrefix = core.match(/^(\d+[.)]\s*)/);
+  if (numPrefix) {
+    var rest = en(core.slice(numPrefix[0].length));
+    if (rest !== core.slice(numPrefix[0].length)) return lead + numPrefix[0] + rest + tail;
+  }
+  if (DICT.hasOwnProperty(core)) return lead + DICT[core] + tail;
+  for (var i = 0; i < RULES.length; i++) {
+    if (RULES[i][0].test(core)) return lead + core.replace(RULES[i][0], RULES[i][1]) + tail;
+  }
+  return s;
+}
+
+/* 动态文本：S(元素, 中文) → 按当前语言写入 */
+function S(el, zh) {
+  if (!el) return;
+  el.textContent = (LANG === 'en') ? en(zh) : zh;
+}
+/* 动态 HTML：翻译标签之间的文字，保留标签 */
+function H(html) {
+  if (LANG !== 'en' || !html) return html;
+  return String(html).split(/(<[^>]*>)/).map(function (part) {
+    return part.charAt(0) === '<' ? part : en(part);
+  }).join('');
+}
+function Hs(el, html) { if (el) el.innerHTML = H(html); }
+
+/* 静态 DOM：把中文原文记在 __zh 上，再按语言替换 */
+function applyStaticLang(root) {
+  if (LANG !== 'en') return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function (node) {
+    var parent = node.parentNode;
+    if (!parent || /^(SCRIPT|STYLE)$/.test(parent.nodeName)) return;
+    var t = node.nodeValue;
+    if (!t || !/[一-龥]/.test(t)) return;
+    node.nodeValue = en(t);
+  });
+}
+
+/* 语言切换：重载页面最稳，静态/动态全按当前语言重建 */
+function setLang(lang) {
+  try { localStorage.setItem('gb_lang_v1', lang); } catch (e) {}
+  LANG = lang;
+  location.reload();
+}
+function bindLangBtn() {
+  var btn = document.getElementById('langBtn');
+  if (!btn) return;
+  btn.textContent = (LANG === 'en') ? '中文' : 'EN';
+  btn.onclick = function () { setLang(LANG === 'en' ? 'zh' : 'en'); };
+}
+
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
 (function () {
   var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewBoard', 'viewRank'];
@@ -615,13 +905,13 @@
   function showGuide(key) {
     var g = GUIDES[key];
     if (!g) return;
-    document.getElementById('bgTitle').textContent = g.title;
-    document.getElementById('bgSub').textContent = g.sub;
+    S(document.getElementById('bgTitle'), g.title);
+    S(document.getElementById('bgSub'), g.sub);
     var body = document.getElementById('bgBody');
     body.innerHTML = '';
     g.steps.forEach(function (st) {
       var pEl = document.createElement('p');
-      pEl.textContent = st[0] + '. ' + st[1];
+      S(pEl, st[0] + '. ' + st[1]);
       pEl.style.margin = '0 0 8px';
       body.appendChild(pEl);
     });
@@ -740,20 +1030,22 @@
     var a = rkLoad();
     var best = a.length ? a[0].s : 0;
     var total = rkTotal() + counter.total;
-    document.getElementById('rkTier').textContent = tierOf(best);
-    document.getElementById('rkTotal').textContent = fmtShort(total);
-    document.getElementById('rkBest').textContent = fmtShort(best);
+    S(document.getElementById('rkTier'), tierOf(best));
+    S(document.getElementById('rkTotal'), fmtShort(total));
+    S(document.getElementById('rkBest'), fmtShort(best));
     document.getElementById('rkCnt').textContent = a.length;
-    document.getElementById('rkNick').value = rkNick();
+    var nickEl = document.getElementById('rkNick');
+    nickEl.value = (LANG === 'en') ? en(rkNick()) : rkNick();
+    nickEl.placeholder = (LANG === 'en') ? en('输入昵称（最多 8 字）') : '输入昵称（最多 8 字）';
 
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var todaySec = a.filter(function (r) { return r.t >= today.getTime(); })
                     .reduce(function (x, r) { return x + r.s; }, 0);
-    document.getElementById('rkToday').textContent = '今日 ' + fmt(todaySec);
+    S(document.getElementById('rkToday').textContent, '今日 ' + fmt(todaySec));
 
     var box = document.getElementById('rkList');
     if (!a.length) {
-      box.innerHTML = '<div class="rk-empty">还没有上榜记录<br>点进任意游戏待满 20 秒，退出后就会出现在这里</div>';
+      Hs(box.innerHTML, '<div class="rk-empty">还没有上榜记录<br>点进任意游戏待满 20 秒，退出后就会出现在这里</div>');
       return;
     }
     box.innerHTML = '';
@@ -852,27 +1144,26 @@
     var cnt = document.getElementById('cloudCount');
     if (!cloudReady()) {
       cnt.textContent = '';
-      box.innerHTML =
-        '<div class="rk-setup"><b>全国榜还没开启。</b><br>' +
+      box.innerHTML = H('<div class="rk-setup"><b>全国榜还没开启。</b><br>' +
         '它需要一个免费的后端来存大家的成绩，我这边没法替你注册账号，所以留了两行配置：<br><br>' +
         '1. 去 supabase.com 注册，新建一个免费项目（Free 计划，0 元）<br>' +
         '2. 进 SQL Editor，执行：<code>create table scores (id bigserial primary key, nick text, sec int, game text, created_at timestamptz default now());</code><br>' +
         '3. 把 Project URL 和 anon public key 填进 <code>index.html</code> 顶部 <code>CFG</code> 的两行里，重新打包<br>' +
-        '配置好之后，这里就会自动显示全国玩家排行。</div>';
+        '配置好之后，这里就会自动显示全国玩家排行。</div>');
       return;
     }
     if (cloudErr) {
       cnt.textContent = '';
-      box.innerHTML = '<div class="rk-state">读取失败：' + cloudErr + '<br>检查网络或 CFG 地址</div>';
+      Hs(box.innerHTML, '<div class="rk-state">读取失败：' + cloudErr + '<br>检查网络或 CFG 地址</div>');
       return;
     }
     if (!cloudRows) { box.innerHTML = '<div class="rk-state">正在读取…</div>'; return; }
     if (!cloudRows.length) {
       cnt.textContent = '';
-      box.innerHTML = '<div class="rk-state">全国榜还是空的，去玩一局把第一条纪录留下吧</div>';
+      Hs(box.innerHTML, '<div class="rk-state">全国榜还是空的，去玩一局把第一条纪录留下吧</div>');
       return;
     }
-    cnt.textContent = '共 ' + cloudRows.length + ' 条';
+    S(cnt, '共 ' + cloudRows.length + ' 条');
     var me = rkNick();
     box.innerHTML = '';
     cloudRows.slice(0, 20).forEach(function (r, i) {
@@ -880,11 +1171,11 @@
       var isMe = (r.nick === me) && (r.sec === Math.round(counter.lastPushed || -1));
       row.className = 'rk-row' + (isMe ? ' me' : '');
       var medal = ['🥇', '🥈', '🥉'][i] || (i + 1);
-      row.innerHTML =
+      row.innerHTML = H(
         '<span class="rk-no' + (i < 3 ? ' top' : '') + '">' + medal + '</span>' +
         '<span class="rk-name">' + String(r.nick || '玩家').replace(/[<&>]/g, '') + (isMe ? '<span class="rk-badge-me">你</span>' : '') +
         '<small>' + (r.game || '游戏') + '</small></span>' +
-        '<span class="rk-time">' + fmt(Number(r.sec) || 0) + '</span>';
+        '<span class="rk-time">' + fmt(Number(r.sec) || 0) + '</span>');
       box.appendChild(row);
     });
   }
@@ -1295,26 +1586,26 @@
   function refreshHUD() {
     scoreEl.textContent = score;
     if (mode === 'vs') {
-      lab1.textContent = '我方';
+      S(lab1, '我方');
       lab2.textContent = 'AI';
       movesEl.textContent = aiScore;
-      lab4.textContent = '连击';
+      S(lab4, '连击');
     } else {
-      lab1.textContent = '分数';
-      lab2.textContent = '剩余步数';
+      S(lab1, '分数');
+      S(lab2, '剩余步数');
       movesEl.textContent = MODES[mode].infinite ? '∞' : moves;
-      lab4.textContent = '连击';
+      S(lab4, '连击');
     }
     goalEl.textContent = goal;
     streakEl.textContent = streak;
-    levelEl.textContent = mode === 'vs' ? '人机对战' : ('第 ' + level + ' 关');
+    S(levelEl, mode === 'vs' ? '人机对战' : ('第 ' + level + ' 关'));
     var pct = Math.min(100, (score / goal) * 100);
     barEl.style.width = pct + '%';
   }
 
   var comboTimer = null;
   function showCombo(n) {
-    comboEl.textContent = '连击 ' + n + ' ×' + (1 + Math.min(Math.max(n - 1, 0), 9) * 0.1).toFixed(1);
+    S(comboEl, '连击 ' + n + ' ×' + (1 + Math.min(Math.max(n - 1, 0), 9) * 0.1).toFixed(1));
     comboEl.classList.remove('show');
     void comboEl.offsetWidth;
     comboEl.classList.add('show');
@@ -1326,7 +1617,7 @@
   function showToast(text) {
     var el = document.createElement('div');
     el.className = 'toast show';
-    el.textContent = text;
+    S(el, text);
     document.querySelector('.stage').appendChild(el);
     void el.offsetWidth;
     setTimeout(function () {
@@ -1339,7 +1630,7 @@
   function buildModePanel() {
     modeEl.innerHTML = '';
     var title = document.createElement('h2');
-    title.textContent = '选择模式';
+    S(title, '选择模式');
     var steps = document.createElement('div');
     steps.className = 'steps';
     Object.keys(MODES).forEach(function (key) {
@@ -1347,15 +1638,15 @@
       var row = document.createElement('div');
       row.className = 'step mode-row' + (key === mode ? ' active' : '');
       var b = document.createElement('b');
-      b.textContent = M.name;
+      S(b, M.name);
       var sp = document.createElement('span');
-      sp.textContent = M.desc;
+      S(sp, M.desc);
       row.appendChild(b); row.appendChild(sp);
       row.addEventListener('click', function () { switchMode(key); });
       steps.appendChild(row);
     });
     var btn = document.createElement('button');
-    btn.textContent = '返回';
+    S(btn, '返回');
     btn.addEventListener('click', function () { modeEl.classList.add('hidden'); over = false; });
     modeEl.appendChild(title);
     modeEl.appendChild(steps);
@@ -1367,7 +1658,7 @@
     stopAI();
     guiding = false; guideTarget = null;
     mode = key;
-    modeBtn.textContent = MODES[mode].name;
+    S(modeBtn, MODES[mode].name);
     modeEl.classList.add('hidden');
     over = false;
     await restart();
@@ -1386,7 +1677,7 @@
   function buildGuide(firstVisit) {
     guideEl.innerHTML = '';
     var title = document.createElement('h2');
-    title.textContent = '怎么玩';
+    S(title, '怎么玩');
     var steps = document.createElement('div');
     steps.className = 'steps';
     [['👆', '滑动一颗水果到相邻的格子上；也可以先点一颗，再点它旁边那颗，两颗就会交换'],
@@ -1396,12 +1687,12 @@
       var row = document.createElement('div');
       row.className = 'step';
       var b = document.createElement('b'); b.textContent = item[0];
-      var sp = document.createElement('span'); sp.textContent = item[1];
+      var sp = document.createElement('span'); S(sp, item[1]);
       row.appendChild(b); row.appendChild(sp);
       steps.appendChild(row);
     });
     var btn = document.createElement('button');
-    btn.textContent = firstVisit ? '开始游戏，带我走一步' : '知道了';
+    S(btn, firstVisit ? '开始游戏，带我走一步' : '知道了');
     btn.addEventListener('click', function () {
       guideEl.classList.add('hidden');
       over = false;
@@ -1465,17 +1756,17 @@
 
     if (mode === 'vs') {
       emoji.textContent = win ? '🏆' : '🤖';
-      title.textContent = win ? '你抢到线了！' : 'AI 抢先达标';
+      S(title, win ? '你抢到线了！' : 'AI 抢先达标');
       big.textContent = score + ' : ' + aiScore;
-      desc.textContent = '目标 ' + goal + ' 分，你和 AI 比谁先到';
-      btn.textContent = '再来一局';
+      S(desc, '目标 ' + goal + ' 分，你和 AI 比谁先到');
+      S(btn, '再来一局');
       btn.addEventListener('click', function () { restart(); });
     } else {
       emoji.textContent = win ? '🎉' : '🥲';
-      title.textContent = win ? '过关啦！' : '步数用完啦';
-      big.textContent = score + ' 分';
-      desc.textContent = win ? ('第 ' + level + ' 关目标 ' + goal + ' 分，达成！') : ('距离目标 ' + goal + ' 分还差 ' + Math.max(0, goal - score) + ' 分');
-      btn.textContent = win ? '进入下一关' : '再来一局';
+      S(title, win ? '过关啦！' : '步数用完啦');
+      S(big, score + ' 分');
+      S(desc, win ? ('第 ' + level + ' 关目标 ' + goal + ' 分，达成！') : ('距离目标 ' + goal + ' 分还差 ' + Math.max(0, goal - score) + ' 分'));
+      S(btn, win ? '进入下一关' : '再来一局');
       btn.addEventListener('click', function () { if (win) nextLevel(); else restart(); });
     }
 
@@ -1673,7 +1964,7 @@
 
   /* ---------- 启动 ---------- */
   async function start() {
-    modeBtn.textContent = MODES[mode].name;
+    S(modeBtn, MODES[mode].name);
     buildBg();
     layout();
     await fillBoard(false);
@@ -1827,7 +2118,7 @@
       if (!mv) { busy = false; return; }
       if (place(mv[0], mv[1], ai)) { busy = false; return; }
       busy = false;
-      status.textContent = '轮到你了（黑棋）';
+      S(status, '轮到你了（黑棋）');
     }
 
     grid.addEventListener('click', function (e) {
@@ -1837,11 +2128,11 @@
       if (board[r][c]) return;
       if (place(r, c, human)) return;
       busy = true;
-      status.textContent = 'AI 思考中…';
+      S(status, 'AI 思考中…');
       timer = setTimeout(aiTurn, 360);
     });
 
-    status.textContent = '你执黑先手，先连成五子的人赢';
+    S(status, '你执黑先手，先连成五子的人赢');
     setCleanup(function () { if (timer) clearTimeout(timer); });
   }
 
@@ -1902,7 +2193,7 @@
       if (w === human) { over = true; status.textContent = '你赢了！🎉'; }
       else if (w === ai) { over = true; status.textContent = 'AI 赢了，再来一局'; }
       else if (w === 'draw') { over = true; status.textContent = '平局'; }
-      else status.textContent = '轮到你了（X）';
+      else S(status, '轮到你了（X）');
     }
 
     grid.addEventListener('click', function (e) {
@@ -1914,11 +2205,11 @@
       check();
       if (over) return;
       busy = true;
-      status.textContent = 'AI 思考中…';
+      S(status, 'AI 思考中…');
       timer = setTimeout(function () { aiMove(); busy = false; }, 320);
     });
 
-    status.textContent = '你执 X 先手，横竖斜连成三个就赢';
+    S(status, '你执 X 先手，横竖斜连成三个就赢');
     setCleanup(function () { if (timer) clearTimeout(timer); });
   }
 
@@ -2021,7 +2312,7 @@
       b[row][pick] = ai;
       paint(row, pick, 'yellow');
       if (winAt(row, pick, ai)) { over = true; status.textContent = 'AI 四子连线，你输了'; return; }
-      status.textContent = '轮到你了（红棋）';
+      S(status, '轮到你了（红棋）');
     }
 
     function paint(r, c, cls) {
@@ -2039,11 +2330,11 @@
       paint(r, c, 'red');
       if (winAt(r, c, human)) { over = true; status.textContent = '你赢了！四子连线 🎉'; return; }
       busy = true;
-      status.textContent = 'AI 思考中…';
+      S(status, 'AI 思考中…');
       timer = setTimeout(function () { aiMove(); busy = false; }, 400);
     });
 
-    status.textContent = '你执红棋，任意一列落下，连成四个就赢';
+    S(status, '你执红棋，任意一列落下，连成四个就赢');
     setCleanup(function () { if (timer) clearTimeout(timer); });
   }
 
@@ -2103,7 +2394,7 @@
       }
       var cnt1 = 0, cnt2 = 0;
       for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) { if (b[r2][c2] === 1) cnt1++; else if (b[r2][c2] === 2) cnt2++; }
-      status.textContent = '你 ' + cnt1 + ' : ' + cnt2 + ' AI';
+      S(status, '你 ' + cnt1 + ' : ' + cnt2 + ' AI');
       return { c1: cnt1, c2: cnt2 };
     }
 
@@ -2119,7 +2410,7 @@
       var moves = legalMoves(ai);
       if (!moves.length) {
         if (!legalMoves(human).length) { over = true; endGame(); return; }
-        status.textContent = 'AI 无子可下，跳过';
+        S(status, 'AI 无子可下，跳过');
         busy = false;
         paintAll();
         return;
@@ -2139,14 +2430,14 @@
       if (!legalMoves(human).length && !legalMoves(ai).length) { over = true; endGame(); return; }
       busy = false;
       if (!legalMoves(human).length) { status.textContent = '你无子可下，跳过一手'; timer = setTimeout(aiMove, 500); busy = true; return; }
-      status.textContent = '轮到你了（黑棋）';
+      S(status, '轮到你了（黑棋）');
     }
 
     function endGame() {
       var c1 = 0, c2 = 0;
       for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) { if (b[r][c] === 1) c1++; else if (b[r][c] === 2) c2++; }
       over = true;
-      status.textContent = c1 > c2 ? ('你赢了！' + c1 + ' : ' + c2 + ' 🎉') : (c1 < c2 ? ('AI 赢了 ' + c1 + ' : ' + c2) : ('平局 ' + c1 + ' : ' + c2));
+      S(status, c1 > c2 ? ('你赢了！' + c1 + ' : ' + c2 + ' 🎉') : (c1 < c2 ? ('AI 赢了 ' + c1 + ' : ' + c2) : ('平局 ' + c1 + ' : ' + c2)));
     }
 
     grid.addEventListener('click', function (e) {
@@ -2157,12 +2448,12 @@
       paintAll();
       if (!legalMoves(ai).length && !legalMoves(human).length) { endGame(); return; }
       busy = true;
-      status.textContent = 'AI 思考中…';
+      S(status, 'AI 思考中…');
       timer = setTimeout(aiMove, 420);
     });
 
     paintAll();
-    status.textContent = '你执黑棋，抢先落子';
+    S(status, '你执黑棋，抢先落子');
     setCleanup(function () { if (timer) clearTimeout(timer); });
   }
 
@@ -2177,7 +2468,7 @@
     var def = GAMES[key];
     if (!def) return;
     runCleanup();
-    document.getElementById('bTitle').textContent = def.title;
+    S(document.getElementById('bTitle'), def.title);
     var stage = document.getElementById('bstage');
     var status = document.getElementById('bstatus');
     stage.innerHTML = '';
@@ -2187,6 +2478,10 @@
   window.__boardCleanup = runCleanup;
 })();
 
+
+/* ---- 语言初始化 ---- */
+try { if (LANG === 'en') document.body.classList.add('lang-en'); applyStaticLang(document.body); } catch (e) {}
+try { bindLangBtn(); } catch (e) {}
 </script>
 </body>
 </html>
