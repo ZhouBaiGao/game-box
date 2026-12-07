@@ -1,0 +1,20 @@
+# 构建产物
+dist/
+*.apk
+*.aab
+*.idsig
+build/
+*.class
+*.dex
+
+# 签名文件，切勿提交
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
+*.log
