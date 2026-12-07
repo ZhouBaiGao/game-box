@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.0
+- 版本：1.3.1
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -25,7 +25,7 @@
 1. 引擎风开场页（灰底 Logo，约 2 秒）
 2. 8+ 适龄提示（每次启动都显示，约 3.6 秒自动关闭，也可手动点掉）
 3. 隐私政策弹窗（首次启动弹出，点“同意”后写入 `localStorage`，之后不再弹）
-4. 二选一入口：**棋盘类游戏** / **水果消消乐**
+4. 三选一入口：**棋盘类游戏** / **水果消消乐** / **水管工贪吃蛇**
 5. 进入具体游戏，每个游戏首次进入有一次新手引导
 
 **在线时长实力榜（本机榜 + 可选的全国榜）**
@@ -46,6 +46,17 @@
 | 四子棋 | Negamax + Alpha-Beta 剪枝，默认 5 层 |
 | 黑白棋 | 翻转规则 + 角位/边位权重评估 |
 
+**水管工贪吃蛇**（1.3.1 新增）
+
+- 18×18 棋盘，吃蘑菇 +10、吃金色星星 +30，每吃 4 个食物加速一档
+- 撞四边水管或咬到自己即结束，最高分记在本地
+- 电脑：方向键 / WASD 转向，空格暂停；手机：滑动屏幕或点虚拟方向键
+
+**出 bug 导出游戏日志**（1.3.1 新增）
+
+- 首页右上角 🐞，自动记录启动环境（版本、语言、机型、屏幕、本地设置）、页面切换、排行榜上报、全国榜失败、贪吃蛇结束，外加控制台报错、未捕获异常、前后台切换
+- 一键**复制**或**下载 .txt**，遇到闪退 / 卡住 / 分数异常直接把这段发出来
+
 **水果消消乐**
 
 - 8×8 棋盘、6 种水果，交换相邻方块，三连（含**斜向**）消除，级联下落、死局自动重排
@@ -61,7 +72,8 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
-| 1.3.0 | 电脑版 + 中英切换（本版） | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/lewan-gamebox-1.3.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/desktop-1.3.0.zip) |
+| 1.3.1 | 水管工贪吃蛇 + 出 bug 导出游戏日志 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/lewan-gamebox-1.3.1.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/desktop-1.3.1.zip) |
+| 1.3.0 | 电脑版 + 中英切换 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/lewan-gamebox-1.3.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/desktop-1.3.0.zip) |
 | 1.2.9 | 全国榜接通 Supabase，`INTERNET` 权限 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/lewan-gamebox-1.2.9.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/desktop-1.2.9.zip) |
 | 1.2.8 | 本机榜 / 全国榜双页，预置后端配置 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.8/lewan-gamebox-1.2.8.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.8/desktop-1.2.8.zip) |
 | 1.2.7 | 在线时长实力榜（纯本地、零权限） | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.7/lewan-gamebox-1.2.7.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.7/desktop-1.2.7.zip) |
