@@ -45,6 +45,23 @@
 - 提示、重新开始、音效开关
 - 开局生成时禁止出现预成型的斜向三连
 
+## 历史版本下载
+
+每个版本都有独立的 Release，安装包统一用同一把正式签名密钥重签，可直接覆盖安装。
+
+| 版本 | 说明 | 安装包 |
+|---|---|---|
+| 1.2.9 | 全国榜接通 Supabase，`INTERNET` 权限 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/lewan-gamebox-1.2.9.apk) |
+| 1.2.8 | 本机榜 / 全国榜双页，预置后端配置 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.8/lewan-gamebox-1.2.8.apk) |
+| 1.2.7 | 在线时长实力榜（纯本地、零权限） | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.7/lewan-gamebox-1.2.7.apk) |
+| 1.2.6 | 8+ 适龄提示页，改用正式签名 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.6/lewan-gamebox-1.2.6.apk) |
+| 1.2.5 | 入口重排 + 各棋新手引导 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.5/lewan-gamebox-1.2.5.apk) |
+| 1.2.4 | 重构为「乐玩游戏盒」，加入四个 AI 棋类 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.4/lewan-gamebox-1.2.4.apk) |
+| 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) |
+| 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) |
+
+全部版本的源码快照（每版含从 APK 提取的 `game.html` + 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/all-versions-source.zip)
+
 ## 目录结构
 
 ```
