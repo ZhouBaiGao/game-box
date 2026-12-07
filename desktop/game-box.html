@@ -2994,6 +2994,7 @@ window.GBLOG = GBLOG;
   }
 
   window.__snakeStart = function () {
+    if (alive) { layout(); draw(); return; }   // 已经在玩就别重置
     reset();
   };
   window.__snakePause = function () { stop(); if (alive) paused = true; };
