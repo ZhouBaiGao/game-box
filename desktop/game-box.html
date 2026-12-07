@@ -195,6 +195,8 @@
 .g3 { background: linear-gradient(150deg, #ffe0ea, #ffc0d4); }
 .g4 { background: linear-gradient(150deg, #e2f6e6, #bbe9c8); }
 .g5 { background: linear-gradient(150deg, #f1e3ff, #dcc5ff); }
+.g6 { background: linear-gradient(150deg, #fff3d6, #ffe0a3); }
+.g7 { background: linear-gradient(150deg, #ffe3e6, #ffc2c9); }
 
 /* ================= 隐私政策弹窗 ================= */
 .pv { position: fixed; inset: 0; z-index: 120; background: rgba(48,34,50,.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
@@ -358,6 +360,17 @@ body.lang-en .hero span{font-size:13px}
 .snk-pad [data-dir="right"] { grid-column: 3; grid-row: 2; }
 @media (min-width: 900px) { .snk-pad { display: none; } }
 
+/* ---------- 水管工 ---------- */
+#plCanvas { display: block; width: 100%; height: auto; border-radius: 16px; background: #8fd3ff; touch-action: none;
+            box-shadow: 0 10px 26px rgba(90,120,160,.24), inset 0 0 0 1px rgba(255,255,255,.9); }
+#plOver.hidden { display: none; }
+.pl-pad { margin: 12px auto 4px; display: flex; gap: 10px; justify-content: center; }
+.pl-pad button { width: 76px; height: 54px; border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.82);
+                 border-radius: 14px; font-size: 16px; color: #5c6b7a; font-weight: 800;
+                 box-shadow: 0 6px 14px rgba(120,150,180,.2); }
+.pl-pad button:active, .pl-pad button.on { transform: scale(.96); background: rgba(255,255,255,.96); }
+@media (min-width: 900px) { .pl-pad { display: none; } }
+
 /* ---------- 游戏日志 ---------- */
 .bug-pre { max-height: 42vh; overflow: auto; background: rgba(255,255,255,.75); border-radius: 14px;
            padding: 10px 12px; margin: 8px 0; font-family: ui-monospace, Menlo, Consolas, monospace;
@@ -389,7 +402,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.1 · 生效日期 2026 年 12 月 7 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.2 · 生效日期 2026 年 12 月 7 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -440,9 +453,15 @@ body.lang-en .hero span{font-size:13px}
     </div>
     <div class="card g6 big" data-flow="snake">
       <span class="badge">街机 · 手机电脑都能玩</span>
+      <span class="cover">🐍</span>
+      <span class="name">贪吃蛇</span>
+      <span class="desc">吃苹果变长，撞墙撞自己就结束</span>
+    </div>
+    <div class="card g7 big" data-flow="plumber">
+      <span class="badge">横版闯关 · 手机电脑都能玩</span>
       <span class="cover">🍄</span>
-      <span class="name">水管工贪吃蛇</span>
-      <span class="desc">吃蘑菇变长，撞墙撞自己就结束</span>
+      <span class="name">水管工</span>
+      <span class="desc">跳过水管、踩扁小怪，跑到终点旗</span>
     </div>
   </div>
 </div>
@@ -528,7 +547,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="viewSnake" class="screen">
   <div class="bhead">
     <button class="back" id="snakeBack" aria-label="返回">‹</button>
-    <h2>水管工贪吃蛇 <small id="snakeBest">最高 0</small></h2>
+    <h2>贪吃蛇 <small id="snakeBest">最高 0</small></h2>
     <button class="back" id="snakePause" aria-label="暂停">⏸</button>
   </div>
   <div class="snk-hud">
@@ -539,7 +558,7 @@ body.lang-en .hero span{font-size:13px}
     <canvas id="snakeCanvas"></canvas>
     <div id="snakeOver" class="snk-over hidden">
       <div class="snk-over-t">点击开始</div>
-      <div class="snk-over-s">吃到蘑菇变长，四边撞死</div>
+      <div class="snk-over-s">吃苹果变长，四边撞死</div>
       <button id="snakeAgain" class="primary">再玩一次</button>
     </div>
   </div>
@@ -550,6 +569,33 @@ body.lang-en .hero span{font-size:13px}
     <button data-dir="right">▶</button>
   </div>
   <div class="bhint">电脑用方向键 / WASD，空格暂停；手机滑动屏幕或点下面四个方向键</div>
+</div>
+
+<div id="viewPlumber" class="screen">
+  <div class="bhead">
+    <button class="back" id="plumberBack" aria-label="返回">‹</button>
+    <h2>水管工 <small id="plBest">最高 0</small></h2>
+    <button class="back" id="plPause" aria-label="暂停">⏸</button>
+  </div>
+  <div class="snk-hud">
+    <div class="snk-item"><span class="label">分数</span><span class="value" id="plScore">0</span></div>
+    <div class="snk-item"><span class="label">金币</span><span class="value" id="plCoin">0</span></div>
+    <div class="snk-item"><span class="label">生命</span><span class="value" id="plLife">3</span></div>
+  </div>
+  <div class="snk-stage">
+    <canvas id="plCanvas"></canvas>
+    <div id="plOver" class="snk-over hidden">
+      <div class="snk-over-t">点击开始</div>
+      <div class="snk-over-s">跳过水管，踩扁小怪，跑到终点旗</div>
+      <button id="plAgain" class="primary">开始玩</button>
+    </div>
+  </div>
+  <div class="pl-pad" id="plPad">
+    <button data-act="left" aria-label="左">◀</button>
+    <button data-act="jump" aria-label="跳">跳</button>
+    <button data-act="right" aria-label="右">▶</button>
+  </div>
+  <div class="bhint">电脑：← → 移动，空格 / ↑ 跳；手机：点下面三个键</div>
 </div>
 
 <div id="viewBoard" class="screen">
@@ -596,7 +642,7 @@ body.lang-en .hero span{font-size:13px}
 
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.3.1';
+window.GB_VERSION = '1.3.2';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -619,7 +665,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.1 · 生效日期 2026 年 12 月 7 日': 'LeWan Game Box · v1.3.1 · Effective Dec 7, 2026',
+  '乐玩游戏盒 · 版本 1.3.2 · 生效日期 2026 年 12 月 7 日': 'LeWan Game Box · v1.3.2 · Effective Dec 7, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -660,9 +706,9 @@ var DICT = {
   '复制日志': 'Copy log',
   '下载 .txt': 'Download .txt',
   '关闭': 'Close',
-  '水管工贪吃蛇': 'Plumber Snake',
+  '贪吃蛇': 'Snake',
   '街机 · 手机电脑都能玩': 'Arcade · phone & desktop',
-  '吃蘑菇变长，撞墙撞自己就结束': 'Eat mushrooms to grow — walls and your own tail end the run',
+  '吃苹果变长，撞墙撞自己就结束': 'Eat apples to grow — walls and your own tail end the run',
   '长度': 'Length',
   '最高 ': 'Best ',
   '最高 0': 'Best 0',
@@ -671,15 +717,32 @@ var DICT = {
   '已暂停': 'Paused',
   '点一下继续': 'Tap to resume',
   '点击开始': 'Tap to start',
-  '吃到蘑菇变长，四边撞死': 'Mushrooms make you longer — the four edges kill',
+  '吃苹果变长，四边撞死': 'Apples make you longer — the four edges kill',
   '再玩一次': 'Play again',
   '电脑用方向键 / WASD，空格暂停；手机滑动屏幕或点下面四个方向键': 'Desktop: arrow keys / WASD, space to pause. Phone: swipe, or tap the d-pad.',
-  '水管工贪吃蛇 · 怎么玩': 'Plumber Snake · How to play',
-  '吃蘑菇变长，别撞墙也别咬自己': 'Eat mushrooms to grow — avoid the walls and your own tail',
+  '贪吃蛇 · 怎么玩': 'Snake · How to play',
+  '吃苹果变长，别撞墙也别咬自己': "Eat apples to grow — don't hit walls or yourself",
   '用方向键 / WASD（电脑）或滑动屏幕、点方向键（手机）控制小蛇。': 'Steer with arrow keys / WASD (desktop), or swipe / d-pad (phone).',
-  '吃到蘑菇 +10 分，吃到金色星星 +30 分，身体会变长。': 'A mushroom is +10, a golden star +30 — and you grow each time.',
-  '撞到四边水管或自己的身体，本局就结束。': 'Hit the pipe edge or your own body and the run ends.',
-  '每吃 4 个食物速度会加快一点，暂停按空格或右上角。': 'Every 4 pickups speeds it up; press space or the pause button to stop.',
+  '吃到苹果 +10 分，身体变长一节。': 'An apple is +10 — and you grow one segment.',
+  '撞到四边墙或自己的身体，本局就结束。': 'Hit the wall or your own body and the run ends.',
+  '每吃 4 个苹果速度会加快一点，暂停按空格或右上角。': 'Every 4 apples speed it up; press space or the pause button to stop.',
+  '水管工': 'Plumber',
+  '横版闯关 · 手机电脑都能玩': 'Side-scroller · phone & desktop',
+  '跳过水管、踩扁小怪，跑到终点旗': 'Jump pipes, stomp critters, reach the flag',
+  '水管工 · 怎么玩': 'Plumber · How to play',
+  '横版闯关，跑到右边的终点旗': 'Side-scrolling run — reach the flag on the right',
+  '金币': 'Coins',
+  '生命': 'Lives',
+  '跳': 'Jump',
+  '电脑：← → 移动，空格 / ↑ 跳；手机：点下面三个键': 'Desktop: ← → to move, space / ↑ to jump. Phone: tap the three buttons.',
+  '跳过水管，踩扁小怪，跑到终点旗': 'Jump the pipes, stomp the critters, reach the flag',
+  '开始玩': 'Start',
+  '通关啦': 'Cleared!',
+  '挂啦': 'Wiped out',
+  '电脑：← → 移动，空格 / ↑ 跳；手机：点下面三个键。': 'Desktop: ← → to move, space / ↑ to jump. Phone: tap the three buttons.',
+  '水管和砖块都能站，跳不上就踩着砖块往上走。': 'Pipes and bricks are solid — use them as steps.',
+  '从上方踩扁小怪 +150 分，碰到它侧面会被撞掉一颗心。': 'Stomp a critter from above for +150; touch it from the side and you lose a heart.',
+  '捡金币 +50 分，一路跑到最右边的旗子就算通关。': 'Each coin is +50 — reach the far-right flag to clear the level.',
   '四子棋 · 竖线': 'Connect Four · Vertical',
   '7×6 落子，四子连线': 'Drop into 7×6 grid, connect four',
   '黑白棋 · 翻转': 'Reversi · Flip',
@@ -899,7 +962,7 @@ function bindLangBtn() {
 
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
 (function () {
-  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewBoard', 'viewRank'];
+  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewBoard', 'viewRank'];
   function show(id) {
     VIEWS.forEach(function (v) {
       var el = document.getElementById(v);
@@ -1005,13 +1068,23 @@ function bindLangBtn() {
       ]
     },
     snake: {
-      title: '水管工贪吃蛇 · 怎么玩',
-      sub: '吃蘑菇变长，别撞墙也别咬自己',
+      title: '贪吃蛇 · 怎么玩',
+      sub: '吃苹果变长，别撞墙也别咬自己',
       steps: [
         ['1', '用方向键 / WASD（电脑）或滑动屏幕、点方向键（手机）控制小蛇。'],
-        ['2', '吃到蘑菇 +10 分，吃到金色星星 +30 分，身体会变长。'],
-        ['3', '撞到四边水管或自己的身体，本局就结束。'],
-        ['4', '每吃 4 个食物速度会加快一点，暂停按空格或右上角。']
+        ['2', '吃到苹果 +10 分，身体变长一节。'],
+        ['3', '撞到四边墙或自己的身体，本局就结束。'],
+        ['4', '每吃 4 个苹果速度会加快一点，暂停按空格或右上角。']
+      ]
+    },
+    plumber: {
+      title: '水管工 · 怎么玩',
+      sub: '横版闯关，跑到右边的终点旗',
+      steps: [
+        ['1', '电脑：← → 移动，空格 / ↑ 跳；手机：点下面三个键。'],
+        ['2', '水管和砖块都能站，跳不上就踩着砖块往上走。'],
+        ['3', '从上方踩扁小怪 +150 分，碰到它侧面会被撞掉一颗心。'],
+        ['4', '捡金币 +50 分，一路跑到最右边的旗子就算通关。']
       ]
     },
     reversi: {
@@ -1079,6 +1152,7 @@ function bindLangBtn() {
       if (flow === 'chess') { show('viewChess'); return; }
       if (flow === 'match' || game === 'match') { enterMatch(); return; }
       if (flow === 'snake') { enterSnake(); return; }
+      if (flow === 'plumber') { enterPlumber(); return; }
       if (game) enterBoard(game);
     });
   });
@@ -1106,6 +1180,20 @@ function bindLangBtn() {
     if (window.__snakeStop) window.__snakeStop();
     show('home');
   });
+
+  function enterPlumber() {
+    show('viewPlumber');
+    setTimeout(function () {
+      window.__plumberStart && window.__plumberStart();
+      var seen = false;
+      try { seen = localStorage.getItem('gb_guide_plumber') === '1'; } catch (e) {}
+      if (!seen) showGuide('plumber');
+    }, 60);
+  }
+  document.getElementById('plumberBack').addEventListener('click', function () {
+    if (window.__plumberStop) window.__plumberStop();
+    show('home');
+  });
   document.getElementById('boardAgain').addEventListener('click', function () {
     if (boardKey) window.__startBoardGame(boardKey);
   });
@@ -1113,7 +1201,7 @@ function bindLangBtn() {
 
   /* ---- 排行榜：本地在线时长统计 ---- */
   var RK_KEY = 'gb_rank_v1', NICK_KEY = 'gb_nick_v1', TOT_KEY = 'gb_total_v1';
-  var GNAME = { home: '大厅', chess: '棋盘大厅', match: '水果消消乐', snake: '水管工贪吃蛇',
+  var GNAME = { home: '大厅', chess: '棋盘大厅', match: '水果消消乐', snake: '贪吃蛇', plumber: '水管工',
                 gomoku: '五子棋', tictactoe: '井字棋', connect4: '四子棋', reversi: '黑白棋' };
   function rkLoad() {
     var a = [];
@@ -2795,7 +2883,7 @@ window.GBLOG = GBLOG;
     if (!free.length) return;
     var p = free[Math.floor(Math.random() * free.length)];
     food.x = p.x; food.y = p.y;
-    food.kind = (eaten > 0 && eaten % 5 === 0) ? 'star' : 'mush';
+    food.kind = 'apple';
   }
 
   function reset() {
@@ -2839,7 +2927,7 @@ window.GBLOG = GBLOG;
     }
     snake.unshift(head);
     if (head.x === food.x && head.y === food.y) {
-      score += food.kind === 'star' ? 30 : 10;
+      score += 10;
       eaten++;
       if (eaten % 4 === 0 && speed > 90) speed -= 12;
       randFood();
@@ -2898,32 +2986,19 @@ window.GBLOG = GBLOG;
 
     // 食物：蘑菇 / 星星
     if (food) {
-      var cx = food.x * cell + cell / 2, cy = food.y * cell + cell / 2, r = cell * 0.42;
-      if (food.kind === 'star') {
-        ctx.fillStyle = '#ffd24a';
-        ctx.beginPath();
-        for (var i = 0; i < 5; i++) {
-          var a1 = -Math.PI / 2 + i * Math.PI * 2 / 5;
-          var a2 = a1 + Math.PI / 5;
-          ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r);
-          ctx.lineTo(cx + Math.cos(a2) * (r * 0.45), cy + Math.sin(a2) * (r * 0.45));
-        }
-        ctx.closePath(); ctx.fill();
-      } else {
-        ctx.fillStyle = '#f4e5d0';                    // 蘑菇柄
-        roundRect(cx - r * 0.34, cy - r * 0.05, r * 0.68, r * 0.85, r * 0.3); ctx.fill();
-        ctx.fillStyle = '#e8453c';                    // 蘑菇伞
-        ctx.beginPath();
-        ctx.arc(cx, cy - r * 0.12, r, Math.PI, 0);
-        ctx.lineTo(cx + r, cy + r * 0.1); ctx.lineTo(cx - r, cy + r * 0.1);
-        ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fff';
-        [[-0.45, -0.3], [0.1, -0.5], [0.5, -0.22]].forEach(function (p) {
-          ctx.beginPath();
-          ctx.arc(cx + p[0] * r, cy + p[1] * r, r * 0.17, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      }
+      var cx = food.x * cell + cell / 2, cy = food.y * cell + cell / 2, r = cell * 0.40;
+      ctx.fillStyle = '#e8453c';
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 0.12, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.45)';
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.32, cy - r * 0.22, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#7a5138'; ctx.lineWidth = Math.max(1, cell * 0.07);
+      ctx.beginPath(); ctx.moveTo(cx, cy - r * 0.8); ctx.lineTo(cx + r * 0.1, cy - r * 1.25); ctx.stroke();
+      ctx.fillStyle = '#43a047';
+      ctx.beginPath(); ctx.ellipse(cx + r * 0.45, cy - r * 1.1, r * 0.34, r * 0.18, -0.5, 0, Math.PI * 2); ctx.fill();
     }
 
     // 蛇身
@@ -2933,11 +3008,11 @@ window.GBLOG = GBLOG;
       var rad = (cell - pad * 2) * 0.34;
       var t = k / Math.max(1, snake.length - 1);
       if (k === 0) {
-        ctx.fillStyle = '#e8453c';                    // 红帽子
-        roundRect(s.x * cell + pad + 1, s.y * cell + pad - 1, cell - pad * 2 - 2, (cell - pad * 2) * 0.42, rad);
-        ctx.fill();
-        ctx.fillStyle = '#2f8f3d';
-        roundRect(s.x * cell + pad, s.y * cell + pad + 2, cell - pad * 2, cell - pad * 2 - 2, rad);
+        var hg = ctx.createLinearGradient(s.x * cell, s.y * cell, (s.x + 1) * cell, (s.y + 1) * cell);
+        hg.addColorStop(0, '#3d9e46');
+        hg.addColorStop(1, '#1f6b2a');
+        ctx.fillStyle = hg;
+        roundRect(s.x * cell + pad, s.y * cell + pad, cell - pad * 2, cell - pad * 2, rad);
         ctx.fill();
         // 眼睛
         ctx.fillStyle = '#fff';
@@ -3050,6 +3125,333 @@ window.GBLOG = GBLOG;
   layout(); draw();
 })();
 
+
+/* ================= 水管工（横版闯关） ================= */
+(function () {
+  var cv = document.getElementById('plCanvas');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var overlay = document.getElementById('plOver');
+  var VW = 480, VH = 270;
+  var GRAV = 0.58, JUMP = -10.8, RUN = 3.6, MAXF = 9.5;
+  var PW = 22, PH = 30;
+  var PIPE_W = 46, PIPE_TOP = 18;
+
+  var L = {
+    w: 3400, ground: 236,
+    pipes: [{ x: 400, h: 52 }, { x: 700, h: 86 }, { x: 1040, h: 52 }, { x: 1560, h: 104 },
+            { x: 2080, h: 52 }, { x: 2620, h: 86 }],
+    bricks: [{ x: 540, y: 156, w: 96 }, { x: 1230, y: 138, w: 120 },
+             { x: 1860, y: 156, w: 96 }, { x: 2400, y: 138, w: 120 }],
+    foes: [{ x: 620, r: 70 }, { x: 1150, r: 80 }, { x: 1800, r: 90 }, { x: 2320, r: 90 }, { x: 2900, r: 70 }],
+    flag: 3160
+  };
+  var bestKey = 'gb_plumber_best_v1';
+  var p, coins, foes, cam, score, coinCnt, lives, running, over, won, paused, raf = null, last = 0, acc = 0, keys = {};
+  var best = 0;
+  try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) { best = 0; }
+
+  function solids() {
+    var a = [{ x: -40, y: L.ground, w: L.w + 80, h: 200 }];
+    L.pipes.forEach(function (q) { a.push({ x: q.x, y: L.ground - q.h, w: PIPE_W, h: q.h }); });
+    L.bricks.forEach(function (b) { a.push({ x: b.x, y: b.y, w: b.w, h: 16 }); });
+    return a;
+  }
+  function hit(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function resetLevel(keepScore) {
+    p = { x: 40, y: L.ground - PH, vx: 0, vy: 0, onGround: true, dir: 1, dead: false };
+    coins = [];
+    L.bricks.forEach(function (b) {
+      for (var i = 0; i < 3; i++) coins.push({ x: b.x + 18 + i * 32, y: b.y - 30, got: false });
+    });
+    coins.push({ x: 1500, y: 170, got: false }, { x: 2030, y: 170, got: false }, { x: 2860, y: 150, got: false });
+    foes = L.foes.map(function (f) { return { x: f.x, y: L.ground - 22, min: f.x - f.r, max: f.x + f.r, dir: 1, alive: true, vx: 1.2 }; });
+    cam = 0;
+    if (!keepScore) { score = 0; coinCnt = 0; lives = 3; }
+    won = false; over = false;
+  }
+
+  function updHud() {
+    S(document.getElementById('plScore'), String(score));
+    S(document.getElementById('plCoin'), String(coinCnt));
+    S(document.getElementById('plLife'), String(lives));
+    S(document.getElementById('plBest'), '最高 ' + best);
+  }
+
+  function playerRect() { return { x: p.x, y: p.y, w: PW, h: PH }; }
+
+  function hurt() {
+    if (over) return;
+    lives--;
+    try { GBLOG.push('GAME', '水管工受伤 剩余生命=' + lives + ' x=' + Math.round(p.x)); } catch (e) {}
+    if (lives <= 0) { gameOver(); return; }
+    resetLevel(true);
+    updHud();
+  }
+  function gameOver() {
+    running = false; over = true;
+    try { GBLOG.push('GAME', '水管工结束 分数=' + score + ' 金币=' + coinCnt); } catch (e) {}
+    saveBest();
+    showOver('挂啦', '本局 ' + score + ' 分 · 金币 ' + coinCnt);
+  }
+  function clearLevel() {
+    running = false; won = true;
+    score += 300;
+    try { GBLOG.push('GAME', '水管工通关 分数=' + score + ' 金币=' + coinCnt); } catch (e) {}
+    saveBest();
+    updHud();
+    showOver('通关啦', '本局 ' + score + ' 分 · 金币 ' + coinCnt + '（通关奖励 +300）');
+  }
+  function saveBest() {
+    if (score > best) {
+      best = score;
+      try { localStorage.setItem(bestKey, String(best)); } catch (e) {}
+    }
+    updHud();
+  }
+
+  function update() {
+    if (!running || paused) return;
+    var so = solids();
+    // 水平
+    var ax = keys.left ? -RUN : (keys.right ? RUN : 0);
+    if (ax) p.dir = ax > 0 ? 1 : -1;
+    p.vx = ax; p.x += p.vx;
+    var pr = playerRect();
+    so.forEach(function (s) { if (hit(pr, s)) { if (p.vx > 0) p.x = s.x - PW; else if (p.vx < 0) p.x = s.x + s.w; p.vx = 0; pr = playerRect(); } });
+    if (p.x < 0) { p.x = 0; p.vx = 0; }
+    // 垂直
+    p.vy += GRAV; if (p.vy > MAXF) p.vy = MAXF;
+    p.y += p.vy;
+    p.onGround = false;
+    pr = playerRect();
+    so.forEach(function (s) {
+      if (!hit(pr, s)) return;
+      if (p.vy > 0) { p.y = s.y - PH; p.onGround = true; }
+      else if (p.vy < 0) { p.y = s.y + s.h; }
+      p.vy = 0; pr = playerRect();
+    });
+    if (p.y > VH + 60) { hurt(); return; }
+
+    // 小怪
+    foes.forEach(function (f) {
+      if (!f.alive) return;
+      f.x += f.vx * f.dir;
+      if (f.x < f.min) { f.dir = 1; } if (f.x > f.max) { f.dir = -1; }
+      var fr = { x: f.x - 13, y: f.y, w: 26, h: 22 };
+      if (!hit(playerRect(), fr)) return;
+      if (p.vy > 0 && p.y + PH - f.y < 20) {
+        f.alive = false; p.vy = -7.2; score += 150; updHud();
+      } else hurt();
+    });
+
+    // 金币
+    coins.forEach(function (c) {
+      if (c.got) return;
+      var dx = (p.x + PW / 2) - c.x, dy = (p.y + PH / 2) - c.y;
+      if (dx * dx + dy * dy < 26 * 26) { c.got = true; coinCnt++; score += 50; updHud(); }
+    });
+
+    // 终点
+    if (p.x > L.flag - 10) clearLevel();
+    cam = Math.max(0, Math.min(L.w - VW, p.x - 150));
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function render() {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    var sky = ctx.createLinearGradient(0, 0, 0, VH);
+    sky.addColorStop(0, '#a8e2ff'); sky.addColorStop(.72, '#d8f2ff');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
+    // 云 + 远山
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    [[60, 54, 26], [190, 40, 20], [330, 66, 24], [470, 44, 18]].forEach(function (c) {
+      var x = ((c[0] - cam * 0.25) % (L.w * 0.4) + L.w * 0.4) % (L.w * 0.4);
+      ctx.beginPath();
+      ctx.arc(x, c[1], c[2], 0, Math.PI * 2); ctx.arc(x + c[2] * .8, c[1] + 4, c[2] * .7, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = '#8fd08a';
+    [[150, 60], [560, 44], [980, 68]].forEach(function (h) {
+      var x = h[0] - cam * 0.5;
+      ctx.beginPath(); ctx.moveTo(x, L.ground); ctx.lineTo(x + h[1], L.ground - h[1]); ctx.lineTo(x + h[1] * 2, L.ground); ctx.fill();
+    });
+
+    ctx.save();
+    ctx.translate(-cam, 0);
+
+    // 地面
+    ctx.fillStyle = '#6cbf5a'; ctx.fillRect(-40, L.ground, L.w + 80, 8);
+    ctx.fillStyle = '#b8794a'; ctx.fillRect(-40, L.ground + 8, L.w + 80, VH - L.ground);
+    ctx.strokeStyle = 'rgba(120,70,40,.45)'; ctx.lineWidth = 1;
+    for (var gx = Math.floor(cam / 32) * 32 - 32; gx < cam + VW + 32; gx += 32) {
+      ctx.beginPath(); ctx.moveTo(gx, L.ground + 8); ctx.lineTo(gx, VH); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx + 16, L.ground + 8); ctx.lineTo(gx + 16, L.ground + 20); ctx.stroke();
+    }
+
+    // 砖块
+    L.bricks.forEach(function (b) {
+      ctx.fillStyle = '#c07a3e'; ctx.fillRect(b.x, b.y, b.w, 16);
+      ctx.strokeStyle = 'rgba(120,70,40,.6)'; ctx.strokeRect(b.x + .5, b.y + .5, b.w - 1, 15);
+      for (var i = 16; i < b.w; i += 16) { ctx.beginPath(); ctx.moveTo(b.x + i, b.y); ctx.lineTo(b.x + i, b.y + 16); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(b.x, b.y, b.w, 3);
+    });
+
+    // 水管
+    L.pipes.forEach(function (q) {
+      var top = L.ground - q.h;
+      ctx.fillStyle = '#2f9e44'; ctx.fillRect(q.x + 5, top + PIPE_TOP, PIPE_W - 10, q.h - PIPE_TOP);
+      ctx.fillStyle = '#4ec163'; ctx.fillRect(q.x + 5, top + PIPE_TOP, 13, q.h - PIPE_TOP);
+      ctx.fillStyle = '#2f9e44'; ctx.fillRect(q.x, top, PIPE_W, PIPE_TOP);
+      ctx.fillStyle = '#5ed874'; ctx.fillRect(q.x + 4, top + 3, 15, PIPE_TOP - 6);
+      ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.strokeRect(q.x + .5, top + .5, PIPE_W - 1, PIPE_TOP - 1);
+    });
+
+    // 金币
+    coins.forEach(function (c) {
+      if (c.got) return;
+      var k = Math.abs(Math.cos(performance.now() / 380));
+      ctx.fillStyle = '#ffd24a';
+      ctx.save(); ctx.translate(c.x, c.y); ctx.scale(Math.max(.28, k), 1);
+      ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f7b500'; ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+
+    // 终点旗
+    var flagX = L.flag;
+    ctx.fillStyle = '#cfd6dd'; ctx.fillRect(flagX, L.ground - 150, 5, 150);
+    ctx.fillStyle = '#ff5a6e';
+    ctx.beginPath(); ctx.moveTo(flagX + 5, L.ground - 150); ctx.lineTo(flagX + 64, L.ground - 134);
+    ctx.lineTo(flagX + 5, L.ground - 116); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(flagX + 2, L.ground - 155, 6, 0, Math.PI * 2); ctx.fill();
+
+    // 小怪
+    foes.forEach(function (f) {
+      if (!f.alive) return;
+      ctx.fillStyle = '#8b5a2b';
+      rr(f.x - 13, f.y, 26, 22, 8); ctx.fill();
+      ctx.fillStyle = '#e8dcc8'; ctx.beginPath(); ctx.arc(f.x - 5, f.y + 11, 4, 0, Math.PI * 2); ctx.arc(f.x + 5, f.y + 11, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3a2a18'; ctx.beginPath(); ctx.arc(f.x - 5 + f.dir * 1.2, f.y + 11, 2, 0, Math.PI * 2); ctx.arc(f.x + 5 + f.dir * 1.2, f.y + 11, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#6b4423'; ctx.fillRect(f.x - 10, f.y + 19, 8, 4); ctx.fillRect(f.x + 2, f.y + 19, 8, 4);
+    });
+
+    // 主角
+    if (!(over && !won)) {
+      ctx.fillStyle = '#2f56c8'; rr(p.x + 2, p.y + 13, 18, 16, 4); ctx.fill();  // 背带裤
+      ctx.fillStyle = '#2a3fa0'; ctx.fillRect(p.x + 8, p.y + 13, 6, 4);         // 背带
+      ctx.fillStyle = '#f2c79a'; rr(p.x + 4, p.y + 3, 14, 12, 5); ctx.fill();   // 脸
+      ctx.fillStyle = '#d43b2f'; ctx.fillRect(p.x + 1, p.y, 20, 6);             // 红帽
+      ctx.fillRect(p.x + (p.dir > 0 ? 13 : -4), p.y + 2, 11, 4);
+      ctx.fillStyle = '#2a1a12';
+      ctx.beginPath(); ctx.arc(p.x + (p.dir > 0 ? 13 : 8), p.y + 9, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3a2a18'; ctx.fillRect(p.x + 3, p.y + 27, 7, 4); ctx.fillRect(p.x + 12, p.y + 27, 7, 4);
+    }
+    ctx.restore();
+
+    // 进度条
+    var prog = Math.min(1, Math.max(0, p.x / (L.flag)));
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(12, 10, VW - 24, 6);
+    ctx.fillStyle = '#ff7a9c'; ctx.fillRect(12, 10, (VW - 24) * prog, 6);
+  }
+
+  function frame(ts) {
+    raf = requestAnimationFrame(frame);
+    if (!last) last = ts;
+    var dt = Math.min(60, ts - last); last = ts; acc += dt;
+    var n = 0;
+    while (acc >= 16.7 && n < 4) { update(); acc -= 16.7; n++; }
+    render();
+  }
+  function startLoop() { if (raf) return; last = 0; acc = 0; raf = requestAnimationFrame(frame); }
+  function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+  function showOver(t, s) {
+    running = false;
+    if (!overlay) return;
+    var tt = overlay.querySelector('.snk-over-t'), ss = overlay.querySelector('.snk-over-s'), b = overlay.querySelector('#plAgain');
+    if (tt) S(tt, t); if (ss) S(ss, s); if (b) S(b, over ? '再玩一次' : '再玩一次');
+    overlay.classList.remove('hidden');
+    overlay.dataset.state = over ? 'over' : 'win';
+  }
+  function hideOver() { if (overlay) overlay.classList.add('hidden'); }
+
+  window.__plumberStart = function () {
+    resetLevel(false);
+    paused = true; running = false;
+    updHud(); startLoop(); render();
+    showOver('点击开始', '跳过水管，踩扁小怪，跑到终点旗');
+  };
+  window.__plumberStop = function () { running = false; paused = true; stopLoop(); };
+  window.__plumberPause = function () {
+    if (!running) return;
+    paused = !paused;
+    if (paused) showOver('已暂停', '点一下继续'); else hideOver();
+  };
+  window.__plumberWarp = function (x, y) { p.x = x; if (typeof y === 'number') p.y = y; cam = Math.max(0, Math.min(L.w - VW, p.x - 150)); };
+  window.__plumberDebug = function () {
+    return { running: running, paused: paused, over: over, won: won, x: p && Math.round(p.x), y: p && Math.round(p.y),
+             score: score, coins: coinCnt, lives: lives, cam: cam };
+  };
+
+  // 键盘
+  document.addEventListener('keydown', function (e) {
+    if (!document.getElementById('viewPlumber').classList.contains('on')) return;
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keys.left = true; e.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') { keys.right = true; e.preventDefault(); }
+    else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') { doJump(); e.preventDefault(); }
+  });
+  document.addEventListener('keyup', function (e) {
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
+    if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+  });
+
+  function doJump() {
+    if (!running || paused) { if (overlay && !overlay.classList.contains('hidden')) overlay.click(); return; }
+    if (p.onGround) { p.vy = JUMP; p.onGround = false; }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#plPad [data-act]'), function (b) {
+    var act = b.dataset.act;
+    b.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (act === 'jump') doJump();
+      else { keys[act] = true; b.classList.add('on'); }
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      b.addEventListener(ev, function () { if (act !== 'jump') { keys[act] = false; b.classList.remove('on'); } });
+    });
+  });
+
+  var again = document.getElementById('plAgain');
+  if (again) again.addEventListener('click', function () {
+    resetLevel(false); running = true; paused = false; hideOver(); updHud(); startLoop();
+  });
+  var pauseBtn = document.getElementById('plPause');
+  if (pauseBtn) pauseBtn.addEventListener('click', window.__plumberPause);
+  if (overlay) overlay.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'plAgain') return;
+    if (!running) {
+      resetLevel(false); running = true; paused = false; over = false; won = false;
+      hideOver(); updHud(); startLoop();
+    } else { window.__plumberPause(); }
+  });
+
+  cv.width = VW * 2; cv.height = VH * 2;
+  resetLevel(false);
+  updHud();
+  render();
+})();
 
 /* ---- 语言初始化 ---- */
 try { if (LANG === 'en') document.body.classList.add('lang-en'); applyStaticLang(document.body); } catch (e) {}

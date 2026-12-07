@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.1
+- 版本：1.3.2
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -25,7 +25,7 @@
 1. 引擎风开场页（灰底 Logo，约 2 秒）
 2. 8+ 适龄提示（每次启动都显示，约 3.6 秒自动关闭，也可手动点掉）
 3. 隐私政策弹窗（首次启动弹出，点“同意”后写入 `localStorage`，之后不再弹）
-4. 三选一入口：**棋盘类游戏** / **水果消消乐** / **水管工贪吃蛇**
+4. 四选一入口：**棋盘类游戏** / **水果消消乐** / **贪吃蛇** / **水管工**
 5. 进入具体游戏，每个游戏首次进入有一次新手引导
 
 **在线时长实力榜（本机榜 + 可选的全国榜）**
@@ -46,7 +46,15 @@
 | 四子棋 | Negamax + Alpha-Beta 剪枝，默认 5 层 |
 | 黑白棋 | 翻转规则 + 角位/边位权重评估 |
 
-**水管工贪吃蛇**（1.3.1 新增）
+**贪吃蛇**（1.3.2 拆分为独立游戏）
+
+- 18×18 棋盘，吃苹果 +10，每吃 4 个加速一次；撞墙或咬到自己即结束
+- 电脑方向键 / WASD、空格暂停；手机滑动或点虚拟方向键；最高分存本地
+
+**水管工**（1.3.2 新增，横版闯关）
+
+- ← → 移动、空格 / ↑ 跳；跳过水管、踩扁小怪 +150、捡金币 +50，跑到终点旗通关 +300
+- 三颗心，被小怪撞侧面掉一颗，掉光就结束；最高分存本地
 
 - 18×18 棋盘，吃蘑菇 +10、吃金色星星 +30，每吃 4 个食物加速一档
 - 撞四边水管或咬到自己即结束，最高分记在本地
@@ -72,6 +80,7 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
+| 1.3.2 | 贪吃蛇 / 水管工拆分 + 横版闯关 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/lewan-gamebox-1.3.2.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/desktop-1.3.2.zip) |
 | 1.3.1 | 水管工贪吃蛇 + 出 bug 导出游戏日志 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/lewan-gamebox-1.3.1.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/desktop-1.3.1.zip) |
 | 1.3.0 | 电脑版 + 中英切换 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/lewan-gamebox-1.3.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/desktop-1.3.0.zip) |
 | 1.2.9 | 全国榜接通 Supabase，`INTERNET` 权限 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/lewan-gamebox-1.2.9.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.9/desktop-1.2.9.zip) |
@@ -83,7 +92,7 @@
 | 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
 | 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
-全部版本的源码快照（10 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/all-versions-source-1.3.1.zip)
+全部版本的源码快照（11 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/all-versions-source-1.3.2.zip)
 
 ## 目录结构
 
