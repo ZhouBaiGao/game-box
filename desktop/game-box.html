@@ -2997,6 +2997,7 @@ window.GBLOG = GBLOG;
     reset();
   };
   window.__snakePause = function () { stop(); if (alive) paused = true; };
+  window.__snakeFood = function (x, y) { food.x = x; food.y = y; draw(); };
   window.__snakeDebug = function () { return { N: N, snake: snake.slice(), dir: { x: dir.x, y: dir.y }, queued: queued.slice(), food: food, score: score, alive: alive, started: started, paused: paused, cell: cell }; };
   window.__snakeStop = function () { stop(); alive = false; started = false; };
 
