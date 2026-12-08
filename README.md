@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.3
+- 版本：1.3.4
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -77,6 +77,12 @@
 - 首页右上角 👤：头像首字、昵称、加入日期、四款游戏最高分、累计在线、上榜条数
 - 可改名字（同样查重）、导出游戏日志、清空本机数据（二次确认）
 
+**投诉 / 反馈**（1.3.4 新增）
+
+- 「我的账户 → 投诉 / 反馈」：写 4–300 字，直接发到云端，管理员网页后台能看到
+- 网络不通时先存本机队列，下次启动自动补发
+- 后台：口令 + 手机号登录，按文本相似度把同类投诉自动归成一组，避免刷屏
+
 **出 bug 导出游戏日志**（1.3.1 新增）
 
 - 首页右上角 🐞，自动记录启动环境（版本、语言、机型、屏幕、本地设置）、页面切换、排行榜上报、全国榜失败、贪吃蛇结束，外加控制台报错、未捕获异常、前后台切换
@@ -97,6 +103,7 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
+| 1.3.4 | 投诉入口 + 网页管理台 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.4/lewan-gamebox-1.3.4.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.4/desktop-1.3.4.zip) |
 | 1.3.3 | 起名账号 + 我的账户 + 水世界 / 木筏 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/lewan-gamebox-1.3.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/desktop-1.3.3.zip) |
 | 1.3.2 | 贪吃蛇 / 水管工拆分 + 横版闯关 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/lewan-gamebox-1.3.2.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/desktop-1.3.2.zip) |
 | 1.3.1 | 水管工贪吃蛇 + 出 bug 导出游戏日志 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/lewan-gamebox-1.3.1.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/desktop-1.3.1.zip) |
@@ -110,7 +117,7 @@
 | 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
 | 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
-全部版本的源码快照（12 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/all-versions-source-1.3.3.zip)
+全部版本的源码快照（13 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.4/all-versions-source-1.3.4.zip)
 
 ## 目录结构
 
