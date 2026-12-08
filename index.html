@@ -232,6 +232,14 @@
 .me-row em { margin-left: auto; font-style: normal; color: #b6a9bf; font-weight: 900; }
 .mini { border: none; background: #ffe3ee; color: #e0457b; font-family: inherit; font-weight: 900;
         font-size: 13px; padding: 6px 14px; border-radius: 12px; margin-left: auto; cursor: pointer; }
+.mg-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mg-card { display: flex; align-items: center; gap: 8px; border: none; cursor: pointer; text-align: left;
+           font-family: inherit; background: rgba(255,255,255,.94); border-radius: 16px; padding: 12px 12px;
+           box-shadow: 0 6px 16px rgba(205,150,180,.12); }
+.mg-card i { font-size: 22px; font-style: normal; }
+.mg-card span { display: flex; flex-direction: column; }
+.mg-card b { font-size: 13.5px; color: #4b3c56; }
+.mg-card em { font-style: normal; font-size: 11px; color: #b6a9bf; }
 .sw-card { background: rgba(255,255,255,.94); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(205,150,180,.16); }
 .sw-who { font-size: 13px; font-weight: 900; color: #6a4a68; }
 .sw-need { font-size: 26px; letter-spacing: 5px; margin: 6px 0 2px; }
@@ -519,7 +527,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.9 · 生效日期 2026 年 12 月 8 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -594,7 +602,7 @@ body.lang-en .hero span{font-size:13px}
     <h2>金币商店 <small id="shopCoin">0</small></h2>
     <span style="width:34px"></span>
   </div>
-  <div class="acc-cloud">每天上线自动领 100 金币，金币不能充值、不能购买；买过的装扮一直归你，点一下就能换。</div>
+  <div class="acc-cloud">每天上线自动领 100 金币，每通关一关再 +50；一天最多得 250 金币，不能充值、不能购买。买过的装扮一直归你，点一下就能换。</div>
   <div id="shopBody"></div>
   <div class="bhint">装扮只存在这台设备。每个分类只能装备一件。</div>
 </div>
@@ -675,6 +683,13 @@ body.lang-en .hero span{font-size:13px}
     <button data-act="right" aria-label="右">▶</button>
   </div>
   <div class="bhint" id="subTip">左右划换道、上划跳、下划钻；电脑用 ← → 和 ↑ ↓，空格暂停。</div>
+</div>
+
+<div id="viewMini" class="screen">
+  <header class="home-head"><h1>小游戏</h1></header>
+  <div class="acc-cloud">这些是网上现成的小游戏，点一下在软件里直接打开玩；按手机返回键回到游戏盒。</div>
+  <div class="mg-list" id="mgList"><button class="mg-card" data-mg="http://www.wesane.com/game/882/"><i>🥬</i><span><b>腌咸菜</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/919/"><i>🐾</i><span><b>宠物星球</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/922/"><i>🍢</i><span><b>疯狂串烧</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/923/"><i>🍐</i><span><b>奶奶分果子</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/848/"><i>🍡</i><span><b>山楂串</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/874/"><i>👑</i><span><b>女皇登基</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/684/"><i>🚗</i><span><b>Heavy Traffic</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/654/"><i>🍉</i><span><b>Synthetic watermelon</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/369/"><i>🐦</i><span><b>Arrogant</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/781/"><i>🍢</i><span><b>串串香</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/649/"><i>🅿️</i><span><b>按序停车</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/701/"><i>🃏</i><span><b>纸牌对对碰</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/805/"><i>🍰</i><span><b>甜点乐园</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/735/"><i>🔢</i><span><b>交换数字</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/821/"><i>🍇</i><span><b>果缤纷</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/811/"><i>🐟</i><span><b>大鱼</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/819/"><i>🧺</i><span><b>整理大师</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/782/"><i>🏰</i><span><b>解救公主</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/758/"><i>🍽️</i><span><b>上菜</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/784/"><i>🍡</i><span><b>串串丸子</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/791/"><i>🐍</i><span><b>蛇棋</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/761/"><i>👂</i><span><b>掏耳朵</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/769/"><i>🐔</i><span><b>沉重打鸡</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/650/"><i>🃏</i><span><b>纸牌传奇</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/648/"><i>🔗</i><span><b>珠连必合</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/88/"><i>🛢️</i><span><b>Oil Peddler</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/726/"><i>🎱</i><span><b>Play billiards</b><em>在网页里玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/869/"><i>🏁</i><span><b>疯狂赛道</b><em>在网页里玩 ›</em></span></button></div>
+  <div class="bhint">网页版小游戏需要联网；它们的分数不记进本机最高分，也不吃本机的通关金币。</div>
 </div>
 
 <div id="viewMe" class="screen">
@@ -941,11 +956,12 @@ body.lang-en .hero span{font-size:13px}
 
 <div class="tabbar" id="tabbar">
   <button id="tab-home" class="on">🎮 游戏</button>
+  <button id="tab-mini">🧩 小游戏</button>
   <button id="tab-me">👤 我的</button>
 </div>
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.3.8';
+window.GB_VERSION = '1.3.9';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -968,7 +984,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.3.8 · Effective Dec 8, 2026',
+  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.3.9 · Effective Dec 8, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -1329,7 +1345,8 @@ function Hs(el, html) { if (el) el.innerHTML = H(html); }
 
 /* ================= 1.3.5 金币 / 商店 / 外观 ================= */
 var COIN_KEY = 'gb_coin_v1', COIN_DAY_KEY = 'gb_coin_day_v1', OWN_KEY = 'gb_items_v1', EQ_KEY = 'gb_equip_v1';
-var DAILY_COIN = 100;
+var COIN_EARN_KEY = 'gb_coin_earn_v1';
+var DAILY_COIN = 100, COIN_CAP = 250, LEVEL_COIN = 50;
 var SHOP_DEF = { '贪吃蛇肤色': 'snake_green', '头像框': 'frame_none', '背景': 'bg_grass', '水管工皮肤': 'pl_classic' };
 var SHOP_ITEMS = [
   { id: 'snake_green',  cat: '贪吃蛇肤色', name: '经典绿', price: 0,   sw: 'linear-gradient(135deg,#5fc463,#2f7f3a)' },
@@ -1403,11 +1420,30 @@ function gbPlPal() { return PAL_PL[gbEquipped('水管工皮肤')] || PAL_PL.pl_c
 function gbBgPal() { return PAL_BG[gbEquipped('背景')] || PAL_BG.bg_grass; }
 function gbFrameStyle() { return PAL_FRAME[gbEquipped('头像框')] || ''; }
 function gbToday() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function gbEarnToday() {
+  var o = {};
+  try { o = JSON.parse(gbLS(COIN_EARN_KEY, '{}')) || {}; } catch (e) { o = {}; }
+  if (!o || o.day !== gbToday()) return 0;
+  return Math.max(0, parseInt(o.n, 10) || 0);
+}
+function gbEarnSave(n) { try { localStorage.setItem(COIN_EARN_KEY, JSON.stringify({ day: gbToday(), n: n })); } catch (e) {} }
+/* 今日最多得 COIN_CAP（250）；上线 100 + 每通关一关 50 */
+function gbEarn(n) {
+  var got = gbEarnToday(), left = Math.max(0, COIN_CAP - got);
+  if (left <= 0) { gbToast('今天金币已经到上限 ' + COIN_CAP + ' 了，明天再来'); return 0; }
+  var real = Math.min(n, left);
+  gbAddCoins(real); gbEarnSave(got + real);
+  return real;
+}
+function gbLevelReward() {
+  var got = gbEarn(LEVEL_COIN);
+  if (got > 0) gbToast('通关奖励 +' + got + ' 金币（今日 ' + gbEarnToday() + '/' + COIN_CAP + '）');
+  return got;
+}
 function gbDailyClaim() {
   if (gbLS(COIN_DAY_KEY, '') === gbToday()) return 0;
   gbLSset(COIN_DAY_KEY, gbToday());
-  gbAddCoins(DAILY_COIN);
-  return DAILY_COIN;
+  return gbEarn(DAILY_COIN) || 0;
 }
 function gbToast(msg) {
   var d = document.createElement('div');
@@ -1448,7 +1484,7 @@ function bindLangBtn() {
 
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
 (function () {
-  var VIEWS = ['home', 'viewMe', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewSea', 'viewShawarma', 'viewSubway', 'viewBoard', 'viewRank', 'viewAccount', 'viewShop'];
+  var VIEWS = ['home', 'viewMini', 'viewMe', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewSea', 'viewShawarma', 'viewSubway', 'viewBoard', 'viewRank', 'viewAccount', 'viewShop'];
   function show(id) {
     VIEWS.forEach(function (v) {
       var el = document.getElementById(v);
@@ -2150,7 +2186,7 @@ function bindLangBtn() {
   function shopTap(it) {
     var owned = gbOwnFlag(it.id);
     if (!owned) {
-      if (gbCoins() < it.price) { gbToast('金币不够，还差 ' + (it.price - gbCoins()) + ' 金币（每天上线领 100）'); return; }
+      if (gbCoins() < it.price) { gbToast('金币不够，还差 ' + (it.price - gbCoins()) + ' 金币（每天最多得 250：上线 100 + 通关 50）'); return; }
       if (!window.confirm('用 ' + it.price + ' 金币换「' + it.name + '」？')) return;
       var a = gbOwned(); a.push(it.id); gbLSset(OWN_KEY, JSON.stringify(a));
       gbAddCoins(-it.price);
@@ -4047,6 +4083,8 @@ window.GBLOG = GBLOG;
     running = false; won = true;
     score += 300;
     try { GBLOG.push('GAME', '水管工通关 分数=' + score + ' 金币=' + coinCnt); } catch (e) {}
+    gbLevelReward();
+    gbLevelReward();
     saveBest();
     updHud();
     showOver('通关啦', '本局 ' + score + ' 分 · 金币 ' + coinCnt + '（通关奖励 +300）');
@@ -4499,6 +4537,8 @@ function gbStoryShow(tag, title, body, cb) {
       var isLast = chIdx >= CH.length - 1;
       if (!isLast) gbStorySet('sea', chIdx + 2);
       try { GBLOG.push('STORY', '水世界 第' + (chIdx + 1) + '章 通关'); } catch (e) {}
+      gbLevelReward();
+      gbLevelReward();
       gbStoryShow('疯狂水世界 · 剧情', isLast ? '终章 · 乐玩浮岛' : '第 ' + (chIdx + 1) + ' 章 · 完成',
         CH[chIdx].s + '<p style="margin-top:10px;color:#e0457b"><b>' +
         (isLast ? '八间屋子全部盖满，你成了这座浮岛的岛主。' : '下一章：' + CH[chIdx + 1].n) + '</b></p>',
@@ -4590,6 +4630,8 @@ function gbStoryShow(tag, title, body, cb) {
       var isLast = day >= DAY.length;
       if (!isLast) gbStorySet('shawarma', day + 1);
       try { GBLOG.push('STORY', '沙威玛 第' + day + '天 达成'); } catch (e) {}
+      gbLevelReward();
+      gbLevelReward();
       var mo2 = document.getElementById('swMade');
       if (mo2) mo2.textContent = '';
       gbStoryShow('沙威玛传奇 · 剧情', isLast ? '第 5 天 · 结局' : '第 ' + day + ' 天 · 收摊',
@@ -4809,6 +4851,7 @@ function gbStoryShow(tag, title, body, cb) {
     raf = requestAnimationFrame(loop);
   }
   function clearRun() {
+    if (!running) return;
     running = false;
     if (raf) cancelAnimationFrame(raf);
     score = Math.round(score + coinCnt * 12);
@@ -4817,6 +4860,8 @@ function gbStoryShow(tag, title, body, cb) {
     var isLast = lv >= LV.length;
     if (!isLast) gbStorySet('subway', lv + 1);
     try { GBLOG.push('STORY', '地铁跑酷 第' + lv + '关 通过'); } catch (e) {}
+    gbLevelReward();
+    gbLevelReward();
     gbStoryShow('地铁跑酷 · 剧情', isLast ? '第 5 关 · 出口' : '第 ' + lv + ' 关 · 通过',
       LV[lv - 1].s + '<p style="margin-top:10px;color:#e0457b"><b>' +
       (isLast ? '五段隧道全部跑完，这一趟值了。' : '下一关目标：撑过 ' + LV[lv].goal + ' 秒') + '</b></p>',
@@ -4900,14 +4945,28 @@ window.show = (function () {
 (function () {
   var bar = document.getElementById('tabbar');
   window.__tabSync = function (id) {
-    if (bar) bar.style.display = (id === 'home' || id === 'viewMe') ? 'flex' : 'none';
-    var a = document.getElementById('tab-home'), b = document.getElementById('tab-me');
+    var tabbed = (id === 'home' || id === 'viewMini' || id === 'viewMe');
+    if (bar) bar.style.display = tabbed ? 'flex' : 'none';
+    var a = document.getElementById('tab-home'), m = document.getElementById('tab-mini'), b = document.getElementById('tab-me');
     if (a) a.className = (id === 'home') ? 'on' : '';
+    if (m) m.className = (id === 'viewMini') ? 'on' : '';
     if (b) b.className = (id === 'viewMe') ? 'on' : '';
   };
-  var a = document.getElementById('tab-home'), b = document.getElementById('tab-me');
+  var a = document.getElementById('tab-home'), m = document.getElementById('tab-mini'), b = document.getElementById('tab-me');
   if (a) a.addEventListener('click', function () { show('home'); });
+  if (m) m.addEventListener('click', function () { show('viewMini'); });
   if (b) b.addEventListener('click', function () { window.renderMe(); show('viewMe'); });
+  var list = document.getElementById('mgList');
+  if (list) list.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.mg-card') : null;
+    if (!card) return;
+    var url = card.getAttribute('data-mg');
+    if (!url) return;
+    try {
+      var w = window.open(url, '_blank');
+      if (!w) location.href = url;
+    } catch (err) { location.href = url; }
+  });
   window.__tabSync('home');
 })();
 

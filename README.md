@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.8
+- 版本：1.3.9
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -26,7 +26,7 @@
 2. 8+ 适龄提示（每次启动都显示，约 3.6 秒自动关闭，也可手动点掉）
 3. 隐私政策弹窗（首次启动弹出，点“同意”后写入 `localStorage`，之后不再弹）
 4. 起名字（首次进入必须填，2–8 字，全网不能重名；名字即账号，之后可在「我的账户」里改）
-5. 两个底部入口：**游戏**（八款游戏卡）/ **我的**（账号、金币、投诉、成绩、排行榜、设置）
+5. 三个底部入口：**游戏**（八款游戏卡）/ **小游戏**（28 款网页小游戏入口）/ **我的**（账号、金币、投诉、成绩、排行榜、设置）
 6. 八选一入口：**棋盘类游戏** / **水果消消乐** / **经典贪吃蛇** / **水管工** / **疯狂水世界** / **沙威玛传奇** / **地铁跑酷** / **经典马里奥 · 下水道**
 6. 进入具体游戏，每个游戏首次进入有一次新手引导
 
@@ -124,6 +124,7 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
+| 1.3.9 | 通关 +50 金币（每天上限 250）+ 小游戏页 28 款 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.9/lewan-gamebox-1.3.9.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.9/desktop-1.3.9.zip) |
 | 1.3.8 | 底部「游戏 / 我的」两入口 + 三款玩法剧情章节 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.8/lewan-gamebox-1.3.8.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.8/desktop-1.3.8.zip) |
 | 1.3.7 | 移植水世界 / 沙威玛 / 地铁跑酷 + 马里奥下水道 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.7/lewan-gamebox-1.3.7.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.7/desktop-1.3.7.zip) |
 | 1.3.6 | 移除疯狂水世界、木筏求生 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.6/lewan-gamebox-1.3.6.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.6/desktop-1.3.6.zip) |
@@ -142,7 +143,7 @@
 | 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
 | 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
-全部版本的源码快照（17 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.8/all-versions-source-1.3.8.zip)
+全部版本的源码快照（18 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.9/all-versions-source-1.3.9.zip)
 
 ## 目录结构
 
