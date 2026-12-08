@@ -208,6 +208,30 @@
 .updbar span { flex: 1; font-size: 12px; font-weight: 800; color: #8a5a2b; }
 .updbar b { font-size: 12px; font-weight: 900; color: #fff; background: #ff9db6; border-radius: 10px; padding: 6px 11px; cursor: pointer; }
 /* ===== 1.3.7 新增界面样式 ===== */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 10px;
+          max-width: 520px; margin: 0 auto; padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+          background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+          border-top: 1px solid rgba(120,100,130,.12); }
+.tabbar button { flex: 1; height: 44px; border: none; border-radius: 14px; background: transparent;
+                 font-family: inherit; font-size: 15px; font-weight: 900; color: #8d8298; cursor: pointer; }
+.tabbar button.on { background: linear-gradient(135deg,#ffe3ee,#ffd9e6); color: #e0457b; }
+#home, #viewMe { padding-bottom: 78px; }
+.me-coin { width: 100%; display: flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+           font-family: inherit; background: linear-gradient(135deg,#fff4d9,#ffe9c7); color: #8a5a12;
+           border-radius: 18px; padding: 16px 18px; margin: 0 0 10px; box-shadow: 0 8px 20px rgba(220,170,60,.18); }
+.me-coin i { font-size: 26px; font-style: normal; }
+.me-coin span { font-size: 13px; font-weight: 900; opacity: .75; }
+.me-coin b { font-size: 26px; margin-left: 2px; }
+.me-coin em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 900; opacity: .8; }
+.me-list { display: flex; flex-direction: column; gap: 8px; }
+.me-row { width: 100%; display: flex; align-items: center; gap: 10px; border: none; cursor: pointer;
+          font-family: inherit; font-size: 15px; font-weight: 800; color: #5c5068; text-align: left;
+          background: rgba(255,255,255,.94); border-radius: 16px; padding: 14px 16px;
+          box-shadow: 0 6px 16px rgba(205,150,180,.12); }
+.me-row i { font-style: normal; font-size: 19px; }
+.me-row em { margin-left: auto; font-style: normal; color: #b6a9bf; font-weight: 900; }
+.mini { border: none; background: #ffe3ee; color: #e0457b; font-family: inherit; font-weight: 900;
+        font-size: 13px; padding: 6px 14px; border-radius: 12px; margin-left: auto; cursor: pointer; }
 .sw-card { background: rgba(255,255,255,.94); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(205,150,180,.16); }
 .sw-who { font-size: 13px; font-weight: 900; color: #6a4a68; }
 .sw-need { font-size: 26px; letter-spacing: 5px; margin: 6px 0 2px; }
@@ -483,10 +507,19 @@ body.lang-en .hero span{font-size:13px}
   </div>
 </div>
 
+<div id="storyOv" class="pv hidden">
+  <div class="pv-card">
+    <h2 id="storyT">剧情</h2>
+    <div class="pv-sub" id="storyTag">乐玩游戏盒</div>
+    <div class="pv-body" id="storyB"></div>
+    <div class="pv-actions"><button class="primary" id="storyBtn">继续</button></div>
+  </div>
+</div>
+
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.7 · 生效日期 2026 年 12 月 8 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -549,7 +582,6 @@ body.lang-en .hero span{font-size:13px}
   <div class="acc-actions">
     <button class="ghost" id="accRename">改名字</button>
     <button class="ghost" id="accShop">🪙 金币商店</button>
-    <button class="ghost" id="accFeedback">投诉 / 反馈</button>
     <button class="ghost" id="accLog">导出游戏日志</button>
     <button class="ghost danger" id="accReset">清空本机数据</button>
   </div>
@@ -571,7 +603,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="viewSea" class="screen">
   <div class="bhead">
     <button class="back" id="seaBack" aria-label="返回">‹</button>
-    <h2>疯狂水世界 <small id="seaBest">最高 0</small></h2>
+    <h2>疯狂水世界 <small id="seaCh">第 1 章</small> <small id="seaBest">最高 0</small></h2>
     <button class="back" id="seaPause" aria-label="暂停">⏸</button>
   </div>
   <div class="snk-hud">
@@ -592,7 +624,7 @@ body.lang-en .hero span{font-size:13px}
   <div class="snk-pad" id="seaPad" style="grid-template-columns:1fr">
     <button id="seaBuild">🏠 盖屋子（木 5 · 鱼 3）</button>
   </div>
-  <div class="bhint">点海上漂来的木头和鱼就收进仓；顶上那条是饥饿，空了就结束，吃鱼能回。屋子越多分越高。</div>
+  <div class="bhint" id="seaTip">点海上漂来的木头和鱼收进仓；顶上那条是饥饿，空了就结束，吃鱼能回。</div>
 </div>
 
 <div id="viewShawarma" class="screen">
@@ -605,6 +637,7 @@ body.lang-en .hero span{font-size:13px}
     <div class="snk-item"><span class="label">进账</span><span class="value" id="swCoins">0</span></div>
     <div class="snk-item"><span class="label">连击</span><span class="value" id="swCombo">0</span></div>
     <div class="snk-item"><span class="label">赶走顾客</span><span class="value" id="swAngry">0/3</span></div>
+    <div class="snk-item"><span class="label">第几天</span><span class="value" id="swDay">1</span></div>
   </div>
   <div class="sw-card">
     <div class="sw-who" id="swWho">顾客点单中…</div>
@@ -613,7 +646,7 @@ body.lang-en .hero span{font-size:13px}
     <div class="sw-time"><i id="swTimeBar" style="width:100%"></i></div>
   </div>
   <div class="sw-btns" id="swBtns"></div>
-  <div class="bhint">按顾客点单的顺序点食材（饼 → 肉 → 菜 → 酱），点错就要重来；每次限时 18 秒，赶走 3 个顾客就打烊。</div>
+  <div class="bhint" id="swTip">按顾客点单的顺序点食材，点错要重来；每次限时 18 秒，赶走 3 个顾客就打烊。</div>
 </div>
 
 <div id="viewSubway" class="screen">
@@ -626,6 +659,7 @@ body.lang-en .hero span{font-size:13px}
     <div class="snk-item"><span class="label">分数</span><span class="value" id="subScore">0</span></div>
     <div class="snk-item"><span class="label">金币</span><span class="value" id="subCoin">0</span></div>
     <div class="snk-item"><span class="label">速度</span><span class="value" id="subSpeed">1.0</span></div>
+    <div class="snk-item"><span class="label">关卡</span><span class="value" id="subLv">1</span></div>
   </div>
   <div class="snk-stage">
     <canvas id="subCanvas"></canvas>
@@ -640,20 +674,35 @@ body.lang-en .hero span{font-size:13px}
     <button data-act="jump" aria-label="跳">▲</button>
     <button data-act="right" aria-label="右">▶</button>
   </div>
-  <div class="bhint">手机上在画面里左右划换道、上划跳、下划钻；电脑用 ← → 和 ↑ ↓，空格暂停。</div>
+  <div class="bhint" id="subTip">左右划换道、上划跳、下划钻；电脑用 ← → 和 ↑ ↓，空格暂停。</div>
+</div>
+
+<div id="viewMe" class="screen">
+  <header class="home-head"><h1>我的</h1></header>
+  <div class="acc-card">
+    <div class="acc-avatar" id="meAvatar">玩</div>
+    <div class="acc-main">
+      <div class="acc-nick" id="meNick">玩家</div>
+      <div class="acc-sub" id="meSub">名字就是账号 · 只存在这台设备</div>
+    </div>
+  </div>
+  <button class="me-coin" id="coinChip" aria-label="金币">
+    <i>🪙</i><span>金币</span><b id="coinNum">0</b><em>换装扮 ›</em>
+  </button>
+  <div class="me-list">
+    <button class="me-row" id="accFeedback"><i>💬</i><span>投诉 / 反馈</span><em>›</em></button>
+    <button class="me-row" id="accountOpen"><i>📊</i><span>我的成绩</span><em>›</em></button>
+    <button class="me-row" id="rankOpen"><i>🏆</i><span>排行榜</span><em>›</em></button>
+    <button class="me-row" id="bugBtn"><i>🐞</i><span>导出游戏日志</span><em>›</em></button>
+    <button class="me-row" id="pvOpen"><i>🔒</i><span>隐私政策</span><em>›</em></button>
+    <div class="me-row"><i>🌐</i><span>语言</span><button class="mini" id="langBtn">EN</button></div>
+  </div>
+  <div class="bhint">名字、最高分、金币都只存在这台设备；全国榜只上传「名字 + 时长 + 游戏名」。</div>
 </div>
 
 <div id="home" class="screen on">
   <header class="home-head">
     <h1>乐玩游戏盒</h1>
-    <div class="hlinks">
-      <button class="pvlink" id="accountOpen" aria-label="我的账户">👤</button>
-      <button class="coinchip" id="coinChip" aria-label="金币商店">🪙 <b id="coinNum">0</b></button>
-      <button class="pvlink" id="bugBtn" aria-label="导出游戏日志">🐞</button>
-      <button class="pvlink" id="langBtn">EN</button>
-      <button class="pvlink" id="rankOpen">🏆 榜</button>
-      <button class="pvlink" id="pvOpen">隐私</button>
-    </div>
   </header>
   <div class="hero">
     <b>选一个开始玩</b>
@@ -890,9 +939,13 @@ body.lang-en .hero span{font-size:13px}
   <div class="rk-tip">计时从你点进游戏开始，单局待满 20 秒才上榜；退出应用不计时。<br>本机榜完全离线；全国榜在你同意后才会上传“昵称 + 时长 + 游戏名”，不含任何设备标识。</div>
 </div>
 
+<div class="tabbar" id="tabbar">
+  <button id="tab-home" class="on">🎮 游戏</button>
+  <button id="tab-me">👤 我的</button>
+</div>
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.3.7';
+window.GB_VERSION = '1.3.8';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -915,7 +968,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.7 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.3.7 · Effective Dec 8, 2026',
+  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.3.8 · Effective Dec 8, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -1395,7 +1448,7 @@ function bindLangBtn() {
 
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
 (function () {
-  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewSea', 'viewShawarma', 'viewSubway', 'viewBoard', 'viewRank', 'viewAccount', 'viewShop'];
+  var VIEWS = ['home', 'viewMe', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewSea', 'viewShawarma', 'viewSubway', 'viewBoard', 'viewRank', 'viewAccount', 'viewShop'];
   function show(id) {
     VIEWS.forEach(function (v) {
       var el = document.getElementById(v);
@@ -3997,6 +4050,13 @@ window.GBLOG = GBLOG;
     saveBest();
     updHud();
     showOver('通关啦', '本局 ' + score + ' 分 · 金币 ' + coinCnt + '（通关奖励 +300）');
+    if (MODE === 'sewer') {
+      try { GBLOG.push('STORY', '下水道通关'); } catch (e) {}
+      setTimeout(function () {
+        gbStoryShow('经典马里奥 · 下水道', '下水道 · 通关',
+          '<p>水管尽头是出口。你从井盖里爬回街上，天已经亮了。</p><p>砖块和小怪都甩在身后——这一关的旗子已经收回。</p>');
+      }, 400);
+    }
   }
   function saveBest() {
     if (score > best) {
@@ -4255,6 +4315,35 @@ window.GBLOG = GBLOG;
   render();
 })();
 
+/* ===== 1.3.8 剧情 / 章节系统 ===== */
+function gbStoryGet(k) {
+  var o = {};
+  try { o = JSON.parse(localStorage.getItem('gb_story_v1') || '{}'); } catch (e) { o = {}; }
+  if (!o || typeof o !== 'object') o = {};
+  return Math.max(1, parseInt(o[k] || 1, 10) || 1);
+}
+function gbStorySet(k, v) {
+  var o = {};
+  try { o = JSON.parse(localStorage.getItem('gb_story_v1') || '{}'); } catch (e) { o = {}; }
+  if (!o || typeof o !== 'object') o = {};
+  o[k] = Math.max(1, parseInt(v, 10) || 1);
+  try { localStorage.setItem('gb_story_v1', JSON.stringify(o)); } catch (e) {}
+}
+function gbStoryShow(tag, title, body, cb) {
+  var ov = document.getElementById('storyOv');
+  if (!ov) { if (cb) cb(); return; }
+  var t = document.getElementById('storyT'), g = document.getElementById('storyTag'),
+      b = document.getElementById('storyB'), btn = document.getElementById('storyBtn');
+  if (t) t.textContent = title;
+  if (g) g.textContent = tag;
+  if (b) b.innerHTML = body;
+  if (btn) {
+    btn.textContent = '继续';
+    btn.onclick = function () { ov.classList.add('hidden'); if (cb) cb(); };
+  }
+  ov.classList.remove('hidden');
+}
+
 /* ================= 疯狂水世界（海上建造） ================= */
 (function () {
   var cv = document.getElementById('seaCanvas'); if (!cv) return;
@@ -4266,6 +4355,19 @@ window.GBLOG = GBLOG;
   var over = document.getElementById('seaOver');
   var bestKey = 'gb_sea_best_v1', best = 0;
   try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
+  var CH = [
+    { n: '漂流的第一夜', goal: 1, rate: 0.85,
+      s: '你在翻船的残骸上醒来，脚下只剩一块木板。<br>把木头和鱼捞起来，先给这块板子搭个屋顶——这是你在这片海上的第一个家。' },
+    { n: '潮水里的邻居', goal: 3, rate: 1.0,
+      s: '第一间屋子立住了。第二天涨潮，几块木板从远处漂来，有人朝你挥手。<br>再盖两间，给过路的人留个能歇脚的地方。' },
+    { n: '渔场的味道', goal: 5, rate: 1.2,
+      s: '鱼群开始绕着平台转。你把腌好的鱼挂在屋檐下，靠着这股味道熬过了三个夜晚。<br>盖到 5 间，这里就成了一条小街。' },
+    { n: '灯塔之夜', goal: 7, rate: 1.45,
+      s: '夜里海上有船在找岸。有人提议：把最高的那间屋子点上灯。<br>盖到 7 间，灯火能照出去两海里。' },
+    { n: '海上小镇', goal: 8, rate: 1.7,
+      s: '最后一间。盖满 8 间，这片海就有了名字——镇上的人叫它「乐玩浮岛」。' }
+  ];
+  var chIdx = 0, goalH = 1;
   var items = [], houses = 0, wood = 0, fish = 0, score = 0, hunger = 100;
   var running = false, paused = false, ended = false, raf = null, lastT = 0, spawnT = 0, elapsed = 0;
 
@@ -4273,9 +4375,14 @@ window.GBLOG = GBLOG;
   function hud() {
     S1('seaScore', Math.round(score)); S1('seaWood', wood); S1('seaFish', fish); S1('seaHouse', houses);
     S1('seaBest', '最高 ' + best);
+    S1('seaCh', '第 ' + (chIdx + 1) + ' 章');
+    var tip = document.getElementById('seaTip');
+    if (tip) tip.textContent = '第 ' + (chIdx + 1) + ' 章 · ' + CH[chIdx].n + ' —— 目标：盖满 ' + goalH + ' 间屋（现在 ' + houses + '/' + goalH + '）';
     var b = document.getElementById('seaTimeBar'); if (b) b.style.width = Math.max(0, Math.min(100, hunger)) + '%';
   }
   function reset() {
+    chIdx = Math.min(CH.length - 1, gbStoryGet('sea') - 1);
+    goalH = CH[chIdx].goal;
     items = []; houses = 0; wood = 0; fish = 0; score = 0; hunger = 100;
     spawnT = 0; elapsed = 0; ended = false; paused = false;
     hud(); draw();
@@ -4300,7 +4407,7 @@ window.GBLOG = GBLOG;
   }
   function step(dt) {
     elapsed += dt;
-    hunger = Math.max(0, hunger - dt * 0.85);
+    hunger = Math.max(0, hunger - dt * CH[chIdx].rate);
     spawnT -= dt;
     if (spawnT <= 0) { spawn(); spawnT = 0.55 + Math.random() * 0.5; }
     for (var i = items.length - 1; i >= 0; i--) {
@@ -4384,9 +4491,20 @@ window.GBLOG = GBLOG;
     if (ended) return;
     ended = true; running = false;
     if (raf) cancelAnimationFrame(raf);
+    var passed = houses >= goalH;
     score = Math.round(score + houses * 200);
     if (score > best) { best = score; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
     hud();
+    if (passed) {
+      var isLast = chIdx >= CH.length - 1;
+      if (!isLast) gbStorySet('sea', chIdx + 2);
+      try { GBLOG.push('STORY', '水世界 第' + (chIdx + 1) + '章 通关'); } catch (e) {}
+      gbStoryShow('疯狂水世界 · 剧情', isLast ? '终章 · 乐玩浮岛' : '第 ' + (chIdx + 1) + ' 章 · 完成',
+        CH[chIdx].s + '<p style="margin-top:10px;color:#e0457b"><b>' +
+        (isLast ? '八间屋子全部盖满，你成了这座浮岛的岛主。' : '下一章：' + CH[chIdx + 1].n) + '</b></p>',
+        isLast ? null : begin);
+      return;
+    }
     try { GBLOG.push('GAME', '水世界结束 分数=' + score + ' 屋子=' + houses); } catch (e) {}
     var t = over.querySelector('.snk-over-t'), s = over.querySelector('.snk-over-s');
     if (t) t.textContent = '撑不住啦';
@@ -4407,6 +4525,7 @@ window.GBLOG = GBLOG;
     if (houses >= 8) { gbToast('平台盖满了，最多 8 间'); return; }
     wood -= 5; fish -= 3; houses++; score += 120;
     hud(); gbToast('盖好一间屋 +120');
+    if (houses >= goalH) { gameOver(); return; }
   });
   document.getElementById('seaAgain').addEventListener('click', begin);
   document.getElementById('seaPause').addEventListener('click', function () {
@@ -4426,10 +4545,21 @@ window.GBLOG = GBLOG;
   var ING = [['🫓', '饼'], ['🥩', '肉'], ['🥬', '菜'], ['🧄', '酱'], ['🧅', '葱'], ['🌶️', '辣']];
   var bestKey = 'gb_shawarma_best_v1', best = 0;
   try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
+  var DAY = [
+    { goal: 60, s: '第 1 天，摊子只有一把刀、一块铁板。你手忙脚乱叠出第一份沙威玛，客人咬了一口说：还行。' },
+    { goal: 100, s: '第 2 天，排队的人多了。你把酱换成自家调的蒜酱，回头客开始记住你的脸。' },
+    { goal: 140, s: '第 3 天，隔壁也开了家卷饼摊。你只能更快——刀光一闪，四层料一秒到位。' },
+    { goal: 180, s: '第 4 天，有人专程坐两站地铁来吃。你开始想：是不是该挂个招牌了。' },
+    { goal: 220, s: '第 5 天，招牌挂起来了，写着「沙威玛传奇」。收摊时你数了数今天的钱，笑了。' }
+  ];
+  var day = 1, goalDay = 60;
   var coins = 0, combo = 0, angry = 0, order = [], idx = 0, left = 0, running = false, timer = null;
   function S1(id, v) { var e = document.getElementById(id); if (e) e.textContent = String(v); }
   function hud() {
     S1('swCoins', coins); S1('swCombo', combo); S1('swAngry', angry + '/3'); S1('swBest', '最高 ' + best);
+    S1('swDay', day);
+    var tip = document.getElementById('swTip');
+    if (tip) tip.textContent = '第 ' + day + ' 天 · 今天要进账 ' + goalDay + ' 金币（现在 ' + coins + '）';
     var bar = document.getElementById('swTimeBar');
     if (bar) bar.style.width = Math.max(0, Math.min(100, left / 18 * 100)) + '%';
   }
@@ -4456,6 +4586,18 @@ window.GBLOG = GBLOG;
     running = false;
     if (timer) { clearInterval(timer); timer = null; }
     if (coins > best) { best = coins; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    if (coins >= goalDay) {
+      var isLast = day >= DAY.length;
+      if (!isLast) gbStorySet('shawarma', day + 1);
+      try { GBLOG.push('STORY', '沙威玛 第' + day + '天 达成'); } catch (e) {}
+      var mo2 = document.getElementById('swMade');
+      if (mo2) mo2.textContent = '';
+      gbStoryShow('沙威玛传奇 · 剧情', isLast ? '第 5 天 · 结局' : '第 ' + day + ' 天 · 收摊',
+        DAY[day - 1].s + '<p style="margin-top:10px;color:#e0457b"><b>' +
+        (isLast ? '五天的摊子，成了这条街上的招牌。' : '明天目标：' + DAY[day].goal + ' 金币') + '</b></p>',
+        isLast ? null : start);
+      return;
+    }
     try { GBLOG.push('GAME', '沙威玛打烊 进账=' + coins); } catch (e) {}
     var who = document.getElementById('swWho');
     if (who) who.textContent = '打烊啦 · 今天进账 ' + coins + ' 金币（最高 ' + best + '）';
@@ -4478,6 +4620,7 @@ window.GBLOG = GBLOG;
         coins += 10 + combo * 3; combo++;
         gbToast('+ ' + (10 + (combo - 1) * 3) + ' 金币');
         newOrder();
+        if (coins >= goalDay) { over(); return; }
       }
     } else {
       combo = 0; idx = 0; paintOrder();
@@ -4486,6 +4629,8 @@ window.GBLOG = GBLOG;
     hud();
   }
   function start() {
+    day = Math.min(DAY.length, gbStoryGet('shawarma'));
+    goalDay = DAY[day - 1].goal;
     coins = 0; combo = 0; angry = 0; running = true;
     var rb = document.getElementById('swRestart');
     if (rb) rb.parentNode.removeChild(rb);
@@ -4528,6 +4673,14 @@ window.GBLOG = GBLOG;
   var over = document.getElementById('subOver');
   var LANES = [W * 0.5 - 96, W * 0.5, W * 0.5 + 96];
   var lane = 1, py = 400, jumpT = 0, slideT = 0, obs = [], coins = [], coinCnt = 0, score = 0;
+  var LV = [
+    { goal: 35, s: '第一段隧道：灯管忽明忽暗，你只想着别撞上栏板。' },
+    { goal: 55, s: '第二段：保安在后面追，列车擦着肩膀呼啸而过。' },
+    { goal: 80, s: '第三段：地面开始震动，横梁低得要贴着地滑过去。' },
+    { goal: 110, s: '第四段：隧道在维修，只剩一条道可走。' },
+    { goal: 150, s: '第五段：你冲出了隧道口，天亮了。' }
+  ];
+  var lv = 1, goalSec = 35;
   var speed = 300, dist = 0, spawnT = 0, coinT = 0, running = false, paused = false, raf = null, lastT = 0;
   var bestKey = 'gb_subway_best_v1', best = 0;
   try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
@@ -4536,8 +4689,13 @@ window.GBLOG = GBLOG;
   function hud() {
     S1('subScore', Math.round(score)); S1('subCoin', coinCnt);
     S1('subSpeed', (speed / 300).toFixed(1)); S1('subBest', '最高 ' + best);
+    S1('subLv', lv);
+    var tip = document.getElementById('subTip');
+    if (tip) tip.textContent = '第 ' + lv + ' 关 · 目标：撑过 ' + goalSec + ' 秒（现在 ' + Math.round(dist) + '/' + goalSec + '）';
   }
   function reset() {
+    lv = Math.min(LV.length, gbStoryGet('subway'));
+    goalSec = LV[lv - 1].goal;
     lane = 1; jumpT = 0; slideT = 0; obs = []; coins = []; coinCnt = 0; score = 0;
     speed = 300; dist = 0; spawnT = 0.8; coinT = 0.6; paused = false;
     hud(); draw();
@@ -4561,6 +4719,7 @@ window.GBLOG = GBLOG;
     spawnT -= dt; coinT -= dt;
     if (spawnT <= 0) { spawnObs(); spawnT = Math.max(0.5, 1.25 - dist / 90); }
     if (coinT <= 0) { spawnCoin(); coinT = 0.5 + Math.random() * 0.4; }
+    if (dist >= goalSec) { clearRun(); return; }
     if (jumpT > 0) jumpT -= dt;
     if (slideT > 0) slideT -= dt;
     obs.forEach(function (o) { o.y += speed * dt; });
@@ -4649,6 +4808,20 @@ window.GBLOG = GBLOG;
     if (raf) cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
   }
+  function clearRun() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    score = Math.round(score + coinCnt * 12);
+    if (score > best) { best = score; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    hud();
+    var isLast = lv >= LV.length;
+    if (!isLast) gbStorySet('subway', lv + 1);
+    try { GBLOG.push('STORY', '地铁跑酷 第' + lv + '关 通过'); } catch (e) {}
+    gbStoryShow('地铁跑酷 · 剧情', isLast ? '第 5 关 · 出口' : '第 ' + lv + ' 关 · 通过',
+      LV[lv - 1].s + '<p style="margin-top:10px;color:#e0457b"><b>' +
+      (isLast ? '五段隧道全部跑完，这一趟值了。' : '下一关目标：撑过 ' + LV[lv].goal + ' 秒') + '</b></p>',
+      isLast ? null : begin);
+  }
   function hit() {
     running = false;
     if (raf) cancelAnimationFrame(raf);
@@ -4700,7 +4873,42 @@ window.GBLOG = GBLOG;
   });
   window.__subStart = function () { if (!running) begin(); else lastT = performance.now(); };
   window.__subStop = function () { running = false; if (raf) cancelAnimationFrame(raf); };
+  window.__subClear = function () { clearRun(); };
   window.__subDebug = function () { return { running: running, lane: lane, dist: Math.round(dist), score: Math.round(score), coins: coinCnt, obs: obs.length }; };
+})();
+
+/* ===== 1.3.8 底部两个入口 + 我的页 ===== */
+window.renderMe = function () {
+  var n = '玩家';
+  try { n = localStorage.getItem('gb_nick_v1') || '玩家'; } catch (e) {}
+  var mn = document.getElementById('meNick'), ma = document.getElementById('meAvatar'), ms = document.getElementById('meSub');
+  if (mn) mn.textContent = n;
+  if (ma) ma.textContent = Array.from(n)[0] || '玩';
+  if (ma) { try { ma.style.boxShadow = gbFrameStyle() || ''; } catch (e) {} }
+  var sub = '名字就是账号 · 只存在这台设备';
+  try {
+    var t = localStorage.getItem('gb_join_time_v1');
+    if (t) { var d = new Date(parseInt(t, 10)); sub = '加入于 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日'; }
+  } catch (e) {}
+  if (ms) ms.textContent = sub;
+  try { gbPaintCoins(); } catch (e) {}
+};
+window.show = (function () {
+  var base = window.show || window.__showScreen || function () {};
+  return function (id) { try { base(id); } catch (e) {} if (window.__tabSync) window.__tabSync(id); };
+})();
+(function () {
+  var bar = document.getElementById('tabbar');
+  window.__tabSync = function (id) {
+    if (bar) bar.style.display = (id === 'home' || id === 'viewMe') ? 'flex' : 'none';
+    var a = document.getElementById('tab-home'), b = document.getElementById('tab-me');
+    if (a) a.className = (id === 'home') ? 'on' : '';
+    if (b) b.className = (id === 'viewMe') ? 'on' : '';
+  };
+  var a = document.getElementById('tab-home'), b = document.getElementById('tab-me');
+  if (a) a.addEventListener('click', function () { show('home'); });
+  if (b) b.addEventListener('click', function () { window.renderMe(); show('viewMe'); });
+  window.__tabSync('home');
 })();
 
 /* ===== 1.3.7 启动时给静态界面补一次英文 ===== */
