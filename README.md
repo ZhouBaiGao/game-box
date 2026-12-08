@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.5
+- 版本：1.3.6
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -77,6 +77,8 @@
 - 首页右上角 👤：头像首字、昵称、加入日期、四款游戏最高分、累计在线、上榜条数
 - 可改名字（同样查重）、导出游戏日志、清空本机数据（二次确认）
 
+**1.3.6 移除两款**：`疯狂水世界`、`木筏求生` 已删除，首页与我的账户里都不再有它们；其余游戏与金币商店不变。
+
 **金币 / 商店**（1.3.5 新增）
 
 - 每天上线自动领 100 金币，同一台设备一天只能领一次；金币**不能充值、不能购买**
@@ -109,6 +111,7 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
+| 1.3.6 | 移除疯狂水世界、木筏求生 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.6/lewan-gamebox-1.3.6.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.6/desktop-1.3.6.zip) |
 | 1.3.5 | 金币 + 商店 + 公益入口 + 自动更新 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.5/lewan-gamebox-1.3.5.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.5/desktop-1.3.5.zip) |
 | 1.3.4 | 投诉入口 + 网页管理台 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.4/lewan-gamebox-1.3.4.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.4/desktop-1.3.4.zip) |
 | 1.3.3 | 起名账号 + 我的账户 + 水世界 / 木筏 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/lewan-gamebox-1.3.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/desktop-1.3.3.zip) |
@@ -124,7 +127,7 @@
 | 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
 | 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
-全部版本的源码快照（14 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.5/all-versions-source-1.3.5.zip)
+全部版本的源码快照（15 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.6/all-versions-source-1.3.6.zip)
 
 ## 目录结构
 
