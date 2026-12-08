@@ -207,6 +207,19 @@
 .updbar.hidden { display: none; }
 .updbar span { flex: 1; font-size: 12px; font-weight: 800; color: #8a5a2b; }
 .updbar b { font-size: 12px; font-weight: 900; color: #fff; background: #ff9db6; border-radius: 10px; padding: 6px 11px; cursor: pointer; }
+/* ===== 1.3.7 新增界面样式 ===== */
+.sw-card { background: rgba(255,255,255,.94); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(205,150,180,.16); }
+.sw-who { font-size: 13px; font-weight: 900; color: #6a4a68; }
+.sw-need { font-size: 26px; letter-spacing: 5px; margin: 6px 0 2px; }
+.sw-made { font-size: 26px; letter-spacing: 5px; min-height: 34px; color: #3f9c4f; }
+.sw-time { width: 100%; height: 6px; border-radius: 99px; background: rgba(255,255,255,.55); overflow: hidden; margin: 0 0 8px; }
+.sw-time > i { display: block; height: 100%; background: linear-gradient(90deg,#ff9a76,#ff6f92); transition: width .12s linear; }
+.sw-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.sw-btns button { border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.92); border-radius: 14px; padding: 10px 6px; font-family: inherit; font-size: 13px; font-weight: 900; color: #6a4a68; cursor: pointer; box-shadow: 0 6px 16px rgba(205,150,180,.16); }
+.sw-btns button:active { transform: scale(.97); }
+.sw-btns button i { display: block; font-size: 24px; font-style: normal; margin-bottom: 2px; }
+#seaCanvas { display: block; width: 100%; height: auto; border-radius: 16px; background: #2aa8dd; touch-action: none; box-shadow: 0 10px 26px rgba(60,120,160,.25); }
+#subCanvas { display: block; width: 100%; height: auto; border-radius: 16px; background: #1a2b45; touch-action: none; box-shadow: 0 10px 26px rgba(40,60,90,.3); }
 .hero { background: linear-gradient(135deg, #ffe3ea, #efe4ff 60%, #e3f0ff); border-radius: 20px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.9); box-shadow: 0 10px 24px rgba(180,140,180,.18); }
 .hero b { display: block; font-size: 16px; color: #4a2f4d; margin-bottom: 3px; }
 .hero span { font-size: 12px; color: #7f6280; line-height: 1.5; }
@@ -376,7 +389,7 @@ body.lang-en .hero span{font-size:13px}
             backdrop-filter: blur(3px); color: #fff; text-align: center; }
 .snk-over-t { font-size: 17px; font-weight: 800; }
 .snk-over-s { font-size: 12.5px; opacity: .92; }
-#snakeOver.hidden { display: none; }
+#snakeOver.hidden, #seaOver.hidden, #subOver.hidden { display: none; }
 .snk-over button { margin-top: 6px; width: 150px; height: 40px; border: none; border-radius: 20px;
                    background: linear-gradient(180deg,#ff9db6,#f4638c); color: #fff; font-size: 14px;
                    font-weight: 800; box-shadow: 0 8px 18px rgba(240,90,130,.35); }
@@ -473,7 +486,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.6 · 生效日期 2026 年 12 月 8 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.7 · 生效日期 2026 年 12 月 8 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -554,6 +567,82 @@ body.lang-en .hero span{font-size:13px}
   <div class="bhint">装扮只存在这台设备。每个分类只能装备一件。</div>
 </div>
 
+<!-- ===== 1.3.7 新增：疯狂水世界 / 沙威玛传奇 / 地铁跑酷 ===== -->
+<div id="viewSea" class="screen">
+  <div class="bhead">
+    <button class="back" id="seaBack" aria-label="返回">‹</button>
+    <h2>疯狂水世界 <small id="seaBest">最高 0</small></h2>
+    <button class="back" id="seaPause" aria-label="暂停">⏸</button>
+  </div>
+  <div class="snk-hud">
+    <div class="snk-item"><span class="label">分数</span><span class="value" id="seaScore">0</span></div>
+    <div class="snk-item"><span class="label">木头</span><span class="value" id="seaWood">0</span></div>
+    <div class="snk-item"><span class="label">鱼</span><span class="value" id="seaFish">0</span></div>
+    <div class="snk-item"><span class="label">屋子</span><span class="value" id="seaHouse">0</span></div>
+  </div>
+  <div class="sw-time"><i id="seaTimeBar" style="width:100%"></i></div>
+  <div class="snk-stage">
+    <canvas id="seaCanvas"></canvas>
+    <div id="seaOver" class="snk-over">
+      <div class="snk-over-t">点海面捞木头</div>
+      <div class="snk-over-s">攒够 5 木头 + 3 鱼就能盖一间屋</div>
+      <button id="seaAgain" class="primary">开始玩</button>
+    </div>
+  </div>
+  <div class="snk-pad" id="seaPad" style="grid-template-columns:1fr">
+    <button id="seaBuild">🏠 盖屋子（木 5 · 鱼 3）</button>
+  </div>
+  <div class="bhint">点海上漂来的木头和鱼就收进仓；顶上那条是饥饿，空了就结束，吃鱼能回。屋子越多分越高。</div>
+</div>
+
+<div id="viewShawarma" class="screen">
+  <div class="bhead">
+    <button class="back" id="swBack" aria-label="返回">‹</button>
+    <h2>沙威玛传奇 <small id="swBest">最高 0</small></h2>
+    <button class="back" id="swPause" aria-label="暂停">⏸</button>
+  </div>
+  <div class="snk-hud">
+    <div class="snk-item"><span class="label">进账</span><span class="value" id="swCoins">0</span></div>
+    <div class="snk-item"><span class="label">连击</span><span class="value" id="swCombo">0</span></div>
+    <div class="snk-item"><span class="label">赶走顾客</span><span class="value" id="swAngry">0/3</span></div>
+  </div>
+  <div class="sw-card">
+    <div class="sw-who" id="swWho">顾客点单中…</div>
+    <div class="sw-need" id="swOrder"></div>
+    <div class="sw-made" id="swMade"></div>
+    <div class="sw-time"><i id="swTimeBar" style="width:100%"></i></div>
+  </div>
+  <div class="sw-btns" id="swBtns"></div>
+  <div class="bhint">按顾客点单的顺序点食材（饼 → 肉 → 菜 → 酱），点错就要重来；每次限时 18 秒，赶走 3 个顾客就打烊。</div>
+</div>
+
+<div id="viewSubway" class="screen">
+  <div class="bhead">
+    <button class="back" id="subBack" aria-label="返回">‹</button>
+    <h2>地铁跑酷 <small id="subBest">最高 0</small></h2>
+    <button class="back" id="subPause" aria-label="暂停">⏸</button>
+  </div>
+  <div class="snk-hud">
+    <div class="snk-item"><span class="label">分数</span><span class="value" id="subScore">0</span></div>
+    <div class="snk-item"><span class="label">金币</span><span class="value" id="subCoin">0</span></div>
+    <div class="snk-item"><span class="label">速度</span><span class="value" id="subSpeed">1.0</span></div>
+  </div>
+  <div class="snk-stage">
+    <canvas id="subCanvas"></canvas>
+    <div id="subOver" class="snk-over">
+      <div class="snk-over-t">滑动换道开跑</div>
+      <div class="snk-over-s">上滑跳过栏板，下滑钻过横梁，别撞上</div>
+      <button id="subAgain" class="primary">开始跑</button>
+    </div>
+  </div>
+  <div class="snk-pad" id="subPad">
+    <button data-act="left" aria-label="左">◀</button>
+    <button data-act="jump" aria-label="跳">▲</button>
+    <button data-act="right" aria-label="右">▶</button>
+  </div>
+  <div class="bhint">手机上在画面里左右划换道、上划跳、下划钻；电脑用 ← → 和 ↑ ↓，空格暂停。</div>
+</div>
+
 <div id="home" class="screen on">
   <header class="home-head">
     <h1>乐玩游戏盒</h1>
@@ -587,14 +676,38 @@ body.lang-en .hero span{font-size:13px}
     <div class="card g6 big" data-flow="snake">
       <span class="badge">街机 · 手机电脑都能玩</span>
       <span class="cover">🐍</span>
-      <span class="name">贪吃蛇</span>
-      <span class="desc">吃苹果变长，撞墙撞自己就结束</span>
+      <span class="name">经典贪吃蛇</span>
+      <span class="desc">绿蛇吃红苹果，越吃越长，别咬到自己</span>
     </div>
     <div class="card g7 big" data-flow="plumber">
       <span class="badge">横版闯关 · 手机电脑都能玩</span>
       <span class="cover">🍄</span>
       <span class="name">水管工</span>
       <span class="desc">跳过水管、踩扁小怪，跑到终点旗</span>
+    </div>
+    <div class="card g8 big" data-flow="sea">
+      <span class="badge">海上建造 · 手残也能玩</span>
+      <span class="cover">🌊</span>
+      <span class="name">疯狂水世界</span>
+      <span class="desc">捞木头捡鱼，盖满自己的海上小屋</span>
+    </div>
+    <div class="card g3 big" data-flow="shawarma">
+      <span class="badge">节奏经营 · 手机电脑都能玩</span>
+      <span class="cover">🌯</span>
+      <span class="name">沙威玛传奇</span>
+      <span class="desc">按单子顺序叠料，做对就进账</span>
+    </div>
+    <div class="card g2 big" data-flow="subway">
+      <span class="badge">跑酷 · 滑动换道</span>
+      <span class="cover">🚇</span>
+      <span class="name">地铁跑酷</span>
+      <span class="desc">三条道里躲栏板、钻横梁、捡金币</span>
+    </div>
+    <div class="card g9 big" data-flow="mario">
+      <span class="badge">横版闯关 · 经典下水道</span>
+      <span class="cover">🧱</span>
+      <span class="name">经典马里奥 · 下水道</span>
+      <span class="desc">钻进地下水管，跳过砖块踩小怪到终点</span>
     </div>
   </div>
   <button class="bhh" id="bhhOpen" aria-label="宝贝回家 公益寻人">
@@ -711,7 +824,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="viewPlumber" class="screen">
   <div class="bhead">
     <button class="back" id="plumberBack" aria-label="返回">‹</button>
-    <h2>水管工 <small id="plBest">最高 0</small></h2>
+    <h2><span id="plTitle">水管工</span> <small id="plBest">最高 0</small></h2>
     <button class="back" id="plPause" aria-label="暂停">⏸</button>
   </div>
   <div class="snk-hud">
@@ -779,7 +892,7 @@ body.lang-en .hero span{font-size:13px}
 
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.3.6';
+window.GB_VERSION = '1.3.7';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -802,7 +915,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.6 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.3.6 · Effective Dec 8, 2026',
+  '乐玩游戏盒 · 版本 1.3.7 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.3.7 · Effective Dec 8, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -1066,7 +1179,46 @@ var DICT = {
   '五子棋': 'Gomoku',
   '井字棋': 'Tic-Tac-Toe',
   '四子棋': 'Connect Four',
-  '黑白棋': 'Reversi'
+  '黑白棋': 'Reversi',
+
+  /* 1.3.7 新增玩法 */
+  '经典贪吃蛇': 'Classic Snake',
+  '绿蛇吃红苹果，越吃越长，别咬到自己': 'A green snake eating red apples — the longer you get, the easier you bite yourself',
+  '疯狂水世界': 'Crazy Water World',
+  '海上建造 · 手残也能玩': 'Ocean building · easy to play',
+  '捞木头捡鱼，盖满自己的海上小屋': 'Gather driftwood and fish, then build your own floating home',
+  '沙威玛传奇': 'Shawarma Legend',
+  '节奏经营 · 手机电脑都能玩': 'Rhythm cooking · phone & desktop',
+  '按单子顺序叠料，做对就进账': 'Stack the fillings in order, get paid when it is right',
+  '地铁跑酷': 'Subway Surf',
+  '跑酷 · 滑动换道': 'Runner · swipe to switch lanes',
+  '三条道里躲栏板、钻横梁、捡金币': 'Dodge barriers, duck beams and grab coins across three lanes',
+  '经典马里奥 · 下水道': 'Classic Mario · Sewer',
+  '横版闯关 · 经典下水道': 'Side-scroller · classic sewer',
+  '钻进地下水管，跳过砖块踩小怪到终点': 'Dive into the sewer, hop the bricks and stomp your way to the flag',
+  '点海面捞木头': 'Tap the sea to gather wood',
+  '攒够 5 木头 + 3 鱼就能盖一间屋': 'Gather 5 wood + 3 fish to build one house',
+  '开始玩': 'Play',
+  '盖屋子（木 5 · 鱼 3）': 'Build a house (5 wood · 3 fish)',
+  '点海上漂来的木头和鱼就收进仓；顶上那条是饥饿，空了就结束，吃鱼能回。屋子越多分越高。': 'Tap floating wood and fish to collect them. The top bar is hunger — run it to zero and the run ends; fish refills it. More houses, higher score.',
+  '分数': 'Score',
+  '木头': 'Wood',
+  '鱼': 'Fish',
+  '屋子': 'Houses',
+  '进账': 'Earned',
+  '连击': 'Combo',
+  '赶走顾客': 'Lost customers',
+  '一个顾客走了，别让他等太久': 'A customer left — do not keep them waiting',
+  '按顾客点单的顺序点食材（饼 → 肉 → 菜 → 酱），点错就要重来；每次限时 18 秒，赶走 3 个顾客就打烊。': 'Tap the fillings in the order the customer asked (bread, meat, veg, sauce). A mistake resets the wrap. 18 seconds per order; lose 3 customers and the shop closes.',
+  '三条道里左右换道、上划跳、下划钻；电脑用 ←/→ 和 ↑/↓，空格暂停。': 'Swipe left/right to change lanes, up to jump, down to slide. On desktop use ←/→ and ↑/↓; Space pauses.',
+  '打烊啦': 'Closed for the day',
+  '今天进账': 'Today',
+  '金币': 'Coins',
+  '速度': 'Speed',
+  '生命': 'Lives',
+  '再来一天': 'Play again',
+  '再来一局': 'Play again',
+
 };
 
 var RULES = [
@@ -1243,7 +1395,7 @@ function bindLangBtn() {
 
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
 (function () {
-  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewBoard', 'viewRank', 'viewAccount', 'viewShop'];
+  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewSea', 'viewShawarma', 'viewSubway', 'viewBoard', 'viewRank', 'viewAccount', 'viewShop'];
   function show(id) {
     VIEWS.forEach(function (v) {
       var el = document.getElementById(v);
@@ -1435,6 +1587,10 @@ function bindLangBtn() {
       if (flow === 'match' || game === 'match') { enterMatch(); return; }
       if (flow === 'snake') { enterSnake(); return; }
       if (flow === 'plumber') { enterPlumber(); return; }
+      if (flow === 'sea') { enterSea(); return; }
+      if (flow === 'shawarma') { enterShawarma(); return; }
+      if (flow === 'subway') { enterSubway(); return; }
+      if (flow === 'mario') { enterMario(); return; }
       if (game) enterBoard(game);
     });
   });
@@ -1472,6 +1628,37 @@ function bindLangBtn() {
       if (!seen) showGuide('plumber');
     }, 60);
   }
+  function enterSea() {
+    show('viewSea');
+    setTimeout(function () { window.__seaStart && window.__seaStart(); }, 60);
+  }
+  document.getElementById('seaBack').addEventListener('click', function () {
+    if (window.__seaStop) window.__seaStop();
+    show('home');
+  });
+  function enterShawarma() {
+    show('viewShawarma');
+    setTimeout(function () { window.__swStart && window.__swStart(); }, 60);
+  }
+  document.getElementById('swBack').addEventListener('click', function () {
+    if (window.__swStop) window.__swStop();
+    show('home');
+  });
+  function enterSubway() {
+    show('viewSubway');
+    setTimeout(function () { window.__subStart && window.__subStart(); }, 60);
+  }
+  document.getElementById('subBack').addEventListener('click', function () {
+    if (window.__subStop) window.__subStop();
+    show('home');
+  });
+  function enterMario() {
+    show('viewPlumber');
+    setTimeout(function () {
+      window.__plumberMode && window.__plumberMode('sewer');
+      window.__plumberStart && window.__plumberStart();
+    }, 60);
+  }
   document.getElementById('plumberBack').addEventListener('click', function () {
     if (window.__plumberStop) window.__plumberStop();
     show('home');
@@ -1484,8 +1671,9 @@ function bindLangBtn() {
 
   /* ---- 排行榜：本地在线时长统计 ---- */
   var RK_KEY = 'gb_rank_v1', NICK_KEY = 'gb_nick_v1', TOT_KEY = 'gb_total_v1';
-  var GNAME = { home: '大厅', chess: '棋盘大厅', match: '水果消消乐', snake: '贪吃蛇', plumber: '水管工',
-                gomoku: '五子棋', tictactoe: '井字棋', connect4: '四子棋', reversi: '黑白棋' };
+  var GNAME = { home: '大厅', chess: '棋盘大厅', match: '水果消消乐', snake: '经典贪吃蛇', plumber: '水管工',
+                gomoku: '五子棋', tictactoe: '井字棋', connect4: '四子棋', reversi: '黑白棋',
+                sea: '疯狂水世界', shawarma: '沙威玛传奇', subway: '地铁跑酷', mario: '经典马里奥 · 下水道' };
   function rkLoad() {
     var a = [];
     try { a = JSON.parse(localStorage.getItem(RK_KEY) || '[]'); } catch (e) { a = []; }
@@ -1814,8 +2002,11 @@ function bindLangBtn() {
 
   /* ---- 我的账户 ---- */
   var BEST_KEYS = [
-    ['贪吃蛇', 'gb_snake_best_v1'],
+    ['经典贪吃蛇', 'gb_snake_best_v1'],
     ['水管工', 'gb_plumber_best_v1'],
+    ['疯狂水世界', 'gb_sea_best_v1'],
+    ['沙威玛传奇', 'gb_shawarma_best_v1'],
+    ['地铁跑酷', 'gb_subway_best_v1'],
   ];
   function fmtMin(sec) {
     sec = Math.max(0, Math.round(sec));
@@ -3723,15 +3914,31 @@ window.GBLOG = GBLOG;
   var PW = 22, PH = 30;
   var PIPE_W = 46, PIPE_TOP = 18;
 
-  var L = {
-    w: 3400, ground: 236,
-    pipes: [{ x: 400, h: 52 }, { x: 700, h: 86 }, { x: 1040, h: 52 }, { x: 1560, h: 104 },
-            { x: 2080, h: 52 }, { x: 2620, h: 86 }],
-    bricks: [{ x: 540, y: 156, w: 96 }, { x: 1230, y: 138, w: 120 },
-             { x: 1860, y: 156, w: 96 }, { x: 2400, y: 138, w: 120 }],
-    foes: [{ x: 620, r: 70 }, { x: 1150, r: 80 }, { x: 1800, r: 90 }, { x: 2320, r: 90 }, { x: 2900, r: 70 }],
-    flag: 3160
+  var LEVELS = {
+    classic: {
+      w: 3400, ground: 236,
+      pipes: [{ x: 400, h: 52 }, { x: 700, h: 86 }, { x: 1040, h: 52 }, { x: 1560, h: 104 },
+              { x: 2080, h: 52 }, { x: 2620, h: 86 }],
+      bricks: [{ x: 540, y: 156, w: 96 }, { x: 1230, y: 138, w: 120 },
+               { x: 1860, y: 156, w: 96 }, { x: 2400, y: 138, w: 120 }],
+      foes: [{ x: 620, r: 70 }, { x: 1150, r: 80 }, { x: 1800, r: 90 }, { x: 2320, r: 90 }, { x: 2900, r: 70 }],
+      flag: 3160
+    },
+    sewer: {
+      w: 3000, ground: 236,
+      theme: { sky0: '#0e1a2b', sky1: '#22405c', hill: '#14324a',
+               g0: '#6d5c40', g1: '#3b3020', brick: '#9c5f34',
+               pipeA: '#2b6b4a', pipeB: '#3f8f63', pipeC: '#5fc98b' },
+      pipes: [{ x: 360, h: 68 }, { x: 660, h: 120 }, { x: 900, h: 56 }, { x: 1180, h: 96 },
+              { x: 1520, h: 68 }, { x: 1810, h: 112 }, { x: 2150, h: 56 }, { x: 2460, h: 92 }],
+      bricks: [{ x: 480, y: 150, w: 128 }, { x: 780, y: 130, w: 96 }, { x: 1260, y: 148, w: 144 },
+               { x: 1680, y: 128, w: 128 }, { x: 2020, y: 150, w: 112 }, { x: 2340, y: 136, w: 128 }],
+      foes: [{ x: 560, r: 60 }, { x: 1000, r: 70 }, { x: 1400, r: 80 }, { x: 1900, r: 80 },
+             { x: 2220, r: 70 }, { x: 2600, r: 80 }],
+      flag: 2820
+    }
   };
+  var MODE = 'classic', L = LEVELS.classic;
   var bestKey = 'gb_plumber_best_v1';
   var p, coins, foes, cam, score, coinCnt, lives, running, over, won, paused, raf = null, last = 0, acc = 0, keys = {};
   var best = 0;
@@ -3856,8 +4063,8 @@ window.GBLOG = GBLOG;
   function render() {
     ctx.setTransform(2, 0, 0, 2, 0, 0);
     var sky = ctx.createLinearGradient(0, 0, 0, VH);
-    var BGP = gbBgPal();
-    sky.addColorStop(0, BGP.sky); sky.addColorStop(.72, BGP.sky2);
+    var TH = L.theme, BGP = gbBgPal();
+    sky.addColorStop(0, TH ? TH.sky0 : BGP.sky); sky.addColorStop(.72, TH ? TH.sky1 : BGP.sky2);
     ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, VH);
     // 云 + 远山
     ctx.fillStyle = 'rgba(255,255,255,.9)';
@@ -3866,7 +4073,7 @@ window.GBLOG = GBLOG;
       ctx.beginPath();
       ctx.arc(x, c[1], c[2], 0, Math.PI * 2); ctx.arc(x + c[2] * .8, c[1] + 4, c[2] * .7, 0, Math.PI * 2); ctx.fill();
     });
-    ctx.fillStyle = '#8fd08a';
+    ctx.fillStyle = TH ? TH.hill : '#8fd08a';
     [[150, 60], [560, 44], [980, 68]].forEach(function (h) {
       var x = h[0] - cam * 0.5;
       ctx.beginPath(); ctx.moveTo(x, L.ground); ctx.lineTo(x + h[1], L.ground - h[1]); ctx.lineTo(x + h[1] * 2, L.ground); ctx.fill();
@@ -3876,8 +4083,8 @@ window.GBLOG = GBLOG;
     ctx.translate(-cam, 0);
 
     // 地面
-    ctx.fillStyle = '#6cbf5a'; ctx.fillRect(-40, L.ground, L.w + 80, 8);
-    ctx.fillStyle = '#b8794a'; ctx.fillRect(-40, L.ground + 8, L.w + 80, VH - L.ground);
+    ctx.fillStyle = TH ? TH.g0 : '#6cbf5a'; ctx.fillRect(-40, L.ground, L.w + 80, 8);
+    ctx.fillStyle = TH ? TH.g1 : '#b8794a'; ctx.fillRect(-40, L.ground + 8, L.w + 80, VH - L.ground);
     ctx.strokeStyle = 'rgba(120,70,40,.45)'; ctx.lineWidth = 1;
     for (var gx = Math.floor(cam / 32) * 32 - 32; gx < cam + VW + 32; gx += 32) {
       ctx.beginPath(); ctx.moveTo(gx, L.ground + 8); ctx.lineTo(gx, VH); ctx.stroke();
@@ -3886,7 +4093,7 @@ window.GBLOG = GBLOG;
 
     // 砖块
     L.bricks.forEach(function (b) {
-      ctx.fillStyle = '#c07a3e'; ctx.fillRect(b.x, b.y, b.w, 16);
+      ctx.fillStyle = TH ? TH.brick : '#c07a3e'; ctx.fillRect(b.x, b.y, b.w, 16);
       ctx.strokeStyle = 'rgba(120,70,40,.6)'; ctx.strokeRect(b.x + .5, b.y + .5, b.w - 1, 15);
       for (var i = 16; i < b.w; i += 16) { ctx.beginPath(); ctx.moveTo(b.x + i, b.y); ctx.lineTo(b.x + i, b.y + 16); ctx.stroke(); }
       ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(b.x, b.y, b.w, 3);
@@ -3895,10 +4102,10 @@ window.GBLOG = GBLOG;
     // 水管
     L.pipes.forEach(function (q) {
       var top = L.ground - q.h;
-      ctx.fillStyle = '#2f9e44'; ctx.fillRect(q.x + 5, top + PIPE_TOP, PIPE_W - 10, q.h - PIPE_TOP);
-      ctx.fillStyle = '#4ec163'; ctx.fillRect(q.x + 5, top + PIPE_TOP, 13, q.h - PIPE_TOP);
-      ctx.fillStyle = '#2f9e44'; ctx.fillRect(q.x, top, PIPE_W, PIPE_TOP);
-      ctx.fillStyle = '#5ed874'; ctx.fillRect(q.x + 4, top + 3, 15, PIPE_TOP - 6);
+      ctx.fillStyle = TH ? TH.pipeA : '#2f9e44'; ctx.fillRect(q.x + 5, top + PIPE_TOP, PIPE_W - 10, q.h - PIPE_TOP);
+      ctx.fillStyle = TH ? TH.pipeB : '#4ec163'; ctx.fillRect(q.x + 5, top + PIPE_TOP, 13, q.h - PIPE_TOP);
+      ctx.fillStyle = TH ? TH.pipeA : '#2f9e44'; ctx.fillRect(q.x, top, PIPE_W, PIPE_TOP);
+      ctx.fillStyle = TH ? TH.pipeC : '#5ed874'; ctx.fillRect(q.x + 4, top + 3, 15, PIPE_TOP - 6);
       ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.strokeRect(q.x + .5, top + .5, PIPE_W - 1, PIPE_TOP - 1);
     });
 
@@ -3984,6 +4191,13 @@ window.GBLOG = GBLOG;
     paused = !paused;
     if (paused) showOver('已暂停', '点一下继续'); else hideOver();
   };
+  window.__plumberMode = function (m) {
+    MODE = (m === 'sewer') ? 'sewer' : 'classic';
+    L = LEVELS[MODE];
+    resetLevel(false);
+    var tt = document.getElementById('plTitle');
+    if (tt) tt.textContent = MODE === 'sewer' ? '经典马里奥 · 下水道' : '水管工';
+  };
   window.__plumberWarp = function (x, y) { p.x = x; if (typeof y === 'number') p.y = y; cam = Math.max(0, Math.min(L.w - VW, p.x - 150)); };
   window.__plumberDebug = function () {
     return { running: running, paused: paused, over: over, won: won, x: p && Math.round(p.x), y: p && Math.round(p.y),
@@ -4040,6 +4254,457 @@ window.GBLOG = GBLOG;
   updHud();
   render();
 })();
+
+/* ================= 疯狂水世界（海上建造） ================= */
+(function () {
+  var cv = document.getElementById('seaCanvas'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W = 360, H = 470, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = '100%'; cv.style.height = 'auto';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var over = document.getElementById('seaOver');
+  var bestKey = 'gb_sea_best_v1', best = 0;
+  try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
+  var items = [], houses = 0, wood = 0, fish = 0, score = 0, hunger = 100;
+  var running = false, paused = false, ended = false, raf = null, lastT = 0, spawnT = 0, elapsed = 0;
+
+  function S1(id, v) { var e = document.getElementById(id); if (e) e.textContent = String(v); }
+  function hud() {
+    S1('seaScore', Math.round(score)); S1('seaWood', wood); S1('seaFish', fish); S1('seaHouse', houses);
+    S1('seaBest', '最高 ' + best);
+    var b = document.getElementById('seaTimeBar'); if (b) b.style.width = Math.max(0, Math.min(100, hunger)) + '%';
+  }
+  function reset() {
+    items = []; houses = 0; wood = 0; fish = 0; score = 0; hunger = 100;
+    spawnT = 0; elapsed = 0; ended = false; paused = false;
+    hud(); draw();
+  }
+  function spawn() {
+    var kind = Math.random() < 0.55 ? 'wood' : 'fish';
+    items.push({ x: W + 30, y: 70 + Math.random() * (H - 200), kind: kind, vx: -(46 + Math.random() * 46), t: Math.random() * 6 });
+  }
+  function collect(lx, ly) {
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i], dx = it.x - lx, dy = it.y - ly;
+      if (dx * dx + dy * dy < 36 * 36) {
+        items.splice(i, 1);
+        if (it.kind === 'wood') { wood++; score += 12; }
+        else { fish++; score += 8; hunger = Math.min(100, hunger + 12); }
+        hud();
+        gbToast(it.kind === 'wood' ? '木头 +1' : '鱼 +1');
+        return true;
+      }
+    }
+    return false;
+  }
+  function step(dt) {
+    elapsed += dt;
+    hunger = Math.max(0, hunger - dt * 0.85);
+    spawnT -= dt;
+    if (spawnT <= 0) { spawn(); spawnT = 0.55 + Math.random() * 0.5; }
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      it.x += it.vx * dt; it.t += dt;
+      if (it.x < -40) items.splice(i, 1);
+    }
+    score += dt * 3;
+    if (hunger <= 0) { gameOver(); return; }
+    hud();
+  }
+  function draw() {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#7fd8ff'); g.addColorStop(.55, '#2aa8dd'); g.addColorStop(1, '#116a96');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 太阳
+    ctx.fillStyle = 'rgba(255,246,200,.9)';
+    ctx.beginPath(); ctx.arc(W - 56, 54, 26, 0, Math.PI * 2); ctx.fill();
+    // 海面波纹
+    ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2;
+    for (var y = 90; y < H; y += 34) {
+      ctx.beginPath();
+      for (var x = -10; x < W + 10; x += 12) {
+        var yy = y + Math.sin((x + elapsed * 40 + y) / 26) * 3;
+        if (x === -10) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+    }
+    // 自己的海上平台
+    var deckW = 132, deckX = W / 2 - deckW / 2, deckY = H - 92;
+    ctx.fillStyle = 'rgba(6,40,60,.35)';
+    ctx.beginPath(); ctx.ellipse(W / 2, deckY + 20, deckW / 2 + 6, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8a5a2b'; ctx.fillRect(deckX, deckY, deckW, 20);
+    ctx.fillStyle = '#b9793d'; ctx.fillRect(deckX, deckY, deckW, 8);
+    ctx.fillStyle = '#7a4a1f'; ctx.fillRect(deckX - 4, deckY - 6, deckW + 8, 6);
+    for (var h = 0; h < houses; h++) {
+      var col = h % 4, row = Math.floor(h / 4);
+      var hx = deckX + 6 + col * 30, hy = deckY - 34 - row * 34;
+      ctx.fillStyle = '#fff3e0'; ctx.fillRect(hx, hy, 26, 28);
+      ctx.fillStyle = '#e8453c';
+      ctx.beginPath(); ctx.moveTo(hx - 3, hy); ctx.lineTo(hx + 13, hy - 13); ctx.lineTo(hx + 29, hy); ctx.fill();
+      ctx.fillStyle = 'rgba(120,180,220,.9)'; ctx.fillRect(hx + 5, hy + 7, 7, 8);
+      ctx.fillRect(hx + 15, hy + 7, 7, 8);
+    }
+    // 漂浮物
+    items.forEach(function (it) {
+      var bob = Math.sin(it.t * 3 + it.x / 40) * 4;
+      ctx.save(); ctx.translate(it.x, it.y + bob);
+      if (it.kind === 'wood') {
+        ctx.fillStyle = '#a0672f';
+        ctx.fillRect(-20, -8, 40, 16);
+        ctx.fillStyle = '#c78a4a'; ctx.fillRect(-20, -8, 40, 5);
+        ctx.fillStyle = 'rgba(90,55,25,.6)'; ctx.fillRect(-3, -8, 3, 16); ctx.fillRect(9, -8, 3, 16);
+      } else {
+        ctx.fillStyle = '#ff8f4d';
+        ctx.beginPath(); ctx.ellipse(0, 0, 19, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffb47a';
+        ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-28, -9); ctx.lineTo(-28, 9); ctx.fill();
+        ctx.fillStyle = '#2b2b2b';
+        ctx.beginPath(); ctx.arc(9, -3, 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+  function loop(t) {
+    if (!running) return;
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0);
+    lastT = t;
+    if (!paused) step(dt);
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function begin() {
+    reset();
+    running = true; over.classList.add('hidden');
+    lastT = performance.now();
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(loop);
+  }
+  function gameOver() {
+    if (ended) return;
+    ended = true; running = false;
+    if (raf) cancelAnimationFrame(raf);
+    score = Math.round(score + houses * 200);
+    if (score > best) { best = score; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    hud();
+    try { GBLOG.push('GAME', '水世界结束 分数=' + score + ' 屋子=' + houses); } catch (e) {}
+    var t = over.querySelector('.snk-over-t'), s = over.querySelector('.snk-over-s');
+    if (t) t.textContent = '撑不住啦';
+    if (s) s.textContent = '本局 ' + score + ' 分 · 盖了 ' + houses + ' 间屋 · 活了 ' + Math.round(elapsed) + ' 秒';
+    over.classList.remove('hidden');
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (!running) { begin(); return; }
+    if (paused) return;
+    var r = cv.getBoundingClientRect();
+    var lx = (e.clientX - r.left) / r.width * W;
+    var ly = (e.clientY - r.top) / r.height * H;
+    collect(lx, ly);
+  });
+  document.getElementById('seaBuild').addEventListener('click', function () {
+    if (!running) { begin(); return; }
+    if (wood < 5 || fish < 3) { gbToast('还差料：要木 5 · 鱼 3'); return; }
+    if (houses >= 8) { gbToast('平台盖满了，最多 8 间'); return; }
+    wood -= 5; fish -= 3; houses++; score += 120;
+    hud(); gbToast('盖好一间屋 +120');
+  });
+  document.getElementById('seaAgain').addEventListener('click', begin);
+  document.getElementById('seaPause').addEventListener('click', function () {
+    if (!running) { begin(); return; }
+    paused = !paused;
+    if (paused) { var t = over.querySelector('.snk-over-t'), s = over.querySelector('.snk-over-s'); if (t) t.textContent = '已暂停'; if (s) s.textContent = '点一下继续'; over.classList.remove('hidden'); }
+    else over.classList.add('hidden');
+  });
+  window.__seaStart = function () { if (!running) begin(); else { lastT = performance.now(); } };
+  window.__seaStop = function () { running = false; if (raf) cancelAnimationFrame(raf); };
+  window.__seaDebug = function () { return { running: running, houses: houses, wood: wood, fish: fish, score: Math.round(score), hunger: Math.round(hunger), items: items.map(function (i) { return { x: Math.round(i.x), y: Math.round(i.y), k: i.kind }; }) }; };
+})();
+
+/* ================= 沙威玛传奇 ================= */
+(function () {
+  var btns = document.getElementById('swBtns'); if (!btns) return;
+  var ING = [['🫓', '饼'], ['🥩', '肉'], ['🥬', '菜'], ['🧄', '酱'], ['🧅', '葱'], ['🌶️', '辣']];
+  var bestKey = 'gb_shawarma_best_v1', best = 0;
+  try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
+  var coins = 0, combo = 0, angry = 0, order = [], idx = 0, left = 0, running = false, timer = null;
+  function S1(id, v) { var e = document.getElementById(id); if (e) e.textContent = String(v); }
+  function hud() {
+    S1('swCoins', coins); S1('swCombo', combo); S1('swAngry', angry + '/3'); S1('swBest', '最高 ' + best);
+    var bar = document.getElementById('swTimeBar');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, left / 18 * 100)) + '%';
+  }
+  function paintOrder() {
+    var o = document.getElementById('swOrder'), m = document.getElementById('swMade');
+    if (o) o.textContent = order.map(function (k) { return ING[k][0] + ING[k][1]; }).join(' ');
+    if (m) m.textContent = order.slice(0, idx).map(function (k) { return ING[k][0] + ING[k][1]; }).join(' ');
+  }
+  function newOrder() {
+    order = [];
+    for (var i = 0; i < 4; i++) order.push(Math.floor(Math.random() * ING.length));
+    idx = 0; left = 18;
+    var who = document.getElementById('swWho');
+    if (who) who.textContent = '顾客 ' + (coins + 1) + ' 号点单：跟着顺序叠';
+    paintOrder(); hud();
+  }
+  function tick() {
+    if (!running) return;
+    left -= 0.1;
+    if (left <= 0) { angry++; combo = 0; gbToast('顾客走了 -1'); if (angry >= 3) { over(); return; } newOrder(); }
+    hud();
+  }
+  function over() {
+    running = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    if (coins > best) { best = coins; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    try { GBLOG.push('GAME', '沙威玛打烊 进账=' + coins); } catch (e) {}
+    var who = document.getElementById('swWho');
+    if (who) who.textContent = '打烊啦 · 今天进账 ' + coins + ' 金币（最高 ' + best + '）';
+    var mo = document.getElementById('swMade');
+    if (mo) mo.textContent = '点「再来一天」重新开张';
+    if (!document.getElementById('swRestart')) {
+      var rb = document.createElement('button');
+      rb.id = 'swRestart'; rb.type = 'button';
+      rb.innerHTML = '<i>🔁</i><span>再来一天</span>';
+      rb.addEventListener('click', start);
+      btns.appendChild(rb);
+    }
+    hud();
+  }
+  function tap(i) {
+    if (!running) { start(); return; }
+    if (i === order[idx]) {
+      idx++; paintOrder();
+      if (idx >= order.length) {
+        coins += 10 + combo * 3; combo++;
+        gbToast('+ ' + (10 + (combo - 1) * 3) + ' 金币');
+        newOrder();
+      }
+    } else {
+      combo = 0; idx = 0; paintOrder();
+      gbToast('点错了，重来');
+    }
+    hud();
+  }
+  function start() {
+    coins = 0; combo = 0; angry = 0; running = true;
+    var rb = document.getElementById('swRestart');
+    if (rb) rb.parentNode.removeChild(rb);
+    newOrder();
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 100);
+  }
+  // 生成食材按钮
+  btns.innerHTML = '';
+  ING.forEach(function (g, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<i>' + g[0] + '</i><span>' + g[1] + '</span>';
+    b.addEventListener('click', function () { tap(i); });
+    btns.appendChild(b);
+  });
+  var swAgainBtn = document.getElementById('swAgain');
+  if (swAgainBtn) swAgainBtn.addEventListener('click', start);
+  document.getElementById('swPause').addEventListener('click', function () {
+    if (!running) { start(); return; }
+    running = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    var who = document.getElementById('swWho');
+    if (who) who.textContent = '暂停中 · 点「继续营业」接着做';
+    if (btns.firstChild) btns.firstChild.textContent = '继续';
+  });
+  window.__swStart = function () { start(); };
+  window.__swStop = function () { running = false; if (timer) { clearInterval(timer); timer = null; } };
+  window.__swDebug = function () { return { coins: coins, combo: combo, angry: angry, idx: idx, order: order, running: running }; };
+})();
+
+/* ================= 地铁跑酷 ================= */
+(function () {
+  var cv = document.getElementById('subCanvas'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W = 360, H = 520, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = '100%'; cv.style.height = 'auto';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var over = document.getElementById('subOver');
+  var LANES = [W * 0.5 - 96, W * 0.5, W * 0.5 + 96];
+  var lane = 1, py = 400, jumpT = 0, slideT = 0, obs = [], coins = [], coinCnt = 0, score = 0;
+  var speed = 300, dist = 0, spawnT = 0, coinT = 0, running = false, paused = false, raf = null, lastT = 0;
+  var bestKey = 'gb_subway_best_v1', best = 0;
+  try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) {}
+
+  function S1(id, v) { var e = document.getElementById(id); if (e) e.textContent = String(v); }
+  function hud() {
+    S1('subScore', Math.round(score)); S1('subCoin', coinCnt);
+    S1('subSpeed', (speed / 300).toFixed(1)); S1('subBest', '最高 ' + best);
+  }
+  function reset() {
+    lane = 1; jumpT = 0; slideT = 0; obs = []; coins = []; coinCnt = 0; score = 0;
+    speed = 300; dist = 0; spawnT = 0.8; coinT = 0.6; paused = false;
+    hud(); draw();
+  }
+  function spawnObs() {
+    var l = Math.floor(Math.random() * 3);
+    var type = Math.random() < 0.55 ? 'low' : 'high';
+    obs.push({ lane: l, y: -60, type: type });
+    if (Math.random() < 0.35) {
+      var l2 = (l + 1 + Math.floor(Math.random() * 2)) % 3;
+      obs.push({ lane: l2, y: -150, type: Math.random() < 0.6 ? 'low' : 'high' });
+    }
+  }
+  function spawnCoin() {
+    var l = Math.floor(Math.random() * 3);
+    coins.push({ lane: l, y: -40 });
+  }
+  function step(dt) {
+    dist += dt; speed = Math.min(760, 300 + dist * 16);
+    score += dt * speed * 0.06;
+    spawnT -= dt; coinT -= dt;
+    if (spawnT <= 0) { spawnObs(); spawnT = Math.max(0.5, 1.25 - dist / 90); }
+    if (coinT <= 0) { spawnCoin(); coinT = 0.5 + Math.random() * 0.4; }
+    if (jumpT > 0) jumpT -= dt;
+    if (slideT > 0) slideT -= dt;
+    obs.forEach(function (o) { o.y += speed * dt; });
+    coins.forEach(function (c) { c.y += speed * dt; });
+    obs = obs.filter(function (o) { return o.y < H + 80; });
+    coins = coins.filter(function (c) { return c.y < H + 40 && !c.got; });
+    // 碰撞
+    for (var i = 0; i < obs.length; i++) {
+      var o = obs[i];
+      if (o.lane !== lane) continue;
+      if (o.y > py - 46 && o.y < py + 26) {
+        var ok = (o.type === 'low' && jumpT > 0) || (o.type === 'high' && slideT > 0);
+        if (!ok) { hit(); return; }
+      }
+    }
+    // 吃金币
+    coins.forEach(function (c) {
+      if (c.got || c.lane !== lane) return;
+      if (c.y > py - 40 && c.y < py + 30) { c.got = true; coinCnt++; score += 12; }
+    });
+    hud();
+  }
+  function draw() {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1a2b45'); g.addColorStop(.45, '#2b4f74'); g.addColorStop(1, '#16202f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // 隧道墙
+    ctx.fillStyle = 'rgba(255,255,255,.06)';
+    ctx.fillRect(0, 0, 26, H); ctx.fillRect(W - 26, 0, 26, H);
+    // 三条轨道
+    LANES.forEach(function (x) {
+      ctx.fillStyle = 'rgba(120,160,200,.22)';
+      ctx.fillRect(x - 34, 0, 68, H);
+      ctx.fillStyle = 'rgba(255,255,255,.18)';
+      ctx.fillRect(x - 36, 0, 2, H); ctx.fillRect(x + 34, 0, 2, H);
+      // 枕木
+      var off = (dist * 300) % 46;
+      ctx.fillStyle = 'rgba(255,255,255,.1)';
+      for (var y = -46 + off; y < H; y += 46) ctx.fillRect(x - 30, y, 60, 6);
+    });
+    // 障碍
+    obs.forEach(function (o) {
+      var x = LANES[o.lane];
+      if (o.type === 'low') {
+        ctx.fillStyle = '#ff9f43'; ctx.fillRect(x - 30, o.y - 26, 60, 30);
+        ctx.fillStyle = '#ffe0b2'; ctx.fillRect(x - 30, o.y - 26, 60, 6);
+        ctx.fillStyle = '#6b3f14'; ctx.fillRect(x - 26, o.y + 2, 52, 5);
+      } else {
+        ctx.fillStyle = '#b0bec5'; ctx.fillRect(x - 34, o.y - 60, 68, 18);
+        ctx.fillStyle = '#78909c'; ctx.fillRect(x - 34, o.y - 44, 68, 8);
+        ctx.fillStyle = '#ffd24a'; ctx.fillRect(x - 8, o.y - 58, 16, 8);
+      }
+    });
+    // 金币
+    coins.forEach(function (c) {
+      if (c.got) return;
+      ctx.fillStyle = '#ffd24a';
+      ctx.beginPath(); ctx.arc(LANES[c.lane], c.y, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f7b500';
+      ctx.beginPath(); ctx.arc(LANES[c.lane], c.y, 5, 0, Math.PI * 2); ctx.fill();
+    });
+    // 跑者
+    var lift = jumpT > 0 ? 34 : 0;
+    var squash = slideT > 0 ? 18 : 0;
+    var y = py - lift;
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    ctx.beginPath(); ctx.ellipse(LANES[lane], py + 22, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff5f8f';
+    ctx.fillRect(LANES[lane] - 11, y - 18 + squash, 22, 34 - squash);
+    ctx.fillStyle = '#ffe0ea';
+    ctx.beginPath(); ctx.arc(LANES[lane], y - 26 + squash, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2b2b2b';
+    ctx.beginPath(); ctx.arc(LANES[lane] + 3, y - 27 + squash, 2, 0, Math.PI * 2); ctx.fill();
+  }
+  function loop(t) {
+    if (!running) return;
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0);
+    lastT = t;
+    if (!paused) { step(dt); if (!running) return; }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function begin() {
+    reset(); running = true; over.classList.add('hidden');
+    lastT = performance.now();
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(loop);
+  }
+  function hit() {
+    running = false;
+    if (raf) cancelAnimationFrame(raf);
+    score = Math.round(score + coinCnt * 12);
+    if (score > best) { best = score; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    hud();
+    try { GBLOG.push('GAME', '地铁跑酷结束 分数=' + score + ' 金币=' + coinCnt); } catch (e) {}
+    var tt = over.querySelector('.snk-over-t'), ss = over.querySelector('.snk-over-s');
+    if (tt) tt.textContent = '撞上啦';
+    if (ss) ss.textContent = '本局 ' + score + ' 分 · 金币 ' + coinCnt + ' · 跑了 ' + Math.round(dist) + ' 秒';
+    over.classList.remove('hidden');
+  }
+  function move(d) {
+    if (!running) { begin(); return; }
+    lane = Math.max(0, Math.min(2, lane + d));
+  }
+  function jump() { if (!running) { begin(); return; } if (jumpT <= 0) jumpT = 0.55; }
+  function slide() { if (!running) { begin(); return; } if (slideT <= 0) slideT = 0.45; }
+  document.getElementById('subAgain').addEventListener('click', begin);
+  document.getElementById('subPause').addEventListener('click', function () {
+    if (!running) { begin(); return; }
+    paused = !paused;
+    var tt = over.querySelector('.snk-over-t'), ss = over.querySelector('.snk-over-s');
+    if (paused) { if (tt) tt.textContent = '已暂停'; if (ss) ss.textContent = '点一下继续'; over.classList.remove('hidden'); }
+    else over.classList.add('hidden');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#subPad [data-act]'), function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-act');
+      if (a === 'left') move(-1); else if (a === 'right') move(1); else jump();
+    });
+  });
+  // 滑动
+  var sx = 0, sy = 0, swiping = false;
+  cv.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; swiping = true; if (!running) begin(); });
+  cv.addEventListener('pointerup', function (e) {
+    if (!swiping) return; swiping = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) < 24 && Math.abs(dy) < 24) { jump(); return; }
+    if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1);
+    else if (dy < 0) jump(); else slide();
+  });
+  window.addEventListener('keydown', function (e) {
+    if (!document.getElementById('viewSubway').classList.contains('on')) return;
+    if (e.key === 'ArrowLeft') move(-1);
+    else if (e.key === 'ArrowRight') move(1);
+    else if (e.key === 'ArrowUp') jump();
+    else if (e.key === 'ArrowDown') slide();
+  });
+  window.__subStart = function () { if (!running) begin(); else lastT = performance.now(); };
+  window.__subStop = function () { running = false; if (raf) cancelAnimationFrame(raf); };
+  window.__subDebug = function () { return { running: running, lane: lane, dist: Math.round(dist), score: Math.round(score), coins: coinCnt, obs: obs.length }; };
+})();
+
+/* ===== 1.3.7 启动时给静态界面补一次英文 ===== */
+if (LANG === 'en') { try { applyStaticLang(document.body); } catch (e) {} }
 
 /* ===== 1.3.5 启动逻辑：每日金币 + 自动检查更新 ===== */
 (function () {
