@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.2
+- 版本：1.3.3
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -25,8 +25,9 @@
 1. 引擎风开场页（灰底 Logo，约 2 秒）
 2. 8+ 适龄提示（每次启动都显示，约 3.6 秒自动关闭，也可手动点掉）
 3. 隐私政策弹窗（首次启动弹出，点“同意”后写入 `localStorage`，之后不再弹）
-4. 四选一入口：**棋盘类游戏** / **水果消消乐** / **贪吃蛇** / **水管工**
-5. 进入具体游戏，每个游戏首次进入有一次新手引导
+4. 起名字（首次进入必须填，2–8 字，全网不能重名；名字即账号，之后可在「我的账户」里改）
+5. 六选一入口：**棋盘类游戏** / **水果消消乐** / **贪吃蛇** / **水管工** / **疯狂水世界** / **木筏求生**
+6. 进入具体游戏，每个游戏首次进入有一次新手引导
 
 **在线时长实力榜（本机榜 + 可选的全国榜）**
 
@@ -35,7 +36,7 @@
 - 记录每局游戏的在离线时长，按单局时长排序展示本机 Top 8，并给出累计在线、单局最长、今日时长
 - 段位按单局最长判定：青铜 → 白银（10 分钟）→ 黄金（30 分钟）→ 铂金（60 分钟）→ 王者（120 分钟）
 - 数据只存在设备本地（localStorage），不上传、不联网、不需要服务器；单局待满 20 秒才上榜
-- 昵称可自定义，最多 8 字
+- 昵称在首次进入时必填，最多 8 字，不允许与云端已登记的名字重复
 
 **四个 AI 棋类**（均为纯前端实现，无服务端）
 
@@ -60,6 +61,22 @@
 - 撞四边水管或咬到自己即结束，最高分记在本地
 - 电脑：方向键 / WASD 转向，空格暂停；手机：滑动屏幕或点虚拟方向键
 
+**疯狂水世界**（1.3.3 新增）
+
+- 左右移动小黄鸭，接住掉下来的珍珠（+10，每 5 颗另加 50），躲开水球（碰一颗掉一颗心，三颗心结束）
+- 活得越久下落越快；电脑 ← →、手机左右滑动或点两个虚拟键
+
+**木筏求生**（1.3.3 新增，点击即玩）
+
+- 俯视海面，四块船板组成木筏；鲨鱼从四周游向某块板，约 2 秒后咬下去
+- 点鲨鱼＝赶走（+100），点漂来的木头＝收进背包，点破掉的船板＝用 1 根木头补好
+- 四块板全破就沉；撑得越久鲨鱼来得越快，成绩 = 赶鲨次数 ×100 + 木头 ×20 + 存活秒数 ×5
+
+**我的账户**（1.3.3 新增）
+
+- 首页右上角 👤：头像首字、昵称、加入日期、四款游戏最高分、累计在线、上榜条数
+- 可改名字（同样查重）、导出游戏日志、清空本机数据（二次确认）
+
 **出 bug 导出游戏日志**（1.3.1 新增）
 
 - 首页右上角 🐞，自动记录启动环境（版本、语言、机型、屏幕、本地设置）、页面切换、排行榜上报、全国榜失败、贪吃蛇结束，外加控制台报错、未捕获异常、前后台切换
@@ -80,6 +97,7 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
+| 1.3.3 | 起名账号 + 我的账户 + 水世界 / 木筏 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/lewan-gamebox-1.3.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/desktop-1.3.3.zip) |
 | 1.3.2 | 贪吃蛇 / 水管工拆分 + 横版闯关 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/lewan-gamebox-1.3.2.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/desktop-1.3.2.zip) |
 | 1.3.1 | 水管工贪吃蛇 + 出 bug 导出游戏日志 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/lewan-gamebox-1.3.1.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.1/desktop-1.3.1.zip) |
 | 1.3.0 | 电脑版 + 中英切换 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/lewan-gamebox-1.3.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.0/desktop-1.3.0.zip) |
@@ -92,7 +110,7 @@
 | 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
 | 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
-全部版本的源码快照（11 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.2/all-versions-source-1.3.2.zip)
+全部版本的源码快照（12 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.3/all-versions-source-1.3.3.zip)
 
 ## 目录结构
 

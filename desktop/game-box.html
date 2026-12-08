@@ -197,6 +197,8 @@
 .g5 { background: linear-gradient(150deg, #f1e3ff, #dcc5ff); }
 .g6 { background: linear-gradient(150deg, #fff3d6, #ffe0a3); }
 .g7 { background: linear-gradient(150deg, #ffe3e6, #ffc2c9); }
+.g8 { background: linear-gradient(150deg, #d9f2ff, #b6e2ff); }
+.g9 { background: linear-gradient(150deg, #e0f7ef, #b9ecdb); }
 
 /* ================= 隐私政策弹窗 ================= */
 .pv { position: fixed; inset: 0; z-index: 120; background: rgba(48,34,50,.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
@@ -371,6 +373,42 @@ body.lang-en .hero span{font-size:13px}
 .pl-pad button:active, .pl-pad button.on { transform: scale(.96); background: rgba(255,255,255,.96); }
 @media (min-width: 900px) { .pl-pad { display: none; } }
 
+
+/* ---------- 起名 / 我的账户 ---------- */
+.ng-card h2 { margin-bottom: 6px; }
+#ngInput { width: 100%; border: 1px solid #ecd9e6; border-radius: 14px; padding: 13px 14px; font-family: inherit;
+           font-size: 15px; color: #4a2f4d; outline: none; background: #fff; box-sizing: border-box; }
+#ngInput:focus { border-color: #ff9db6; box-shadow: 0 0 0 3px rgba(255,157,182,.18); }
+.ng-err { min-height: 18px; font-size: 12px; color: #e05a7a; margin: 8px 2px 0; font-weight: 700; }
+.ng-err.ok { color: #3f9c4f; }
+.acc-card { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.92); border-radius: 18px;
+            padding: 14px; margin-bottom: 12px; box-shadow: 0 10px 24px rgba(205,150,180,.18); }
+.acc-avatar { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+              font-size: 20px; font-weight: 900; color: #fff; background: linear-gradient(140deg, #ff9db6, #f4638c);
+              box-shadow: 0 8px 18px rgba(240,90,130,.3); flex: none; }
+.acc-main { flex: 1; min-width: 0; }
+.acc-nick { font-size: 18px; font-weight: 900; color: #4a2f4d; }
+.acc-sub { font-size: 11.5px; color: #a58a9f; margin-top: 2px; }
+.acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.acc-cell { background: rgba(255,255,255,.9); border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 16px rgba(205,150,180,.14); }
+.acc-cell span { display: block; font-size: 11px; color: #a58a9f; }
+.acc-cell b { font-size: 17px; color: #4a2f4d; font-weight: 900; }
+.acc-cloud { font-size: 11.5px; color: #8a7a95; background: rgba(255,255,255,.75); border-radius: 12px;
+             padding: 9px 12px; margin-bottom: 10px; line-height: 1.6; }
+.acc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.acc-actions button { border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.92); border-radius: 14px;
+                      padding: 11px 12px; font-family: inherit; font-size: 13px; font-weight: 800; color: #6a4a68;
+                      box-shadow: 0 6px 16px rgba(205,150,180,.16); cursor: pointer; }
+.acc-actions button:active { transform: scale(.98); }
+.acc-actions .danger { color: #d9486b; }
+.acc-actions .ghost { flex: 1; min-width: 40%; }
+.acc-actions .danger { color: #d9486b; }
+#waterCanvas { display: block; width: 100%; height: auto; border-radius: 16px; background: #bfeaff; touch-action: none;
+               box-shadow: 0 10px 26px rgba(90,140,180,.22), inset 0 0 0 1px rgba(255,255,255,.9); }
+#waterOver.hidden, #raftOver.hidden { display: none; }
+#raftCanvas { display: block; width: 100%; height: auto; border-radius: 16px; background: #2fa8d8; touch-action: none;
+              box-shadow: 0 10px 26px rgba(60,120,160,.24), inset 0 0 0 1px rgba(255,255,255,.9); }
+
 /* ---------- 游戏日志 ---------- */
 .bug-pre { max-height: 42vh; overflow: auto; background: rgba(255,255,255,.75); border-radius: 14px;
            padding: 10px 12px; margin: 8px 0; font-family: ui-monospace, Menlo, Consolas, monospace;
@@ -402,7 +440,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.2 · 生效日期 2026 年 12 月 7 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.3.3 · 生效日期 2026 年 12 月 7 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -424,10 +462,92 @@ body.lang-en .hero span{font-size:13px}
 
 
 
+<div id="nameGate" class="pv hidden">
+  <div class="pv-card ng-card">
+    <h2 id="ngTitle">先给自己起个名字</h2>
+    <div class="pv-sub" id="ngSub">名字就是你的账号，全网不能重名；起好之后可以在「我的账户」里改</div>
+    <input id="ngInput" maxlength="8" placeholder="2–8 个字，中英文都行" autocomplete="off">
+    <div class="ng-err" id="ngErr"></div>
+    <div class="pv-actions"><button class="primary" id="ngOk">就叫这个</button></div>
+  </div>
+</div>
+
+<div id="viewAccount" class="screen">
+  <div class="bhead">
+    <button class="back" id="accBack" aria-label="返回">‹</button>
+    <h2>我的账户</h2>
+    <span style="width:34px"></span>
+  </div>
+  <div class="acc-card">
+    <div class="acc-avatar" id="accAvatar">玩</div>
+    <div class="acc-main">
+      <div class="acc-nick" id="accNick">玩家</div>
+      <div class="acc-sub" id="accSub">名字就是账号 · 只存在这台设备</div>
+    </div>
+  </div>
+  <div class="acc-grid" id="accGrid"></div>
+  <div class="acc-cloud" id="accCloud">云端昵称库：检查中…</div>
+  <div class="acc-actions">
+    <button class="ghost" id="accRename">改名字</button>
+    <button class="ghost" id="accLog">导出游戏日志</button>
+    <button class="ghost danger" id="accReset">清空本机数据</button>
+  </div>
+  <div class="bhint">名字、最高分、日志都只存在这台设备；全国榜只上传“名字 + 时长 + 游戏名”，不含任何设备标识。</div>
+</div>
+
+<div id="viewWater" class="screen">
+  <div class="bhead">
+    <button class="back" id="waterBack" aria-label="返回">‹</button>
+    <h2>疯狂水世界 <small id="waterBest">最高 0</small></h2>
+    <button class="back" id="waterPause" aria-label="暂停">⏸</button>
+  </div>
+  <div class="snk-hud">
+    <div class="snk-item"><span class="label">分数</span><span class="value" id="waterScore">0</span></div>
+    <div class="snk-item"><span class="label">珍珠</span><span class="value" id="waterPearl">0</span></div>
+    <div class="snk-item"><span class="label">生命</span><span class="value" id="waterLife">3</span></div>
+  </div>
+  <div class="snk-stage">
+    <canvas id="waterCanvas"></canvas>
+    <div id="waterOver" class="snk-over hidden">
+      <div class="snk-over-t">点击开始</div>
+      <div class="snk-over-s">左右躲水球，顺手接珍珠</div>
+      <button id="waterAgain" class="primary">开始玩</button>
+    </div>
+  </div>
+  <div class="pl-pad" id="waterPad">
+    <button data-act="left" aria-label="左">◀</button>
+    <button data-act="right" aria-label="右">▶</button>
+  </div>
+  <div class="bhint">电脑：← → 移动；手机：左右滑动屏幕，或点下面两个键</div>
+</div>
+
+<div id="viewRaft" class="screen">
+  <div class="bhead">
+    <button class="back" id="raftBack" aria-label="返回">‹</button>
+    <h2>木筏求生 <small id="raftBest">最高 0</small></h2>
+    <button class="back" id="raftPause" aria-label="暂停">⏸</button>
+  </div>
+  <div class="snk-hud">
+    <div class="snk-item"><span class="label">时间</span><span class="value" id="raftTime">0s</span></div>
+    <div class="snk-item"><span class="label">木头</span><span class="value" id="raftWood">0</span></div>
+    <div class="snk-item"><span class="label">船板</span><span class="value" id="raftPlank">4/4</span></div>
+  </div>
+  <div class="snk-stage">
+    <canvas id="raftCanvas"></canvas>
+    <div id="raftOver" class="snk-over hidden">
+      <div class="snk-over-t">点击开始</div>
+      <div class="snk-over-s">点鲨鱼赶走它，点木头收起来补船</div>
+      <button id="raftAgain" class="primary">开始玩</button>
+    </div>
+  </div>
+  <div class="bhint">点满屏任意位置：点到鲨鱼＝赶走（+100），点到木头＝收木头，点破掉的船板＝用 1 根木头补好；四块板全破就结束</div>
+</div>
+
 <div id="home" class="screen on">
   <header class="home-head">
     <h1>乐玩游戏盒</h1>
     <div class="hlinks">
+      <button class="pvlink" id="accountOpen" aria-label="我的账户">👤</button>
       <button class="pvlink" id="bugBtn" aria-label="导出游戏日志">🐞</button>
       <button class="pvlink" id="langBtn">EN</button>
       <button class="pvlink" id="rankOpen">🏆 排行榜</button>
@@ -462,6 +582,18 @@ body.lang-en .hero span{font-size:13px}
       <span class="cover">🍄</span>
       <span class="name">水管工</span>
       <span class="desc">跳过水管、踩扁小怪，跑到终点旗</span>
+    </div>
+    <div class="card g8 big" data-flow="water">
+      <span class="badge">休闲躲水 · 手机电脑都能玩</span>
+      <span class="cover">💧</span>
+      <span class="name">疯狂水世界</span>
+      <span class="desc">接珍珠、躲水球，越玩越快</span>
+    </div>
+    <div class="card g9 big" data-flow="raft">
+      <span class="badge">海上生存 · 点屏幕就能玩</span>
+      <span class="cover">🛶</span>
+      <span class="name">木筏求生</span>
+      <span class="desc">挡住鲨鱼、捡木头补船板，撑得越久分越高</span>
     </div>
   </div>
 </div>
@@ -642,7 +774,7 @@ body.lang-en .hero span{font-size:13px}
 
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.3.2';
+window.GB_VERSION = '1.3.3';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -665,7 +797,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.2 · 生效日期 2026 年 12 月 7 日': 'LeWan Game Box · v1.3.2 · Effective Dec 7, 2026',
+  '乐玩游戏盒 · 版本 1.3.3 · 生效日期 2026 年 12 月 7 日': 'LeWan Game Box · v1.3.3 · Effective Dec 7, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -706,6 +838,57 @@ var DICT = {
   '复制日志': 'Copy log',
   '下载 .txt': 'Download .txt',
   '关闭': 'Close',
+  '疯狂水世界': 'Crazy Water World',
+  '珍珠': 'Pearls',
+  '接珍珠、躲水球，越玩越快': 'Catch pearls, dodge water balls — it only gets faster',
+  '疯狂水世界 · 怎么玩': 'Crazy Water World · How to play',
+  '掉下来的珍珠接住 +10 分，接到 5 颗再加倍。': 'Each pearl is +10 — every 5 pearls adds a +50 bonus.',
+  '水球不能碰，碰一颗掉一颗心，三颗心掉光就结束。': 'Do not touch the water balls — each one costs a heart, and three hearts ends the run.',
+  '活越久速度越快，反应不过来时就贴着屏幕边缘走。': 'It speeds up the longer you last — hug the edge when it gets wild.',
+  '被水淹啦': 'Swept away',
+  '木筏求生': 'Raft Survival',
+  '时间': 'Time',
+  '木头': 'Wood',
+  '船板': 'Planks',
+  '挡住鲨鱼、捡木头补船板，撑得越久分越高': 'Fend off sharks, gather wood, patch the raft — the longer you last the higher the score',
+  '木筏求生 · 怎么玩': 'Raft Survival · How to play',
+  '点屏幕：赶鲨鱼、捡木头、补船板': 'Tap the screen: scare sharks, grab wood, patch planks',
+  '鲨鱼会从四面游向某一块船板，大约 2 秒后咬下去。': 'Sharks swim at one plank from any direction — about 2 seconds before the bite.',
+  '点那条鲨鱼就能把它赶走，+100 分，船板保住。': 'Tap that shark to drive it off: +100 and the plank survives.',
+  '海上漂来的木头点一下就收进背包，木头用来补破掉的船板（1 根补 1 块）。': 'Tap drifting wood to stash it — one log patches one broken plank.',
+  '四块船板全破就沉了；撑得越久，鲨鱼来得越快。': 'Lose all four planks and you sink; sharks come faster the longer you survive.',
+  '木筏沉了': 'The raft went down',
+  '点击开始': 'Tap to start',
+  '我的账户': 'My Account',
+  '先给自己起个名字': 'Pick a name first',
+  '名字就是你的账号，全网不能重名；起好之后可以在「我的账户」里改': 'Your name is your account and must be unique. You can change it later in My Account.',
+  '就叫这个': 'Use this name',
+  '改一个新名字': 'Pick a new name',
+  '旧名字会作废，榜单里的记录还在；新名字同样不能和别人重名': 'The old name is retired, leaderboard entries stay. The new one must be unique too.',
+  '名字不能空着': 'Name cannot be empty',
+  '至少 2 个字': 'At least 2 characters',
+  '最多 8 个字': 'At most 8 characters',
+  '只能用中文、英文、数字、下划线': 'Only letters, digits, Chinese and underscore',
+  '正在检查这个名字…': 'Checking this name…',
+  '已经有人用了，换一个吧': ' is already taken — try another',
+  '点一下继续': 'Tap to continue',
+  '已暂停': 'Paused',
+  '名字就是账号 · 只存在这台设备': 'Name is the account · stored only on this device',
+  '贪吃蛇 · 最高分': 'Snake · Best',
+  '水管工 · 最高分': 'Plumber · Best',
+  '疯狂水世界 · 最高分': 'Water World · Best',
+  '木筏求生 · 最高分': 'Raft · Best',
+  '累计在线': 'Total playtime',
+  '上榜记录': 'Board entries',
+  '云端昵称库：未开启（只在本机查重）': 'Cloud name registry: off (local check only)',
+  '云端昵称库：检查中…': 'Cloud name registry: checking…',
+  '云端昵称库：已连接，名字已登记，别人不能重复使用': 'Cloud name registry: connected — your name is registered',
+  '云端昵称库：已连接（简易查重，比对全国榜里的名字；想做到严格唯一，需要建 players 表）': 'Cloud name registry: connected (basic check against leaderboard names; create a players table for strict uniqueness)',
+  '云端昵称库：连不上网，暂按本机记录处理': 'Cloud name registry: offline — falling back to local',
+  '改名字': 'Change name',
+  '导出游戏日志': 'Export log',
+  '清空本机数据': 'Clear local data',
+  '清空本机数据？昵称、最高分、在线时长、日志都会删掉，云端榜单不受影响。': 'Clear local data? Name, best scores, playtime and the log will be deleted. Cloud boards are untouched.',
   '贪吃蛇': 'Snake',
   '街机 · 手机电脑都能玩': 'Arcade · phone & desktop',
   '吃苹果变长，撞墙撞自己就结束': 'Eat apples to grow — walls and your own tail end the run',
@@ -962,7 +1145,7 @@ function bindLangBtn() {
 
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
 (function () {
-  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewBoard', 'viewRank'];
+  var VIEWS = ['home', 'viewChess', 'viewMatch', 'viewSnake', 'viewPlumber', 'viewWater', 'viewRaft', 'viewBoard', 'viewRank', 'viewAccount'];
   function show(id) {
     VIEWS.forEach(function (v) {
       var el = document.getElementById(v);
@@ -1004,7 +1187,7 @@ function bindLangBtn() {
     if (!age || age.classList.contains('hidden')) return;
     if (ageTimer) { clearTimeout(ageTimer); ageTimer = null; }
     age.classList.add('hidden');
-    if (!agreed) openPrivacy();
+    if (!agreed) openPrivacy(); else if (window.__ensureNick) window.__ensureNick();
   }
   document.getElementById('ageOk').onclick = closeAge;
   age.addEventListener('click', function (e) { if (e.target === age) closeAge(); });
@@ -1017,6 +1200,7 @@ function bindLangBtn() {
       agreed = true;
       try { localStorage.setItem('gb_privacy_v1', '1'); } catch (e) {}
       pv.classList.add('hidden');
+      setTimeout(function () { if (window.__ensureNick) window.__ensureNick(); }, 150);
     };
     if (rejectBtn) rejectBtn.onclick = function () {
       pv.innerHTML = '<div class="pv-card">' +
@@ -1087,6 +1271,26 @@ function bindLangBtn() {
         ['4', '捡金币 +50 分，一路跑到最右边的旗子就算通关。']
       ]
     },
+    water: {
+      title: '疯狂水世界 · 怎么玩',
+      sub: '接珍珠、躲水球，越玩越快',
+      steps: [
+        ['1', '电脑：← → 移动；手机：左右滑动屏幕，或点下面两个键。'],
+        ['2', '掉下来的珍珠接住 +10 分，接到 5 颗再加倍。'],
+        ['3', '水球不能碰，碰一颗掉一颗心，三颗心掉光就结束。'],
+        ['4', '活越久速度越快，反应不过来时就贴着屏幕边缘走。']
+      ]
+    },
+    raft: {
+      title: '木筏求生 · 怎么玩',
+      sub: '点屏幕：赶鲨鱼、捡木头、补船板',
+      steps: [
+        ['1', '鲨鱼会从四面游向某一块船板，大约 2 秒后咬下去。'],
+        ['2', '点那条鲨鱼就能把它赶走，+100 分，船板保住。'],
+        ['3', '海上漂来的木头点一下就收进背包，木头用来补破掉的船板（1 根补 1 块）。'],
+        ['4', '四块船板全破就沉了；撑得越久，鲨鱼来得越快。']
+      ]
+    },
     reversi: {
       title: '黑白棋 · 怎么玩',
       sub: '你执黑棋，对阵 AI',
@@ -1153,6 +1357,8 @@ function bindLangBtn() {
       if (flow === 'match' || game === 'match') { enterMatch(); return; }
       if (flow === 'snake') { enterSnake(); return; }
       if (flow === 'plumber') { enterPlumber(); return; }
+      if (flow === 'water') { enterWater(); return; }
+      if (flow === 'raft') { enterRaft(); return; }
       if (game) enterBoard(game);
     });
   });
@@ -1194,6 +1400,34 @@ function bindLangBtn() {
     if (window.__plumberStop) window.__plumberStop();
     show('home');
   });
+
+  function enterWater() {
+    show('viewWater');
+    setTimeout(function () {
+      window.__waterStart && window.__waterStart();
+      var seen = false;
+      try { seen = localStorage.getItem('gb_guide_water') === '1'; } catch (e) {}
+      if (!seen) showGuide('water');
+    }, 60);
+  }
+  document.getElementById('waterBack').addEventListener('click', function () {
+    if (window.__waterStop) window.__waterStop();
+    show('home');
+  });
+
+  function enterRaft() {
+    show('viewRaft');
+    setTimeout(function () {
+      window.__raftStart && window.__raftStart();
+      var seen = false;
+      try { seen = localStorage.getItem('gb_guide_raft') === '1'; } catch (e) {}
+      if (!seen) showGuide('raft');
+    }, 60);
+  }
+  document.getElementById('raftBack').addEventListener('click', function () {
+    if (window.__raftStop) window.__raftStop();
+    show('home');
+  });
   document.getElementById('boardAgain').addEventListener('click', function () {
     if (boardKey) window.__startBoardGame(boardKey);
   });
@@ -1201,7 +1435,7 @@ function bindLangBtn() {
 
   /* ---- 排行榜：本地在线时长统计 ---- */
   var RK_KEY = 'gb_rank_v1', NICK_KEY = 'gb_nick_v1', TOT_KEY = 'gb_total_v1';
-  var GNAME = { home: '大厅', chess: '棋盘大厅', match: '水果消消乐', snake: '贪吃蛇', plumber: '水管工',
+  var GNAME = { home: '大厅', chess: '棋盘大厅', match: '水果消消乐', snake: '贪吃蛇', plumber: '水管工', water: '疯狂水世界', raft: '木筏求生',
                 gomoku: '五子棋', tictactoe: '井字棋', connect4: '四子棋', reversi: '黑白棋' };
   function rkLoad() {
     var a = [];
@@ -1425,6 +1659,187 @@ function bindLangBtn() {
 
   window.__showRank = function () { renderRank(); show('viewRank'); };
   window.__rankDebug = { push: pushRecord, counter: counter, load: rkLoad, cfg: CFG, pull: cloudPull, tab: switchRankTab, cloudRows: function () { return cloudRows; } };
+
+  /* ================= 昵称账号 + 我的账户 ================= */
+  var JOINED_KEY = 'gb_joined_v1', NICK2_KEY = 'gb_nick_v1';
+  var nickCache = false;          // players 表是否存在（昵称库里唯一索引）
+  var gateMode = 'join';
+
+  function myNick() { try { return localStorage.getItem(NICK2_KEY) || ''; } catch (e) { return ''; } }
+  function isJoined() { try { return localStorage.getItem(JOINED_KEY) === '1' && !!myNick(); } catch (e) { return false; } }
+
+  function nickValid(v) {
+    if (!v) return '名字不能空着';
+    var n = Array.from(v).length;
+    if (n < 2) return '至少 2 个字';
+    if (n > 8) return '最多 8 个字';
+    if (!/^[\u4e00-\u9fa5A-Za-z0-9_-]+$/.test(v)) return '只能用中文、英文、数字、下划线';
+    return '';
+  }
+
+  // 云端查重：优先 players 表（有唯一索引），没有就退到 scores 表里的昵称
+  function nickTaken(v) {
+    if (!cloudReady()) return Promise.resolve({ ok: true, cloud: 'off' });
+    var q = encodeURIComponent(v);
+    var tryPlayers = fetch(cloudURL('/rest/v1/players?select=nick&nick=eq.' + q + '&limit=1'), { headers: cloudHeaders() })
+      .then(function (r) { return r.ok ? r.json() : null; });
+    return tryPlayers.then(function (rows) {
+      if (Array.isArray(rows)) {
+        nickCache = true;
+        return { ok: rows.length === 0, cloud: 'players' };
+      }
+      // 退路：查全国榜里有没有人用过这个名字
+      return fetch(cloudURL('/rest/v1/scores?select=nick&nick=eq.' + q + '&limit=1'), { headers: cloudHeaders() })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          return { ok: !(rows && rows.length), cloud: 'scores' };
+        })
+        .catch(function () { return { ok: true, cloud: 'unverified' }; });
+    }).catch(function () {
+      return fetch(cloudURL('/rest/v1/scores?select=nick&nick=eq.' + q + '&limit=1'), { headers: cloudHeaders() })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) { return { ok: !(rows && rows.length), cloud: 'scores' }; })
+        .catch(function () { return { ok: true, cloud: 'unverified' }; });
+    });
+  }
+
+  function claimNick(v) {
+    if (!cloudReady() || !nickCache) return;
+    try {
+      fetch(cloudURL('/rest/v1/players'), {
+        method: 'POST',
+        headers: cloudHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+        body: JSON.stringify([{ nick: v }])
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var gate = document.getElementById('nameGate');
+  var ngInput = document.getElementById('ngInput');
+  var ngErr = document.getElementById('ngErr');
+  function openGate(mode) {
+    gateMode = mode || 'join';
+    var title = document.getElementById('ngTitle'), sub = document.getElementById('ngSub');
+    if (gateMode === 'rename') {
+      S(title, '改一个新名字');
+      S(sub, '旧名字会作废，榜单里的记录还在；新名字同样不能和别人重名');
+      ngInput.value = myNick();
+    } else {
+      S(title, '先给自己起个名字');
+      S(sub, '名字就是你的账号，全网不能重名；起好之后可以在「我的账户」里改');
+      ngInput.value = '';
+    }
+    S(ngErr, '');
+    ngErr.classList.remove('ok');
+    gate.classList.remove('hidden');
+    setTimeout(function () { try { ngInput.focus(); } catch (e) {} }, 120);
+  }
+  function closeGate() { gate.classList.add('hidden'); }
+
+  function submitGate() {
+    var v = (ngInput.value || '').trim().replace(/\s+/g, '');
+    var bad = nickValid(v);
+    if (bad) { S(ngErr, bad); ngErr.classList.remove('ok'); return; }
+    if (v === myNick() && gateMode === 'join') { finishGate(v); return; }
+    S(ngErr, '正在检查这个名字…'); ngErr.classList.remove('ok');
+    var settled = false;
+    var timer = setTimeout(function () { if (!settled) { settled = true; finishGate(v, 'timeout'); } }, 3200);
+    nickTaken(v).then(function (res) {
+      if (settled) return; settled = true; clearTimeout(timer);
+      if (!res.ok) { S(ngErr, '「' + v + '」已经有人用了，换一个吧'); return; }
+      finishGate(v, res.cloud);
+    }).catch(function () { if (settled) return; settled = true; clearTimeout(timer); finishGate(v, 'unverified'); });
+  }
+  function finishGate(v, cloud) {
+    try { localStorage.setItem(NICK2_KEY, v); localStorage.setItem(JOINED_KEY, '1'); } catch (e) {}
+    claimNick(v);
+    S(ngErr, '好，「' + v + '」是你的了'); ngErr.classList.add('ok');
+    try { GBLOG.push('ACCOUNT', (gateMode === 'rename' ? '改名 -> ' : '注册昵称 -> ') + v + ' [' + (cloud || 'local') + ']'); } catch (e) {}
+    renderAccount();
+    setTimeout(closeGate, 900);
+  }
+  document.getElementById('ngOk').addEventListener('click', submitGate);
+  ngInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitGate(); });
+
+  /* ---- 我的账户 ---- */
+  var BEST_KEYS = [
+    ['贪吃蛇', 'gb_snake_best_v1'],
+    ['水管工', 'gb_plumber_best_v1'],
+    ['疯狂水世界', 'gb_water_best_v1'],
+    ['木筏求生', 'gb_raft_best_v1']
+  ];
+  function fmtMin(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60);
+    if (m < 60) return m + ' 分钟';
+    return Math.floor(m / 60) + ' 小时 ' + (m % 60) + ' 分';
+  }
+  function renderAccount() {
+    var n = myNick() || '玩家';
+    S(document.getElementById('accNick'), n);
+    S(document.getElementById('accAvatar'), Array.from(n)[0] || '玩');
+    var sub = '名字就是账号 · 只存在这台设备';
+    try {
+      var t = localStorage.getItem('gb_join_time_v1');
+      if (!t) { t = String(Date.now()); localStorage.setItem('gb_join_time_v1', t); }
+      var d = new Date(parseInt(t, 10));
+      sub = '加入于 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 · 名字就是账号';
+    } catch (e) {}
+    S(document.getElementById('accSub'), sub);
+    var grid = document.getElementById('accGrid');
+    grid.innerHTML = '';
+    BEST_KEYS.forEach(function (it) {
+      var v = 0;
+      try { v = parseInt(localStorage.getItem(it[1]) || '0', 10) || 0; } catch (e) { v = 0; }
+      var c = document.createElement('div');
+      c.className = 'acc-cell';
+      Hs(c, '<span>' + it[0] + ' · 最高分</span><b>' + v + '</b>');
+      grid.appendChild(c);
+    });
+    var c2 = document.createElement('div');
+    c2.className = 'acc-cell';
+    Hs(c2, '<span>累计在线</span><b>' + fmtMin(rkTotal()) + '</b>');
+    grid.appendChild(c2);
+    var c3 = document.createElement('div');
+    c3.className = 'acc-cell';
+    Hs(c3, '<span>上榜记录</span><b>' + rkLoad().length + ' 条</b>');
+    grid.appendChild(c3);
+    var cl = document.getElementById('accCloud');
+    if (!cloudReady()) { S(cl, '云端昵称库：未开启（只在本机查重）'); return; }
+    S(cl, '云端昵称库：检查中…');
+    nickTaken(n).then(function (res) {
+      if (res.cloud === 'players') S(cl, '云端昵称库：已连接，名字已登记，别人不能重复使用');
+      else if (res.cloud === 'scores') S(cl, '云端昵称库：已连接（简易查重，比对全国榜里的名字；想做到严格唯一，需要建 players 表）');
+      else if (res.cloud === 'off') S(cl, '云端昵称库：未开启（只在本机查重）');
+      else S(cl, '云端昵称库：连不上网，暂按本机记录处理');
+    });
+  }
+  document.getElementById('accountOpen').addEventListener('click', function () { renderAccount(); show('viewAccount'); });
+  document.getElementById('accBack').addEventListener('click', function () { show('home'); });
+  document.getElementById('accRename').addEventListener('click', function () { openGate('rename'); });
+  document.getElementById('accLog').addEventListener('click', function () {
+    if (window.__openLog) window.__openLog(); else document.getElementById('bugBtn').click();
+  });
+  document.getElementById('accReset').addEventListener('click', function () {
+    var ok = window.confirm('清空本机数据？昵称、最高分、在线时长、日志都会删掉，云端榜单不受影响。');
+    if (!ok) return;
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      keys.filter(function (k) { return /^(gb_)/.test(k); }).forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    location.reload();
+  });
+  document.getElementById('viewAccount').classList.add('on');
+  document.getElementById('viewAccount').classList.remove('on');
+
+  // 首次进入：没起名就先把名字起好
+  function ensureNick() {
+    if (isJoined()) { renderAccount(); return; }
+    openGate('join');
+  }
+  window.__ensureNick = ensureNick;
+  window.__nickTaken = nickTaken;
 
   show('home');
 })();
@@ -2692,6 +3107,26 @@ function bindLangBtn() {
     gomoku: { title: '五子棋 · 连五', mount: Gomoku },
     tictactoe: { title: '井字棋 · 三连', mount: TicTacToe },
     connect4: { title: '四子棋 · 竖线', mount: Connect4 },
+    water: {
+      title: '疯狂水世界 · 怎么玩',
+      sub: '接珍珠、躲水球，越玩越快',
+      steps: [
+        ['1', '电脑：← → 移动；手机：左右滑动屏幕，或点下面两个键。'],
+        ['2', '掉下来的珍珠接住 +10 分，接到 5 颗再加倍。'],
+        ['3', '水球不能碰，碰一颗掉一颗心，三颗心掉光就结束。'],
+        ['4', '活越久速度越快，反应不过来时就贴着屏幕边缘走。']
+      ]
+    },
+    raft: {
+      title: '木筏求生 · 怎么玩',
+      sub: '点屏幕：赶鲨鱼、捡木头、补船板',
+      steps: [
+        ['1', '鲨鱼会从四面游向某一块船板，大约 2 秒后咬下去。'],
+        ['2', '点那条鲨鱼就能把它赶走，+100 分，船板保住。'],
+        ['3', '海上漂来的木头点一下就收进背包，木头用来补破掉的船板（1 根补 1 块）。'],
+        ['4', '四块船板全破就沉了；撑得越久，鲨鱼来得越快。']
+      ]
+    },
     reversi: { title: '黑白棋 · 翻转', mount: Reversi }
   };
 
@@ -3451,6 +3886,449 @@ window.GBLOG = GBLOG;
   resetLevel(false);
   updHud();
   render();
+})();
+
+/* ================= 疯狂水世界 ================= */
+(function () {
+  var cv = document.getElementById('waterCanvas');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var overlay = document.getElementById('waterOver');
+  var VW = 360, VH = 420;
+  var player, items, spawnT, score, pearls, lives, alive, paused, raf = null, last = 0, acc = 0, keys = {};
+  var bestKey = 'gb_water_best_v1', best = 0;
+  try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) { best = 0; }
+  var PW = 46, PH = 34;
+  cv.width = VW * 2; cv.height = VH * 2;
+
+  function hud() {
+    S(document.getElementById('waterScore'), String(score));
+    S(document.getElementById('waterPearl'), String(pearls));
+    S(document.getElementById('waterLife'), String(lives));
+    S(document.getElementById('waterBest'), '最高 ' + best);
+  }
+  function reset() {
+    player = { x: (VW - PW) / 2, y: VH - 56, vx: 0 };
+    items = []; spawnT = 0; score = 0; pearls = 0; lives = 3;
+    alive = false; paused = true;
+    hud(); draw();
+    showOver('点击开始', '左右躲水球，顺手接珍珠');
+  }
+  function begin() { alive = true; paused = false; hideOver(); startLoop(); }
+  function showOver(t, s) {
+    alive = false;
+    if (!overlay) return;
+    var tt = overlay.querySelector('.snk-over-t'), ss = overlay.querySelector('.snk-over-s');
+    if (tt) S(tt, t); if (ss) S(ss, s);
+    overlay.classList.remove('hidden');
+  }
+  function hideOver() { if (overlay) overlay.classList.add('hidden'); }
+  function gameOver() {
+    try { GBLOG.push('GAME', '水世界结束 分数=' + score + ' 珍珠=' + pearls); } catch (e) {}
+    if (score > best) { best = score; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    hud();
+    showOver('被水淹啦', '本局 ' + score + ' 分 · 珍珠 ' + pearls);
+  }
+
+  function spawn() {
+    var speedUp = Math.min(1, score / 900);
+    var isPearl = Math.random() > 0.42;
+    items.push({
+      x: 18 + Math.random() * (VW - 36),
+      y: -22,
+      vy: 1.35 + speedUp * 2.4 + Math.random() * 0.5,
+      type: isPearl ? 'pearl' : 'ball',
+      r: isPearl ? 11 : 15,
+      rot: Math.random() * 6
+    });
+  }
+
+  function update(dtFrames) {
+    if (!alive || paused) return;
+    var ax = 0;
+    if (keys.left) ax -= 3.4;
+    if (keys.right) ax += 3.4;
+    player.x += ax;
+    if (player.x < 4) player.x = 4;
+    if (player.x + PW > VW - 4) player.x = VW - 4 - PW;
+
+    spawnT += dtFrames;
+    var gap = Math.max(320, 900 - score * 1.6);
+    if (spawnT > gap) { spawnT = 0; spawn(); }
+
+    var pr = { x: player.x, y: player.y, w: PW, h: PH };
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      it.y += it.vy; it.rot += 0.05;
+      if (it.y > VH + 24) { items.splice(i, 1); continue; }
+      var dx = (player.x + PW / 2) - it.x, dy = (player.y + PH / 2) - it.y;
+      if (dx * dx + dy * dy < (it.r + 24) * (it.r + 24)) {
+        if (it.type === 'pearl') {
+          score += 10; pearls++;
+          if (pearls % 5 === 0) score += 50;
+          items.splice(i, 1); hud();
+        } else {
+          lives--; items.splice(i, 1); hud();
+          if (lives <= 0) { gameOver(); return; }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, VH);
+    g.addColorStop(0, '#bdeeff'); g.addColorStop(.6, '#8fd9f7'); g.addColorStop(1, '#57bde8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    // 浪
+    ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2;
+    for (var w = 0; w < 5; w++) {
+      var y = 120 + w * 56;
+      ctx.beginPath();
+      for (var x = 0; x <= VW; x += 12) ctx.lineTo(x, y + Math.sin((x / 34) + performance.now() / 900 + w) * 5);
+      ctx.stroke();
+    }
+    // 道具
+    items.forEach(function (it) {
+      if (it.type === 'pearl') {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(180,230,255,.95)';
+        ctx.beginPath(); ctx.arc(it.x - it.r * .25, it.y - it.r * .3, it.r * .55, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.95)';
+        ctx.beginPath(); ctx.arc(it.x - it.r * .42, it.y - it.r * .45, it.r * .26, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#3a86ff';
+        ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.arc(it.x - it.r * .3, it.y - it.r * .34, it.r * .38, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(30,90,200,.35)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+    // 玩家：黄小鸭泳圈
+    var px = player.x + PW / 2, py = player.y + PH / 2;
+    ctx.fillStyle = '#ff9db6';
+    ctx.beginPath(); ctx.ellipse(px, py + 6, PW / 2, 13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff4d6';
+    ctx.beginPath(); ctx.ellipse(px, py + 6, PW / 2 - 5, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffd23f';
+    ctx.beginPath(); ctx.arc(px, py - 4, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f7a600';
+    ctx.beginPath(); ctx.arc(px, py - 15, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2a1a12';
+    ctx.beginPath(); ctx.arc(px - 5, py - 8, 2.2, 0, Math.PI * 2); ctx.arc(px + 5, py - 8, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff7a45';
+    ctx.beginPath(); ctx.moveTo(px - 3, py - 3); ctx.lineTo(px + 3, py - 3); ctx.lineTo(px, py + 3); ctx.fill();
+  }
+
+  function frame(ts) {
+    raf = requestAnimationFrame(frame);
+    if (!last) last = ts;
+    var dt = Math.min(60, ts - last); last = ts; acc += dt;
+    while (acc >= 16.7) { update(16.7); acc -= 16.7; }
+    draw();
+  }
+  function startLoop() { if (raf) return; last = 0; acc = 0; raf = requestAnimationFrame(frame); }
+  function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+  window.__waterStart = function () { if (alive) { draw(); return; } reset(); };
+  window.__waterStop = function () { alive = false; paused = true; stopLoop(); };
+  window.__waterDebug = function () { return { alive: alive, paused: paused, score: score, pearls: pearls, lives: lives, items: items.length, x: Math.round(player.x) }; };
+  window.__waterDrop = function (x, y, type) {
+    items.push({ x: x, y: y, vy: 1.4, type: type || 'ball', r: type === 'pearl' ? 11 : 15, rot: 0 });
+  };
+
+  document.addEventListener('keydown', function (e) {
+    if (!document.getElementById('viewWater').classList.contains('on')) return;
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keys.left = true; e.preventDefault(); }
+    if (k === 'ArrowRight' || k === 'd' || k === 'D') { keys.right = true; e.preventDefault(); }
+  });
+  document.addEventListener('keyup', function (e) {
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
+    if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#waterPad [data-act]'), function (b) {
+    var act = b.dataset.act;
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); keys[act] = true; b.classList.add('on'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      b.addEventListener(ev, function () { keys[act] = false; b.classList.remove('on'); });
+    });
+  });
+  var wcv = cv , sx0 = 0;
+  wcv.addEventListener('pointerdown', function (e) { sx0 = e.clientX; });
+  wcv.addEventListener('pointermove', function (e) {
+    if (!alive || paused) return;
+    var d = (e.clientX - sx0) / 22; sx0 = e.clientX;
+    player.x += d;
+    if (player.x < 4) player.x = 4;
+    if (player.x + PW > VW - 4) player.x = VW - 4 - PW;
+  });
+  var again = document.getElementById('waterAgain');
+  if (again) again.addEventListener('click', function () { reset(); begin(); });
+  var pauseBtn = document.getElementById('waterPause');
+  if (pauseBtn) pauseBtn.addEventListener('click', function () {
+    if (!alive) return;
+    paused = !paused;
+    if (paused) showOver('已暂停', '点一下继续'); else hideOver();
+  });
+  if (overlay) overlay.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'waterAgain') return;
+    if (!alive) { reset(); begin(); } else { paused = !paused; if (paused) showOver('已暂停', '点一下继续'); else hideOver(); }
+  });
+  reset();
+})();
+
+
+/* ================= 木筏求生 ================= */
+(function () {
+  var cv = document.getElementById('raftCanvas');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var overlay = document.getElementById('raftOver');
+  var VW = 360, VH = 420;
+  var RX = 118, RY = 176, PS = 64, GAP = 4;
+  var planks = [], sharks = [], barrels = [], wood, kicks, secs, alive, paused, over;
+  var raf = null, last = 0, acc = 0, spawnT = 0, barrelT = 0, bestKey = 'gb_raft_best_v1', best = 0;
+  try { best = parseInt(localStorage.getItem(bestKey) || '0', 10) || 0; } catch (e) { best = 0; }
+  cv.width = VW * 2; cv.height = VH * 2;
+
+  function plankRect(i) {
+    var col = i % 2, row = Math.floor(i / 2);
+    return { x: RX + col * (PS + GAP), y: RY + row * (PS + GAP), w: PS, h: PS };
+  }
+  function hud() {
+    S(document.getElementById('raftTime'), Math.floor(secs) + 's');
+    S(document.getElementById('raftWood'), String(wood));
+    var ok = planks.filter(function (p) { return !p.broken; }).length;
+    S(document.getElementById('raftPlank'), ok + '/4');
+    S(document.getElementById('raftBest'), '最高 ' + best);
+  }
+  function score() { return kicks * 100 + wood * 20 + secs * 5; }
+
+  function reset() {
+    planks = [0, 1, 2, 3].map(function (i) { return { i: i, broken: false }; });
+    sharks = []; barrels = []; wood = 1; kicks = 0; secs = 0; spawnT = 0; barrelT = 0;
+    alive = false; paused = true; over = false;
+    hud(); draw();
+    showOver('点击开始', '点鲨鱼赶走它，点木头收起来补船');
+  }
+  function begin() { alive = true; paused = false; over = false; hideOver(); startLoop(); }
+  function showOver(t, s) {
+    alive = false;
+    if (!overlay) return;
+    var tt = overlay.querySelector('.snk-over-t'), ss = overlay.querySelector('.snk-over-s');
+    if (tt) S(tt, t); if (ss) S(ss, s);
+    overlay.classList.remove('hidden');
+  }
+  function hideOver() { if (overlay) overlay.classList.add('hidden'); }
+
+  function gameOver() {
+    over = true;
+    var sc = score();
+    try { GBLOG.push('GAME', '木筏沉了 分数=' + sc + ' 撑住=' + secs + 's 赶走鲨鱼=' + kicks); } catch (e) {}
+    if (sc > best) { best = sc; try { localStorage.setItem(bestKey, String(best)); } catch (e) {} }
+    hud();
+    showOver('木筏沉了', '撑住 ' + secs + ' 秒 · 赶走鲨鱼 ' + kicks + ' 次 · ' + sc + ' 分');
+  }
+  function spawnShark() {
+    var okPlanks = planks.filter(function (p) { return !p.broken; });
+    if (!okPlanks.length) return;
+    var target = okPlanks[Math.floor(Math.random() * okPlanks.length)];
+    var r = plankRect(target.i);
+    var cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    var ang = Math.random() * Math.PI * 2;
+    sharks.push({
+      plank: target.i, p: 0, ang: ang, cx: cx, cy: cy,
+      speed: 0.0075 + Math.min(0.008, secs / 22000)
+    });
+  }
+  function spawnBarrel() {
+    barrels.push({ x: VW + 20, y: 60 + Math.random() * 90, r: 16, phase: Math.random() * 6 });
+  }
+
+  function update(dt) {
+    if (!alive || paused) return;
+    secs += dt / 1000;
+    // 鲨鱼
+    spawnT += dt;
+    var gap = Math.max(1100, 2600 - secs * 12);
+    if (spawnT > gap) { spawnT = 0; spawnShark(); }
+    // 木桶
+    barrelT += dt;
+    if (barrelT > 1800) { barrelT = 0; spawnBarrel(); }
+
+    for (var i = sharks.length - 1; i >= 0; i--) {
+      var sh = sharks[i];
+      sh.p += sh.speed;
+      if (sh.p >= 1) {
+        sharks.splice(i, 1);
+        var pl = planks[sh.plank];
+        if (pl && !pl.broken) {
+          pl.broken = true;
+          hud();
+          var left = planks.filter(function (p) { return !p.broken; }).length;
+          if (left === 0) { gameOver(); return; }
+        }
+      }
+    }
+    for (var j = barrels.length - 1; j >= 0; j--) {
+      var b = barrels[j];
+      b.x -= 1.1 + Math.min(1.4, secs / 9000);
+      b.phase += 0.03;
+      if (b.x < -30) barrels.splice(j, 1);
+    }
+    if (Math.floor(secs) !== Math.floor(secs - dt / 1000)) hud();
+  }
+
+  function draw() {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    // 海
+    var g = ctx.createLinearGradient(0, 0, 0, VH);
+    g.addColorStop(0, '#4fc3f7'); g.addColorStop(1, '#0d83b8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 3;
+    for (var w = 0; w < 7; w++) {
+      var y = 60 + w * 52;
+      ctx.beginPath();
+      for (var x = 0; x <= VW; x += 16) ctx.lineTo(x, y + Math.sin(x / 40 + performance.now() / 1200 + w) * 6);
+      ctx.stroke();
+    }
+    // 鲨鱼
+    sharks.forEach(function (sh) {
+      var d = 150 * (1 - sh.p);
+      var dirx = Math.cos(sh.ang), diry = Math.sin(sh.ang);
+      var x = sh.cx + dirx * d, y = sh.cy + diry * d;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(sh.ang + Math.PI);
+      ctx.fillStyle = 'rgba(20,60,90,.25)';
+      ctx.beginPath(); ctx.ellipse(0, 6, 24, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#546b7e';
+      ctx.beginPath(); ctx.ellipse(0, 0, 22, 11, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3d5060';
+      ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(16, -13); ctx.lineTo(20, 0); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(-12, 2, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    // 木桶
+    barrels.forEach(function (b) {
+      var yy = b.y + Math.sin(b.phase) * 5;
+      ctx.fillStyle = '#a9702f';
+      ctx.beginPath(); ctx.ellipse(b.x, yy, b.r, b.r * .82, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#c98c40';
+      ctx.beginPath(); ctx.ellipse(b.x, yy - 2, b.r - 5, b.r * .6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(90,50,20,.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(b.x - b.r, yy); ctx.lineTo(b.x + b.r, yy); ctx.stroke();
+    });
+    // 木筏
+    planks.forEach(function (p) {
+      var r = plankRect(p.i);
+      ctx.fillStyle = p.broken ? '#7b5533' : '#d7a05c';
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(r.x, r.y, r.w, r.h, 8) : ctx.rect(r.x, r.y, r.w, r.h);
+      ctx.fill();
+      if (!p.broken) {
+        ctx.strokeStyle = 'rgba(150,95,45,.55)'; ctx.lineWidth = 2;
+        for (var k = 1; k < 4; k++) {
+          ctx.beginPath(); ctx.moveTo(r.x + 2, r.y + k * (r.h / 4)); ctx.lineTo(r.x + r.w - 2, r.y + k * (r.h / 4)); ctx.stroke();
+        }
+      } else {
+        ctx.strokeStyle = 'rgba(60,35,15,.8)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(r.x + 10, r.y + 12); ctx.lineTo(r.x + r.w - 14, r.y + r.h - 16); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r.x + r.w - 12, r.y + 14); ctx.lineTo(r.x + 14, r.y + r.h - 14); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1;
+      ctx.strokeRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1);
+    });
+    // 提示：有鲨鱼靠近的板闪一下
+    sharks.forEach(function (sh) {
+      var r = plankRect(sh.plank);
+      ctx.fillStyle = 'rgba(255,90,110,' + (0.15 + sh.p * 0.35) + ')';
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+    });
+  }
+
+  function frame(ts) {
+    raf = requestAnimationFrame(frame);
+    if (!last) last = ts;
+    var dt = Math.min(60, ts - last); last = ts; acc += dt;
+    while (acc >= 16.7) { update(16.7); acc -= 16.7; }
+    draw();
+  }
+  function startLoop() { if (raf) return; last = 0; acc = 0; raf = requestAnimationFrame(frame); }
+  function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+  function tapAt(lx, ly) {
+    if (!alive || paused) return;
+    // 木桶
+    for (var i = barrels.length - 1; i >= 0; i--) {
+      var b = barrels[i];
+      var dx = lx - b.x, dy = ly - (b.y + Math.sin(b.phase) * 5);
+      if (dx * dx + dy * dy < 26 * 26) {
+        barrels.splice(i, 1); wood = Math.min(9, wood + 1); hud();
+        return true;
+      }
+    }
+    // 鲨鱼
+    for (var s2 = sharks.length - 1; s2 >= 0; s2--) {
+      var sh = sharks[s2];
+      var d = 150 * (1 - sh.p);
+      var x = sh.cx + Math.cos(sh.ang) * d, y = sh.cy + Math.sin(sh.ang) * d;
+      var sdx = lx - x, sdy = ly - y;
+      if (sdx * sdx + sdy * sdy < 40 * 40) {
+        sharks.splice(s2, 1); kicks++; hud();
+        return true;
+      }
+    }
+    // 补板
+    for (var p = 0; p < 4; p++) {
+      var r = plankRect(p);
+      if (lx >= r.x && lx <= r.x + r.w && ly >= r.y && ly <= r.y + r.h) {
+        if (planks[p].broken) {
+          if (wood > 0) { wood--; planks[p].broken = false; hud(); }
+        }
+        return true;
+      }
+    }
+    return false;
+  }
+
+  window.__raftStart = function () { if (alive) { draw(); return; } reset(); };
+  window.__raftStop = function () { alive = false; paused = true; stopLoop(); };
+  window.__raftDebug = function () {
+    return { alive: alive, paused: paused, over: over, secs: Math.floor(secs), wood: wood, kicks: kicks,
+             broken: planks.filter(function (p) { return p.broken; }).length, sharks: sharks.length,
+             barrels: barrels.length, score: Math.round(score()),
+             sharksPos: sharks.map(function (sh) {
+               var d = 150 * (1 - sh.p);
+               return { x: Math.round(sh.cx + Math.cos(sh.ang) * d), y: Math.round(sh.cy + Math.sin(sh.ang) * d), p: Math.round(sh.p * 100) };
+             }),
+             barrelsPos: barrels.map(function (b) { return { x: Math.round(b.x), y: Math.round(b.y + Math.sin(b.phase) * 5) }; }) };
+  };
+  window.__raftPause = function () { if (!alive) return; paused = !paused; if (paused) showOver('已暂停', '点一下继续'); else hideOver(); };
+
+  var pd = null;
+  cv.addEventListener('pointerdown', function (e) {
+    if (!alive) { reset(); begin(); return; }
+    var rect = cv.getBoundingClientRect();
+    var lx = (e.clientX - rect.left) / rect.width * VW;
+    var ly = (e.clientY - rect.top) / rect.height * VH;
+    tapAt(lx, ly);
+    pd = true;
+  });
+  var again = document.getElementById('raftAgain');
+  if (again) again.addEventListener('click', function (e) { e.stopPropagation(); reset(); begin(); });
+  var pauseBtn = document.getElementById('raftPause');
+  if (pauseBtn) pauseBtn.addEventListener('click', function () { if (alive) window.__raftPause(); });
+  if (overlay) overlay.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'raftAgain') return;
+    if (!alive) { reset(); begin(); } else window.__raftPause();
+  });
+  reset();
 })();
 
 /* ---- 语言初始化 ---- */
