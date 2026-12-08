@@ -2,7 +2,7 @@
 
 一个**单文件、离线、无权限**的安卓小游戏合集。网页版与 APK 同一套代码：核心就是一个自包含的 `index.html`，安卓端用一个 WebView 壳把它装进 APK。
 
-- 版本：1.3.10
+- 版本：1.4.0
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 体积约 170 KB（不含 SDK）
@@ -124,6 +124,7 @@
 
 | 版本 | 说明 | 手机版 APK | 电脑版 |
 |---|---|---|---|
+| 1.4.0 | 版本号 1.4.0 + 管理台可清除指定玩家数据 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.4.0/lewan-gamebox-1.4.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.4.0/desktop-1.4.0.zip) |
 | 1.3.10 | 70 款网络小游戏并入「游戏」页 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.10/lewan-gamebox-1.3.10.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.10/desktop-1.3.10.zip) |
 | 1.3.9 | 通关 +50 金币（每天上限 250）+ 小游戏页 28 款 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.9/lewan-gamebox-1.3.9.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.9/desktop-1.3.9.zip) |
 | 1.3.8 | 底部「游戏 / 我的」两入口 + 三款玩法剧情章节 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.8/lewan-gamebox-1.3.8.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.8/desktop-1.3.8.zip) |
@@ -144,7 +145,7 @@
 | 1.2.3 | 斜向三连、连击倍率、四档模式、人机抢分 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/fruitmatch-1.2.3.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.2.3/desktop-1.2.3.zip) |
 | 1.0 | 首个版本，单游戏水果消消乐 | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/fruitmatch-1.0.apk) | [下载](https://github.com/ZhouBaiGao/game-box/releases/download/v1.0/desktop-1.0.zip) |
 
-全部版本的源码快照（19 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.3.10/all-versions-source-1.3.10.zip)
+全部版本的源码快照（20 个版本，每版含`源码/`+ 版本信息）：[all-versions-source.zip](https://github.com/ZhouBaiGao/game-box/releases/download/v1.4.0/all-versions-source-1.4.0.zip)
 
 ## 目录结构
 
