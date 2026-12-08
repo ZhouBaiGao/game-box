@@ -236,6 +236,9 @@
 .sec-head b { font-size: 16px; color: #4b3c56; }
 .sec-head span { font-size: 11.5px; color: #a08fa8; }
 .mg-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+#freeList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#freeList .mg-card span { flex: 1 1 auto; min-width: 0; }
+#freeList .mg-card em { display:block; font-size: 10.5px; max-width:100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mini-back { position: absolute; right: 14px; top: 14px; font-size: 13px; font-weight: 800; color: #9c6b93; background: rgba(255,255,255,.9); border-radius: 99px; padding: 5px 12px; box-shadow: 0 4px 12px rgba(190,150,180,.18); cursor: pointer; }
 .net-tag { position: absolute; font-style: normal; font-size: 9.5px; line-height: 1; padding: 3px 6px;
            border-radius: 99px; font-weight: 800; letter-spacing: .2px; pointer-events: none; }
@@ -535,7 +538,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.4.2 · 生效日期 2026 年 12 月 8 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.4.3 · 生效日期 2026 年 12 月 8 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -790,9 +793,14 @@ body.lang-en .hero span{font-size:13px}
 
 <div id="viewMini" class="screen">
   <header class="home-head" style="position:relative"><h1>小游戏</h1><span class="mini-back" id="miniBack">‹ 返回</span></header>
+  <div class="sec-head" id="freeHead">
+    <b>免登录站点 · 打开就能玩</b>
+    <span>这几个站不用注册账号，点进去挑游戏（联网）</span>
+  </div>
+  <div class="mg-list" id="freeList"><button class="mg-card" data-mg="https://papogames.com/zh" data-free="1"><i>🆓</i><span><b>PapoGames</b><em>81 款自研</em></span></button><button class="mg-card" data-mg="https://simplegames.io/" data-free="1"><i>🎲</i><span><b>SimpleGames</b><em>打砖块 2048</em></span></button><button class="mg-card" data-mg="https://cardgames.io/" data-free="1"><i>🃏</i><span><b>CardGames.io</b><em>纸牌棋类</em></span></button><button class="mg-card" data-mg="https://www.enjoy4fun.com/zh/" data-free="1"><i>🌍</i><span><b>Enjoy4fun</b><em>2000+ 款</em></span></button><button class="mg-card" data-mg="https://playloft.me/" data-free="1"><i>🧩</i><span><b>PlayLoft</b><em>精选合集</em></span></button><button class="mg-card" data-mg="https://hi8.com/" data-free="1"><i>🎯</i><span><b>Hi8 网页游戏</b><em>199 款</em></span></button><button class="mg-card" data-mg="https://www.7k7k.com/" data-free="1"><i>🐣</i><span><b>7k7k 小游戏</b><em>国内老站</em></span></button><button class="mg-card" data-mg="https://www.4399.com/" data-free="1"><i>🎈</i><span><b>4399 小游戏</b><em>国内最大</em></span></button></div>
   <div class="sec-head" id="miniHead">
     <b>小游戏 · 网页版</b>
-    <span>共 70 款，点一下直接在软件里打开，返回键回到游戏盒</span>
+    <span>下面 70 款来自 wesane，需要微信登录才能玩，点一下直接在软件里打开，返回键回到游戏盒</span>
   </div>
   <div class="mg-list" id="mgList"><button class="mg-card" data-mg="http://www.wesane.com/game/369/"><i>🎮</i><span><b>Arrogant</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/684/"><i>🕹️</i><span><b>Heavy Traffic</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/88/"><i>🎯</i><span><b>Oil Peddler</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/726/"><i>🧠</i><span><b>Play billiards</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/57/"><i>🐹</i><span><b>Shot Apples</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/654/"><i>🍭</i><span><b>Synthetic watermelon</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/698/"><i>🧃</i><span><b>Walking alone</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/907/"><i>⚔️</i><span><b>一刀两断</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/758/"><i>🥬</i><span><b>上菜</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/784/"><i>🍡</i><span><b>串串丸子</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/781/"><i>🍢</i><span><b>串串香</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/871/"><i>🎡</i><span><b>买下游乐园</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/735/"><i>🔢</i><span><b>交换数字</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/890/"><i>🍷</i><span><b>倒酒</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/895/"><i>🏯</i><span><b>兵临城下</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/893/"><i>🎲</i><span><b>凿壁借光</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/596/"><i>⚔️</i><span><b>刀工大师</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/885/"><i>💅</i><span><b>剪指甲</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/873/"><i>🥟</i><span><b>包饺子</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/738/"><i>🐉</i><span><b>四色接龙</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/636/"><i>🎄</i><span><b>圣诞礼物</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/876/"><i>⚔️</i><span><b>地道战</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/751/"><i>🌾</i><span><b>大丰收</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/811/"><i>🐟</i><span><b>大鱼</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/632/"><i>🌸</i><span><b>天花乱坠</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/525/"><i>🐟</i><span><b>奔跑的鱼丸</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/874/"><i>👑</i><span><b>女皇登基</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/923/"><i>🍉</i><span><b>奶奶分果子</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/734/"><i>🐣</i><span><b>孵化小黄鸭</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/856/"><i>🧊</i><span><b>宝石魔方</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/919/"><i>🐾</i><span><b>宠物星球</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/201/"><i>⚔️</i><span><b>小李飞刀</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/883/"><i>🐣</i><span><b>小鸭子过河</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/848/"><i>🍡</i><span><b>山楂串</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/831/"><i>🚗</i><span><b>并道发车</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/881/"><i>🌸</i><span><b>弹花一现</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/892/"><i>🥬</i><span><b>打碎蔬菜</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/847/"><i>❄️</i><span><b>打雪仗</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/440/"><i>🦟</i><span><b>拍蚊子</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/649/"><i>🚗</i><span><b>按序停车</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/872/"><i>🚇</i><span><b>挤地铁</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/853/"><i>🙈</i><span><b>捉迷藏</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/761/"><i>👂</i><span><b>掏耳朵</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/854/"><i>🌸</i><span><b>插花瓣</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/819/"><i>🧺</i><span><b>整理大师</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/821/"><i>🍉</i><span><b>果缤纷</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/694/"><i>🍉</i><span><b>水果大王</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/897/"><i>🍉</i><span><b>水果炸弹</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/172/"><i>🚗</i><span><b>汽车华容道</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/769/"><i>🐔</i><span><b>沉重打鸡</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/635/"><i>🍽️</i><span><b>满汉全席</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/778/"><i>🍿</i><span><b>爆米花</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/898/"><i>🎄</i><span><b>玩转圣诞</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/648/"><i>🔗</i><span><b>珠连必合</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/905/"><i>🖌️</i><span><b>画地为牢</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/869/"><i>🏁</i><span><b>疯狂赛道</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/655/"><i>🍉</i><span><b>糖果罐头</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/650/"><i>🃏</i><span><b>纸牌传奇</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/701/"><i>🃏</i><span><b>纸牌对对碰</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/879/"><i>🐉</i><span><b>育龙达人</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/882/"><i>🥬</i><span><b>腌咸菜</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/791/"><i>♟️</i><span><b>蛇棋</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/884/"><i>🌸</i><span><b>蝶恋花</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/677/"><i>🍉</i><span><b>西瓜会爆炸</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/782/"><i>🏰</i><span><b>解救公主</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/868/"><i>⛪</i><span><b>解救耶稣</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/718/"><i>♟️</i><span><b>象棋马拉松</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/619/"><i>🚗</i><span><b>铲雪车</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/851/"><i>💇</i><span><b>随机染发</b><em>点开即玩 ›</em></span></button><button class="mg-card" data-mg="http://www.wesane.com/game/407/"><i>🌊</i><span><b>齐天大圣</b><em>点开即玩 ›</em></span></button></div>
 </div>
@@ -977,7 +985,7 @@ body.lang-en .hero span{font-size:13px}
 </div>
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.4.2';
+window.GB_VERSION = '1.4.3';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -1000,7 +1008,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.4.2 · Effective Dec 8, 2026',
+  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.4.3 · Effective Dec 8, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -1503,8 +1511,14 @@ function bindLangBtn() {
 function tagNet() {
   var off = (LANG === 'en') ? 'Offline' : '离线';
   var on = (LANG === 'en') ? 'Online' : '联网';
+  var freeTag = (LANG === 'en') ? 'No login' : '免登录';
   Array.prototype.forEach.call(document.querySelectorAll('.mg-card'), function (c) {
     if (c.querySelector('.net-tag')) return;
+    if (c.getAttribute('data-free')) {
+      var em0 = c.querySelector('em');
+      if (em0 && em0.textContent.indexOf('🔓') !== 0) em0.textContent = '🔓 ' + freeTag + ' · ' + em0.textContent;
+      return;
+    }
     var t = document.createElement('em');
     t.className = 'net-tag on';
     t.textContent = '🌐 ' + on;
