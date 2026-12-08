@@ -272,7 +272,7 @@
 
 /* ---------- 排行榜 ---------- */
 .home-head .hlinks { display: flex; align-items: center; gap: 6px; }
-.home-head .hlinks .pvlink { font-size: 12px; padding: 6px 10px; }
+.home-head .hlinks .pvlink { font-size: 11.5px; padding: 6px 8px; white-space: nowrap; }
 #viewRank { padding: 0 14px 26px; }
 .rk-head { display: flex; align-items: center; gap: 8px; margin: 6px 0 12px; }
 .rk-head .back { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,.9);
@@ -550,8 +550,8 @@ body.lang-en .hero span{font-size:13px}
       <button class="pvlink" id="accountOpen" aria-label="我的账户">👤</button>
       <button class="pvlink" id="bugBtn" aria-label="导出游戏日志">🐞</button>
       <button class="pvlink" id="langBtn">EN</button>
-      <button class="pvlink" id="rankOpen">🏆 排行榜</button>
-      <button class="pvlink" id="pvOpen">隐私政策</button>
+      <button class="pvlink" id="rankOpen">🏆 榜</button>
+      <button class="pvlink" id="pvOpen">隐私</button>
     </div>
   </header>
   <div class="hero">
@@ -816,7 +816,9 @@ var DICT = {
   '返回隐私政策': 'Back to policy',
 
   /* 首页 */
-  '🏆 排行榜': '🏆 Leaderboard',
+  '🏆 排行榜': '🏆 Board',
+  '🏆 榜': '🏆 Board',
+  '隐私': 'Privacy',
   '选一个开始玩': 'Pick one to start',
   '棋类全部是人机对战；消消乐三档模式，还带连击。': 'All board games are versus AI; the match-3 has three modes plus combos.',
   '4 款棋类 · 人机对战': '4 board games · vs AI',
