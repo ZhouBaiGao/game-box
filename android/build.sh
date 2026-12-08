@@ -33,7 +33,7 @@ cp "$ROOT/index.html" "$OUT/assets/game.html"
   --manifest "$HERE/AndroidManifest.xml" \
   -A "$OUT/assets" \
   --min-sdk-version 21 --target-sdk-version 33 \
-  --version-code "${VERSION_CODE:-19}" --version-name "${VERSION_NAME:-1.3.9}" \
+  --version-code "${VERSION_CODE:-20}" --version-name "${VERSION_NAME:-1.3.10}" \
   "$WORK/res.zip"
 
 # 3. 编译 Java 并转 dex
@@ -43,7 +43,7 @@ javac -source 1.8 -target 1.8 -Xlint:-options -bootclasspath "$AJ" \
   "$WORK"/classes/com/doubao/gamebox/*.class
 
 # 4. 合包、对齐、签名
-VERSION_NAME="${VERSION_NAME:-1.3.9}"
+VERSION_NAME="${VERSION_NAME:-1.3.10}"
 cp "$WORK/base.apk" "$WORK/unsigned.apk"
 ( cd "$WORK/dex" && zip -q ../unsigned.apk classes.dex )
 "$BT/zipalign" -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
