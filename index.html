@@ -236,7 +236,11 @@
 .sec-head b { font-size: 16px; color: #4b3c56; }
 .sec-head span { font-size: 11.5px; color: #a08fa8; }
 .mg-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-.mg-card { display: flex; align-items: center; gap: 8px; border: none; cursor: pointer; text-align: left;
+.net-tag { position: absolute; font-style: normal; font-size: 9.5px; line-height: 1; padding: 3px 6px;
+           border-radius: 99px; font-weight: 800; letter-spacing: .2px; pointer-events: none; }
+.net-tag.on { right: 8px; bottom: 8px; background: rgba(255,238,214,.96); color: #b9702a; }
+.net-tag.off { right: 10px; bottom: 9px; background: rgba(224,246,229,.96); color: #35894a; }
+.mg-card { position: relative; display: flex; align-items: center; gap: 8px; border: none; cursor: pointer; text-align: left;
            font-family: inherit; background: rgba(255,255,255,.94); border-radius: 16px; padding: 12px 12px;
            box-shadow: 0 6px 16px rgba(205,150,180,.12); }
 .mg-card i { font-size: 22px; font-style: normal; }
@@ -530,7 +534,7 @@ body.lang-en .hero span{font-size:13px}
 <div id="privacy" class="pv hidden">
   <div class="pv-card">
     <h2>隐私政策</h2>
-    <div class="pv-sub">乐玩游戏盒 · 版本 1.4.0 · 生效日期 2026 年 12 月 8 日</div>
+    <div class="pv-sub">乐玩游戏盒 · 版本 1.4.1 · 生效日期 2026 年 12 月 8 日</div>
     <div class="pv-body">
       <h3>一、我们不收集任何信息</h3>
       <p>本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。</p>
@@ -961,7 +965,7 @@ body.lang-en .hero span{font-size:13px}
 </div>
 <script>
 /* ================= i18n：中英双语 ================= */
-window.GB_VERSION = '1.4.0';
+window.GB_VERSION = '1.4.1';
 var LANG = 'zh';
 try { LANG = localStorage.getItem('gb_lang_v1') === 'en' ? 'en' : 'zh'; } catch (e) {}
 
@@ -984,7 +988,7 @@ var DICT = {
 
   /* 隐私政策 */
   '隐私政策': 'Privacy Policy',
-  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.4.0 · Effective Dec 8, 2026',
+  '乐玩游戏盒 · 版本 1.3.8 · 生效日期 2026 年 12 月 8 日': 'LeWan Game Box · v1.4.1 · Effective Dec 8, 2026',
   '一、我们不收集任何信息': '1. We collect no information',
   '本应用是单机游戏合集，安装包未申请网络权限，不收集姓名、手机号、位置、通讯录、相册、设备标识等任何个人信息。': 'This is an offline game collection. The original build requests no network permission and collects no personal data — no name, phone number, location, contacts, photos or device identifiers.',
   '二、应用权限': '2. Permissions',
@@ -1480,6 +1484,27 @@ function bindLangBtn() {
   if (!btn) return;
   btn.textContent = (LANG === 'en') ? '中文' : 'EN';
   btn.onclick = function () { setLang(LANG === 'en' ? 'zh' : 'en'); };
+}
+
+
+/* ================= 离线 / 联网 标记 ================= */
+function tagNet() {
+  var off = (LANG === 'en') ? 'Offline' : '离线';
+  var on = (LANG === 'en') ? 'Online' : '联网';
+  Array.prototype.forEach.call(document.querySelectorAll('.mg-card'), function (c) {
+    if (c.querySelector('.net-tag')) return;
+    var t = document.createElement('em');
+    t.className = 'net-tag on';
+    t.textContent = '🌐 ' + on;
+    c.appendChild(t);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.cards .card'), function (c) {
+    if (c.querySelector('.net-tag')) return;
+    var t = document.createElement('span');
+    t.className = 'net-tag off';
+    t.textContent = '💾 ' + off;
+    c.appendChild(t);
+  });
 }
 
 /* ================= 外壳：路由 / 开场 / 隐私 / 引导 ================= */
@@ -4970,6 +4995,7 @@ window.show = (function () {
 
 /* ===== 1.3.7 启动时给静态界面补一次英文 ===== */
 if (LANG === 'en') { try { applyStaticLang(document.body); } catch (e) {} }
+try { tagNet(); } catch (e) {}
 
 /* ===== 1.3.5 启动逻辑：每日金币 + 自动检查更新 ===== */
 (function () {
