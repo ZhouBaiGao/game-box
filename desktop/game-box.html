@@ -192,9 +192,12 @@ function submitScore(game, score) {
     }).catch(function () {});
   } catch (e) {}
 }
-function fetchRank(game) {
-  return fetch(SB.url + '/rest/v1/scores?select=nick,sec,created_at&game=eq.' + encodeURIComponent(game) + '&order=sec.desc&limit=30', { headers: sbHead() })
-    .then(function (r) { return r.ok ? r.json() : []; });
+function fetchRank(game, name) {
+  var q = 'game.eq.' + encodeURIComponent(game);
+  if (name && name !== game) q += ',game.eq.' + encodeURIComponent(name);
+  return fetch(SB.url + '/rest/v1/scores?select=nick,sec,created_at&or=(' + q + ')&order=sec.desc&limit=30', { headers: sbHead() })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .catch(function () { return []; });
 }
 
 /* ============ 游戏注册 ============ */
@@ -314,7 +317,7 @@ function renderMe() {
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.4.7 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.4.8 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -357,10 +360,11 @@ function renderRank() {
   document.getElementById('bkHome2').onclick = renderHome;
   function load() {
     var sel = document.getElementById('rkGame').value;
+    var g = GAMES.filter(function (x) { return x.id === sel; })[0];
     var box = document.getElementById('rkList');
     box.innerHTML = '读取中…';
-    fetchRank(sel).then(function (a) {
-      if (!a || !a.length) { box.innerHTML = '这个游戏还没有云端记录。'; return; }
+    fetchRank(sel, g ? g.name : '').then(function (a) {
+      if (!a || !a.length) { box.innerHTML = '这个游戏还没有云端记录。可以离线玩，上榜需要有人先上传成绩。'; return; }
       var html2 = '';
       a.forEach(function (x, i) {
         html2 += '<div class="rankline"><span class="no">' + (i + 1) + '</span><span class="nm">' + (x.nick || '匿名') + '</span><span class="sc">' + x.sec + '</span></div>';
