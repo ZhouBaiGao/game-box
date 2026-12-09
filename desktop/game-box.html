@@ -354,7 +354,7 @@ function renderMe() {
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.5.1 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.5.2 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -845,13 +845,18 @@ function endForceAuth() {
   if (tabs) tabs.style.display = '';
 }
 
-/* ---------- 覆盖「我的」点击：10 下 + 长按 5 秒 ---------- */
+/* ---------- 覆盖「我的」点击：点 10 下，再长按一下 ---------- */
 tabMe.addEventListener('pointerdown', function () {
   clearTimeout(_holdTimer);
   _holdTimer = setTimeout(function () {
-    GATE_HOLD = true;
-    toast('长按达成（1/2）：再点「我的」10 下');
-  }, 5000);
+    if (GATE_TAPS >= 10) {
+      GATE_TAPS = 0;
+      GATE_HOLD = false;
+      openAdminGate();
+    } else {
+      toast('先点「我的」10 下，再长按');
+    }
+  }, 1000);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
   tabMe.addEventListener(ev, function () { clearTimeout(_holdTimer); });
@@ -863,8 +868,8 @@ tabMe.onclick = function () {
   if (now - GATE_T > 8000) GATE_TAPS = 0;
   GATE_T = now;
   GATE_TAPS++;
-  if (GATE_TAPS === 10) toast('点击达成（2/2）');
-  if (GATE_TAPS >= 10 && GATE_HOLD) { GATE_TAPS = 0; openAdminGate(); }
+  if (GATE_TAPS === 10) toast('够了，长按「我的」一下');
+  if (GATE_TAPS > 10) { GATE_TAPS = 10; }
 };
 </script>
 <script>
