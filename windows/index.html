@@ -314,7 +314,7 @@ function renderMe() {
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.4.6 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.4.7 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -553,8 +553,7 @@ function renderAuth(mode) {
   var html = '<div class="sec"><b>' + (tab === 'reg' ? '注册账号' : '登录账号') + '</b><span>账号只在本地保存，不实名</span></div>';
   if (tab === 'reg') {
     html += '<div class="panel">' +
-      '<div class="row"><input id="aPhone" inputmode="numeric" placeholder="手机号（11 位）"></div>' +
-      '<div class="row" style="margin-top:8px"><input id="aMail" placeholder="电子邮箱"></div>' +
+      '<div class="row"><input id="aPhone" inputmode="numeric" placeholder="手机号" style="flex:1;min-width:0"><b style="color:#9a8fae;padding:0 4px">/</b><input id="aMail" placeholder="邮箱" style="flex:1;min-width:0"></div>' +
       '<div class="row" style="margin-top:8px"><input id="aCode" placeholder="验证码"><button class="btn" id="aSend">获取</button></div>' +
       '<div class="row" style="margin-top:8px"><input id="aPw" type="password" placeholder="密码（≥6 位）"></div>' +
       '<div class="row" style="margin-top:8px"><input id="aNick" maxlength="10" placeholder="账号名（2-10 字，可留空）"></div>' +
