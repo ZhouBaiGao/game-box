@@ -177,25 +177,44 @@ function saveBest(id, v) {
 }
 
 /* ============ 全国榜（Supabase） ============ */
-var SB = { url: 'https://uxjeidfmbzdupwavhsyx.supabase.co', key: 'sb_publishable_e0US2MSAsY7nhZmCu5qmag_4RY47f1M' };
+var SB = { url: 'https://jrqxtjhizjujnwkkrnca.supabase.co', key: 'sb_publishable_ijWWUITWKzcbwF6AeIO1TQ_jneu0pqL' };
 function sbHead(extra) {
   var h = { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key, 'Content-Type': 'application/json' };
   for (var k in (extra || {})) h[k] = extra[k];
   return h;
 }
-function submitScore(game, score) {
-  if (!NICK || !score) return;
+function myUid() {
+  var a = curAcct();
+  if (!a) return '';
+  return a.uid || (a.phone ? 'u' + a.phone : 'm' + (a.email || '').replace(/[^a-z0-9]/gi, ''));
+}
+function myProv() { return LS.get('lb2_prov', ''); }
+function reportRun(o) {
+  var u = myUid();
+  if (!u) return;
   try {
-    fetch(SB.url + '/rest/v1/scores', {
+    fetch(SB.url + '/rest/v1/runs', {
       method: 'POST', headers: sbHead({ 'Prefer': 'return=minimal' }),
-      body: JSON.stringify({ nick: NICK, game: game, sec: score })
+      body: JSON.stringify({ uid: u, nick: nick(), game: o.game, win: !!o.win,
+        deaths: o.deaths || 0, dur: Math.max(0, Math.round(o.dur || 0)), province: myProv() || null })
     }).catch(function () {});
   } catch (e) {}
 }
-function fetchRank(game, name) {
-  var q = 'game.eq.' + encodeURIComponent(game);
-  if (name && name !== game) q += ',game.eq.' + encodeURIComponent(name);
-  return fetch(SB.url + '/rest/v1/scores?select=nick,sec,created_at&or=(' + q + ')&order=sec.desc&limit=30', { headers: sbHead() })
+function sec2s(v) {
+  var n = Math.round(v || 0);
+  if (n < 60) return n + ' 秒';
+  return Math.floor(n / 60) + ' 分 ' + (n % 60) + ' 秒';
+}
+function fetchBoard(kind, game, prov) {
+  var base = SB.url + '/rest/v1/';
+  var g = 'game=eq.' + encodeURIComponent(game);
+  var url;
+  if (kind === 'best') url = base + 'v_best_time?' + g + '&order=rk.asc&limit=30';
+  else if (kind === 'total') url = base + 'v_total_time?' + g + '&order=rk.asc&limit=30';
+  else if (kind === 'win') url = base + 'v_win_loss?' + g + '&order=rk.asc&limit=30';
+  else if (kind === 'prov') url = base + 'v_composite_prov?' + g + '&province=eq.' + encodeURIComponent(prov) + '&order=rk_prov.asc&limit=30';
+  else url = base + 'v_composite?' + g + '&order=rk_national.asc&limit=30';
+  return fetch(url, { headers: sbHead() })
     .then(function (r) { return r.ok ? r.json() : []; })
     .catch(function () { return []; });
 }
@@ -225,16 +244,18 @@ function openGame(id) {
   stageInfo.textContent = '';
   stage.classList.add('on');
   var mounted = null;
+  CUR = { id: g.id, t0: Date.now(), deaths: 0, reported: false };
   var ctx = {
     body: stageBody,
     game: g.id,
+    win: function () { sendRun(true); },
+    die: function () { CUR.deaths++; },
+    tot: function () { return Math.max(0, Math.round((Date.now() - CUR.t0) / 1000)); },
     info: function (t) { stageInfo.textContent = t; },
     best: function () { return bestOf(g.id); },
     score: function (v) {
       var isNew = saveBest(g.id, v);
-      if (!isNew && v <= 0) return;
-      submitScore(g.id, v);
-      if (isNew) toast('新纪录 ' + v);
+      if (isNew && v > 0) toast('新纪录 ' + v);
     },
     coin: function (n) { var got = addCoin(n == null ? COIN_PER_GAME : n); if (got) toast('+ ' + got + ' 金币'); },
     notify: toast,
@@ -246,7 +267,18 @@ function openGame(id) {
   }
 }
 
+var CUR = { id: '', t0: 0, deaths: 0, reported: false };
+function sendRun(win) {
+  if (!CUR.id || CUR.reported) return;
+  if (!myUid()) return;
+  var dur = (Date.now() - CUR.t0) / 1000;
+  if (!win && dur < 15) return;
+  CUR.reported = true;
+  reportRun({ game: CUR.id, win: win, deaths: CUR.deaths, dur: dur });
+}
+
 document.getElementById('stageBack').onclick = function () {
+  sendRun(false);
   clearTimers();
   stage.classList.remove('on');
   currentGame = null;
@@ -312,12 +344,13 @@ function renderMe() {
   html += '<div class="panel"><h3>更多</h3><div class="list">' +
           '<div class="item" data-me="rank"><i>🏆</i>全国排行榜<em>›</em></div>' +
           '<div class="item" data-me="best"><i>📊</i>我的最高分<em>›</em></div>' +
+          '<div class="item" data-me="prov"><i>📍</i>我的省份<em>' + (myProv() || '未设置') + '</em></div>' +
           '<div class="item" data-me="fb"><i>💬</i>意见反馈<em>›</em></div>' +
           '<div class="item" data-me="pv"><i>🔒</i>隐私政策<em>›</em></div>' +
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.4.8 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.5.0 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -334,6 +367,7 @@ function renderMe() {
       else if (k === 'fb') openFeedback();
       else if (k === 'pv') showPrivacy();
       else if (k === 'pad') choosePad();
+      else if (k === 'prov') chooseProv();
       else if (k === 'admin') renderAdmin();
     };
   });
@@ -350,31 +384,77 @@ function renderBest() {
   document.getElementById('bkHome').onclick = renderHome;
 }
 
+var RANK_TABS = [
+  { k: 'best',  t: '单局最快' },
+  { k: 'total', t: '总用时' },
+  { k: 'win',   t: '胜负' },
+  { k: 'comp',  t: '全国综合' },
+  { k: 'prov',  t: '本省' }
+];
+var rankTab = 'comp';
+
 function renderRank() {
-  var html = '<div class="sec"><b>全国排行榜</b><span>联网读取云端成绩，可离线玩</span></div>';
+  var html = '<div class="sec"><b>排行榜</b><span>离线也能玩，上榜要联网</span></div>';
   html += '<div class="panel"><div class="row"><select id="rkGame" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:13px;background:#fbf9ff">';
   GAMES.forEach(function (g) { html += '<option value="' + g.id + '">' + g.emo + ' ' + g.name + '</option>'; });
-  html += '</select><button class="btn pri" id="rkLoad">刷新</button></div><div id="rkList" class="note">点刷新读取</div></div>';
+  html += '</select><button class="btn pri" id="rkLoad">刷新</button></div>';
+  html += '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">';
+  RANK_TABS.forEach(function (t) {
+    html += '<button class="btn rkt" data-k="' + t.k + '" style="width:auto;padding:6px 10px;font-size:12px' + (rankTab === t.k ? ';background:var(--pri);color:#fff;border-color:var(--pri)' : '') + '">' + t.t + '</button>';
+  });
+  html += '</div><div id="rkList" class="note" style="margin-top:8px">读取中…</div></div>';
+  html += '<div class="note">综合分 = 胜场×100 − 死亡×20 + 局数×2，胜多死少排得高。本省榜按「我的」里选的省份。</div>';
   html += '<div class="bar"><button class="btn" id="bkHome2">返回游戏</button></div>';
   homeMain.innerHTML = html;
   document.getElementById('bkHome2').onclick = renderHome;
-  function load() {
-    var sel = document.getElementById('rkGame').value;
-    var g = GAMES.filter(function (x) { return x.id === sel; })[0];
-    var box = document.getElementById('rkList');
-    box.innerHTML = '读取中…';
-    fetchRank(sel, g ? g.name : '').then(function (a) {
-      if (!a || !a.length) { box.innerHTML = '这个游戏还没有云端记录。可以离线玩，上榜需要有人先上传成绩。'; return; }
-      var html2 = '';
-      a.forEach(function (x, i) {
-        html2 += '<div class="rankline"><span class="no">' + (i + 1) + '</span><span class="nm">' + (x.nick || '匿名') + '</span><span class="sc">' + x.sec + '</span></div>';
-      });
-      box.innerHTML = html2;
-    }).catch(function () { box.innerHTML = '读取失败：可能没网或被墙。'; });
-  }
+  Array.prototype.forEach.call(homeMain.querySelectorAll('.rkt'), function (b) {
+    b.onclick = function () { rankTab = b.getAttribute('data-k'); renderRank(); };
+  });
   document.getElementById('rkLoad').onclick = load;
   document.getElementById('rkGame').onchange = load;
+
+  function load() {
+    var sel = document.getElementById('rkGame').value;
+    var box = document.getElementById('rkList');
+    if (rankTab === 'prov' && !myProv()) {
+      box.innerHTML = '先在「我的 → 我的省份」选一个省份，本省榜才有内容。';
+      return;
+    }
+    box.innerHTML = '读取中…';
+    fetchBoard(rankTab, sel, myProv()).then(function (a2) {
+      if (!a2 || !a2.length) {
+        box.innerHTML = (rankTab === 'prov' ? '本省还没有人上榜。' : '这个游戏还没有云端记录。') + ' 玩一局再回来看看。';
+        return;
+      }
+      var out = '';
+      a2.forEach(function (x, i) {
+        var val = '';
+        if (rankTab === 'best') val = sec2s(x.best_sec);
+        else if (rankTab === 'total') val = sec2s(x.total_sec);
+        else if (rankTab === 'win') val = x.wins + ' 胜 / ' + x.losses + ' 负';
+        else val = x.composite + ' 分';
+        out += '<div class="rankline"><span class="no">' + (x.rk || x.rk_national || x.rk_prov || (i + 1)) + '</span><span class="nm">' + (x.nick || '匿名') + '</span><span class="sc">' + val + '</span></div>';
+      });
+      box.innerHTML = out;
+    }).catch(function () { box.innerHTML = '读取失败：可能没网。'; });
+  }
   load();
+}
+
+function chooseProv() {
+  var P = '北京 天津 河北 山西 内蒙古 辽宁 吉林 黑龙江 上海 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 重庆 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆 香港 澳门 台湾'.split(' ');
+  var cur = myProv();
+  var html = '<div class="sec"><b>我的省份</b><span>只用于本省榜，不读定位、不上传位置</span></div><div class="panel"><div class="row" style="flex-wrap:wrap;gap:6px">';
+  P.forEach(function (i) {
+    html += '<button class="btn pvb" data-p="' + i + '" style="width:auto;padding:6px 10px;font-size:12px' + (cur === i ? ';background:var(--pri);color:#fff' : '') + '">' + i + '</button>';
+  });
+  html += '</div><div class="note">当前：' + (cur || '未设置') + '</div></div>';
+  html += '<div class="bar"><button class="btn" id="pvBack2">返回</button></div>';
+  homeMain.innerHTML = html;
+  document.getElementById('pvBack2').onclick = renderMe;
+  Array.prototype.forEach.call(homeMain.querySelectorAll('.pvb'), function (b) {
+    b.onclick = function () { LS.set('lb2_prov', b.getAttribute('data-p')); toast('已设为 ' + b.getAttribute('data-p')); renderMe(); };
+  });
 }
 
 function openFeedback() {
@@ -853,7 +933,7 @@ reg({ id: 'gomoku', name: '五子棋', emo: '⚫', tag: '棋类', desc: '15 路�
       board[y * N + x] = c; last = [x, y]; draw();
       if (five(x, y, c)) {
         win = true;
-        if (c === 1) { tip.textContent = '你赢了！'; ctx.coin(); ctx.score(Math.max(1, ctx.best() + 1)); }
+        if (c === 1) { tip.textContent = '你赢了！'; ctx.win(); ctx.coin(); ctx.score(Math.max(1, ctx.best() + 1)); }
         else { tip.textContent = '电脑赢了，再来一局。'; }
         return true;
       }
@@ -915,7 +995,7 @@ reg({ id: 'tictactoe', name: '井字棋', emo: '⭕', tag: '棋类', desc: '3×3
     }
     function end(w) {
       over = true;
-      if (w === 'X') { tip.textContent = '你赢了！'; ctx.coin(); ctx.score(10); }
+      if (w === 'X') { tip.textContent = '你赢了！'; ctx.win(); ctx.coin(); ctx.score(10); }
       else if (w === 'O') tip.textContent = '你输了，再来。';
       else tip.textContent = '平局。';
     }
@@ -1002,7 +1082,7 @@ reg({ id: 'connect4', name: '四子棋', emo: '🔴', tag: '棋类', desc: '7 �
       var y = drop(c, 1);
       if (y < 0) return;
       draw();
-      if (four(1)) { over = true; tip.textContent = '你赢了！'; ctx.coin(); ctx.score(20); return; }
+      if (four(1)) { over = true; tip.textContent = '你赢了！'; ctx.win(); ctx.coin(); ctx.score(20); return; }
       turn = 2;
       setTimeout(function () {
         var ac = aiPick(); var ay = drop(ac, 2); draw();
@@ -1068,7 +1148,7 @@ reg({ id: 'reversi', name: '黑白棋', emo: '🖤', tag: '棋类', desc: '翻�
         over = true;
         var s = counts();
         tip.textContent = '结束：你 ' + s[0] + ' 子，电脑 ' + s[1] + ' 子。' + (s[0] > s[1] ? '你赢了！' : s[0] < s[1] ? '你输了。' : '平局。');
-        if (s[0] > s[1]) { ctx.coin(); ctx.score(s[0]); }
+        if (s[0] > s[1]) { ctx.win(); ctx.coin(); ctx.score(s[0]); }
         return true;
       }
       return false;
@@ -1204,7 +1284,7 @@ reg({ id: 'survive', name: '荒岛求生', emo: '🏝️', tag: '生存', desc: 
       st.food = Math.max(0, st.food - 6); st.water = Math.max(0, st.water - 7);
       st.hp -= 3;
       if (st.food <= 0 || st.water <= 0) { st.hp -= 12; msg += '（挨饿/脱水）'; }
-      if (st.hp <= 0) { st.dead = true; render(msg + ' 你倒下了。'); ctx.score(st.day); return; }
+      if (st.hp <= 0) { st.dead = true; ctx.die(); render(msg + ' 你倒下了。'); ctx.score(st.day); return; }
       if (st.day > 20) { render(msg + ' 🎉 撑满 20 天！'); ctx.coin(50); ctx.score(20 * 10 + st.hp); return; }
       render(msg);
     }
@@ -1363,7 +1443,7 @@ reg({ id: 'snake', name: '经典贪吃蛇', emo: '🐍', tag: '街机', desc: '�
       if (head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N ||
           body.some(function (s) { return s[0] === head[0] && s[1] === head[1]; })) {
         dead = true; clearInterval(timer);
-        ctx.score(score); tip.textContent = '撞了。分数 ' + score;
+        ctx.die(); ctx.score(score); tip.textContent = '撞了。分数 ' + score;
         return;
       }
       body.unshift(head);
@@ -1437,11 +1517,11 @@ reg({ id: 'breakout', name: '打砖块', emo: '🧱', tag: '街机', desc: '挡�
       });
       if (bricks.every(function (k) { return !k.on; })) {
         over = true; clearInterval(timer);
-        ctx.score(score); ctx.coin(); tip.textContent = '清空！得分 ' + score;
+        ctx.win(); ctx.score(score); ctx.coin(); tip.textContent = '清空！得分 ' + score;
       }
       if (ball.y > H) {
         lives--;
-        if (lives <= 0) { over = true; clearInterval(timer); ctx.score(score); tip.textContent = '结束，得分 ' + score; }
+        if (lives <= 0) { over = true; clearInterval(timer); ctx.die(); ctx.score(score); tip.textContent = '结束，得分 ' + score; }
         else { ball = { x: W / 2, y: H - 40, vx: 2.4, vy: -3.2 }; }
       }
       draw();
@@ -1508,7 +1588,7 @@ reg({ id: 'g2048', name: '2048', emo: '🔢', tag: '益智', desc: '滑动合并
         ln.forEach(function (i3, idx) { if (grid[i3] !== out[idx]) moved = true; grid[i3] = out[idx]; });
       });
       if (moved) { add(); draw(); }
-      if (grid.indexOf(2048) >= 0) { ctx.coin(); ctx.score(score); tip.textContent = '拿到 2048！'; over = true; }
+      if (grid.indexOf(2048) >= 0) { ctx.win(); ctx.coin(); ctx.score(score); tip.textContent = '拿到 2048！'; over = true; }
       else if (!moved && grid.every(function (v) { return v; })) { over = true; ctx.score(score); tip.textContent = '格子满了，结束。'; }
     }
     var sx = 0, sy = 0;
@@ -1579,7 +1659,7 @@ reg({ id: 'mines', name: '扫雷', emo: '💣', tag: '益智', desc: '9×9，别
       if (opened >= N * N - MINES) {
         dead = true;
         var t = Math.max(1, Math.round(1000 - opened * 6));
-        tip.textContent = '全部扫清！'; ctx.coin(); ctx.score(t);
+        tip.textContent = '全部扫清！'; ctx.win(); ctx.coin(); ctx.score(t);
       }
     }
     function recenter() {}
@@ -1831,7 +1911,7 @@ reg({ id: 'sokoban', name: '推箱子', emo: '📦', tag: '益智', desc: '3 关
       if (ok) {
         ctx.coin();
         if (lv + 1 < LEVELS.length) { setTimeout(function () { load(lv + 1); toast('过关！下一关'); }, 400); }
-        else { ctx.score(100); alertBox('通关', '三关都过了，厉害。'); }
+        else { ctx.win(); ctx.score(100); alertBox('通关', '三关都过了，厉害。'); }
       }
     }
     var bar = barBox(b);
@@ -1878,7 +1958,7 @@ reg({ id: 'sudoku', name: '迷你数独', emo: '🔠', tag: '益智', desc: '4×
       bar.appendChild(mkBtn(String(n), 'pri', function () {
         if (sel < 0) return;
         puzzle[sel] = n; render();
-        if (check()) { tip.textContent = '填对了！'; ctx.coin(); ctx.score(30); }
+        if (check()) { tip.textContent = '填对了！'; ctx.win(); ctx.coin(); ctx.score(30); }
       }));
     });
     bar.appendChild(mkBtn('清空', '', function () { if (sel >= 0) { puzzle[sel] = 0; render(); } }));
@@ -2236,7 +2316,7 @@ reg({ id: 'chess', name: '国际象棋', emo: '♞', tag: '棋类', desc: '标�
       draw();
       if (mate(1 - bySide)) {
         over = true;
-        if (bySide === 0) { say('将死对方，你赢了！'); ctx.coin(); ctx.score(100); }
+        if (bySide === 0) { say('将死对方，你赢了！'); ctx.win(); ctx.coin(); ctx.score(100); }
         else { say('被将死了，再来一局。'); ctx.score(0); }
         return true;
       }
