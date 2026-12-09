@@ -207,6 +207,10 @@ function sec2s(v) {
 }
 function fetchBoard(kind, game, prov) {
   var base = SB.url + '/rest/v1/';
+  if (kind === 'gall') return fetch(base + 'v_all_composite?order=rk_all.asc&limit=30', { headers: sbHead() })
+    .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  if (kind === 'gallprov') return fetch(base + 'v_all_composite_prov?province=eq.' + encodeURIComponent(prov) + '&order=rk_prov.asc&limit=30', { headers: sbHead() })
+    .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   var g = 'game=eq.' + encodeURIComponent(game);
   var url;
   if (kind === 'best') url = base + 'v_best_time?' + g + '&order=rk.asc&limit=30';
@@ -350,7 +354,7 @@ function renderMe() {
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.5.0 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.5.1 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -389,13 +393,16 @@ var RANK_TABS = [
   { k: 'total', t: '总用时' },
   { k: 'win',   t: '胜负' },
   { k: 'comp',  t: '全国综合' },
-  { k: 'prov',  t: '本省' }
+  { k: 'prov',  t: '本省' },
+  { k: 'gall',  t: '全站综合' },
+  { k: 'gallprov', t: '全站本省' }
 ];
+function isAllTab() { return rankTab === 'gall' || rankTab === 'gallprov'; }
 var rankTab = 'comp';
 
 function renderRank() {
   var html = '<div class="sec"><b>排行榜</b><span>离线也能玩，上榜要联网</span></div>';
-  html += '<div class="panel"><div class="row"><select id="rkGame" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:13px;background:#fbf9ff">';
+  html += '<div class="panel"><div class="row" id="rkGameRow" style="' + (isAllTab() ? 'display:none' : '') + '"><select id="rkGame" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:13px;background:#fbf9ff">';
   GAMES.forEach(function (g) { html += '<option value="' + g.id + '">' + g.emo + ' ' + g.name + '</option>'; });
   html += '</select><button class="btn pri" id="rkLoad">刷新</button></div>';
   html += '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">';
@@ -403,7 +410,7 @@ function renderRank() {
     html += '<button class="btn rkt" data-k="' + t.k + '" style="width:auto;padding:6px 10px;font-size:12px' + (rankTab === t.k ? ';background:var(--pri);color:#fff;border-color:var(--pri)' : '') + '">' + t.t + '</button>';
   });
   html += '</div><div id="rkList" class="note" style="margin-top:8px">读取中…</div></div>';
-  html += '<div class="note">综合分 = 胜场×100 − 死亡×20 + 局数×2，胜多死少排得高。本省榜按「我的」里选的省份。</div>';
+  html += '<div class="note">综合分 = 胜场×100 − 死亡×20 + 局数×2。前五个榜只统计当前选的这个游戏，全站榜把所有游戏合起来算。</div>';
   html += '<div class="bar"><button class="btn" id="bkHome2">返回游戏</button></div>';
   homeMain.innerHTML = html;
   document.getElementById('bkHome2').onclick = renderHome;
@@ -416,24 +423,25 @@ function renderRank() {
   function load() {
     var sel = document.getElementById('rkGame').value;
     var box = document.getElementById('rkList');
-    if (rankTab === 'prov' && !myProv()) {
+    if ((rankTab === 'prov' || rankTab === 'gallprov') && !myProv()) {
       box.innerHTML = '先在「我的 → 我的省份」选一个省份，本省榜才有内容。';
       return;
     }
     box.innerHTML = '读取中…';
     fetchBoard(rankTab, sel, myProv()).then(function (a2) {
       if (!a2 || !a2.length) {
-        box.innerHTML = (rankTab === 'prov' ? '本省还没有人上榜。' : '这个游戏还没有云端记录。') + ' 玩一局再回来看看。';
+        box.innerHTML = (rankTab === 'prov' || rankTab === 'gallprov' ? '本省还没有人上榜。' : '这个游戏还没有云端记录。') + ' 玩一局再回来看看。';
         return;
       }
       var out = '';
       a2.forEach(function (x, i) {
         var val = '';
-        if (rankTab === 'best') val = sec2s(x.best_sec);
+        if (rankTab === 'gall' || rankTab === 'gallprov') val = x.composite + ' 分 · ' + x.wins + ' 胜 ' + x.deaths + ' 死';
+        else if (rankTab === 'best') val = sec2s(x.best_sec);
         else if (rankTab === 'total') val = sec2s(x.total_sec);
         else if (rankTab === 'win') val = x.wins + ' 胜 / ' + x.losses + ' 负';
         else val = x.composite + ' 分';
-        out += '<div class="rankline"><span class="no">' + (x.rk || x.rk_national || x.rk_prov || (i + 1)) + '</span><span class="nm">' + (x.nick || '匿名') + '</span><span class="sc">' + val + '</span></div>';
+        out += '<div class="rankline"><span class="no">' + (x.rk_all || x.rk || x.rk_national || x.rk_prov || (i + 1)) + '</span><span class="nm">' + (x.nick || '匿名') + '</span><span class="sc">' + val + '</span></div>';
       });
       box.innerHTML = out;
     }).catch(function () { box.innerHTML = '读取失败：可能没网。'; });
