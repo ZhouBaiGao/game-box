@@ -136,6 +136,7 @@ function alertBox(title, body, okText) {
   document.getElementById('dlgB').textContent = body;
   document.getElementById('dlgOk').textContent = okText || '好';
   document.getElementById('dlgCancel').style.display = 'none';
+  document.getElementById('dlgOk').onclick = function () { mask.classList.remove('on'); };
   mask.classList.add('on');
 }
 function askBox(title, body, onOk) {
@@ -287,9 +288,20 @@ function renderMe() {
   var pm = padMode() === 'stick' ? '摇杆' : '十字键';
   var e = LS.get(EARN_KEY, { day: '', n: 0 });
   if (e.day !== today()) e = { day: today(), n: 0 };
+  var a = curAcct();
   var html = '';
-  html += '<div class="panel"><h3>账号</h3><div class="row"><input id="nickIn" maxlength="10" placeholder="2-10 字昵称，只存本机"></div>' +
-          '<div class="note">昵称只存在这台设备；上榜时会把昵称、分数、游戏名发到全国榜。</div></div>';
+  html += '<div class="panel"><h3>账号</h3>';
+  if (a) {
+    html += '<div class="kv"><span>账号名</span><b>' + (a.nick || '未命名') + '</b></div>' +
+      '<div class="kv"><span>登录方式</span><b>' + (a.phone ? '手机 ' + maskPhone(a.phone) : '邮箱 ' + maskMail(a.email)) + '</b></div>' +
+      '<div class="bar"><button class="btn" id="meOut">退出登录</button></div>' +
+      '<div class="note">分数与金币跟着这个账号走；换账号会自动切回各自的数据。</div>';
+  } else {
+    html += '<div class="row"><input id="nickIn" maxlength="10" placeholder="游客昵称，2-10 字"></div>' +
+      '<div class="bar"><button class="btn pri" id="meLogin">登录</button><button class="btn" id="meReg">注册</button></div>' +
+      '<div class="note">免登录也能玩，登录后分数和金币才会跟账号绑定。</div>';
+  }
+  html += '</div>';
   html += '<div class="panel"><h3>金币</h3><div class="kv"><span>当前</span><b>🪙 ' + coin() + '</b></div>' +
           '<div class="kv"><span>今日已赚</span><b>' + e.n + ' / ' + DAILY_CAP + '</b></div>' +
           '<div class="kv"><span>每完成一局</span><b>+' + COIN_PER_GAME + '</b></div>' +
@@ -299,13 +311,18 @@ function renderMe() {
           '<div class="item" data-me="best"><i>📊</i>我的最高分<em>›</em></div>' +
           '<div class="item" data-me="fb"><i>💬</i>意见反馈<em>›</em></div>' +
           '<div class="item" data-me="pv"><i>🔒</i>隐私政策<em>›</em></div>' +
-          '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em id="padNow">十字键</em></div>' +
+          '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
+          (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 2 · 版本 2.0.0 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.4.5 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
+
   var ni = document.getElementById('nickIn');
-  ni.value = NICK;
-  ni.oninput = function () { setNick(ni.value.trim()); };
+  if (ni) { ni.value = NICK; ni.oninput = function () { setNick(ni.value.trim()); }; }
+  var lo = document.getElementById('meLogin'), ro = document.getElementById('meReg'), ou = document.getElementById('meOut');
+  if (lo) lo.onclick = function () { renderAuth('login'); };
+  if (ro) ro.onclick = function () { renderAuth('reg'); };
+  if (ou) ou.onclick = function () { if (curId()) doLogout(); else renderMe(); };
   Array.prototype.forEach.call(homeMain.querySelectorAll('[data-me]'), function (it) {
     it.onclick = function () {
       var k = it.getAttribute('data-me');
@@ -314,6 +331,7 @@ function renderMe() {
       else if (k === 'fb') openFeedback();
       else if (k === 'pv') showPrivacy();
       else if (k === 'pad') choosePad();
+      else if (k === 'admin') renderAdmin();
     };
   });
 }
@@ -364,11 +382,14 @@ function openFeedback() {
   document.getElementById('fbSend').onclick = function () {
     var t = document.getElementById('fbIn').value.trim();
     if (t.length < 4) { toast('多写几个字'); return; }
+    var local = LS.get('lb2_comp', []);
+    local.unshift({ nick: nick(), t: t, time: new Date().toISOString().slice(5, 16).replace('T', ' ') });
+    LS.set('lb2_comp', local.slice(0, 50));
     fetch(SB.url + '/rest/v1/scores', {
       method: 'POST', headers: sbHead({ 'Prefer': 'return=minimal' }),
       body: JSON.stringify({ nick: '投诉|' + nick(), game: t.slice(0, 300), sec: 0 })
     }).then(function () { toast('已发送，谢谢'); renderMe(); })
-      .catch(function () { toast('发送失败，检查网络'); });
+      .catch(function () { toast('已存到本机，联网后可见于管理台'); renderMe(); });
   };
 }
 
@@ -420,6 +441,324 @@ function noteBox(body, text) {
   body.appendChild(p);
   return p;
 }
+</script>
+<!-- ============ 账号系统 + 管理员 ============ -->
+<script>
+/* ---------- 常量 ---------- */
+var ACCT_KEY = 'lb2_accts', CUR_KEY = 'lb2_cur', ADMIN_FLAG = 'lb2_admin', CODE_KEY = 'lb2_code';
+var ADMIN_PHONE = '19167759707', ADMIN_KEY = 'ab123000';
+
+/* ---------- 数据快照（每个账号一套） ---------- */
+function allBests() {
+  var o = {};
+  for (var i = 0; i < localStorage.length; i++) {
+    var k = localStorage.key(i);
+    if (k && k.indexOf('lb2_best_') === 0) o[k.slice(9)] = LS.get(k, 0);
+  }
+  return o;
+}
+function snapshot() {
+  return { nick: NICK, coin: coin(), earn: LS.get(EARN_KEY, { day: '', n: 0 }), bests: allBests() };
+}
+function applySnapshot(d) {
+  d = d || {};
+  setNick(d.nick || '');
+  LS.set(COIN_KEY, d.coin || 0);
+  LS.set(EARN_KEY, d.earn || { day: today(), n: 0 });
+  Object.keys(allBests()).forEach(function (k) { localStorage.removeItem('lb2_best_' + k); });
+  var b = d.bests || {};
+  Object.keys(b).forEach(function (k) { LS.set('lb2_best_' + k, b[k]); });
+  paintCoin();
+}
+function accts() { return LS.get(ACCT_KEY, []); }
+function saveAccts(a) { LS.set(ACCT_KEY, a); }
+function curId() { return LS.get(CUR_KEY, ''); }
+function curAcct() { return accts().filter(function (a) { return a.id === curId(); })[0] || null; }
+function findAcct(q) {
+  q = (q || '').trim().toLowerCase();
+  if (!q) return null;
+  return accts().filter(function (a) {
+    return (a.nick || '').toLowerCase() === q || (a.phone || '') === q || (a.email || '').toLowerCase() === q;
+  })[0] || null;
+}
+function isAdmin() {
+  var a = curAcct();
+  return !!LS.get(ADMIN_FLAG, false) || (!!a && a.phone === ADMIN_PHONE);
+}
+function maskPhone(p) { return p ? p.slice(0, 3) + '****' + p.slice(7) : ''; }
+function maskMail(m) { if (!m) return ''; var s = m.split('@'); return s[0].slice(0, 2) + '***@' + s[1]; }
+
+/* ---------- 密码 ---------- */
+function hashPw(s) {
+  var h = 0, i;
+  for (i = 0; i < s.length; i++) { h = (h * 131 + s.charCodeAt(i)) >>> 0; }
+  return 'h' + h.toString(36) + s.length;
+}
+
+/* ---------- 登录 / 注册 / 登出 ---------- */
+function doLogin(acct) {
+  var a = accts();
+  a.forEach(function (x) { if (x.id === curId()) x.data = snapshot(); });
+  saveAccts(a);
+  LS.set(CUR_KEY, acct.id);
+  applySnapshot(acct.data);
+  LS.set(ADMIN_FLAG, acct.phone === ADMIN_PHONE);
+  toast('已登录：' + (acct.nick || acct.phone || acct.email));
+  renderMe();
+}
+
+function doLogout() {
+  var a = accts();
+  a.forEach(function (x) { if (x.id === curId()) x.data = snapshot(); });
+  saveAccts(a);
+  LS.set(CUR_KEY, '');
+  LS.set(ADMIN_FLAG, false);
+  applySnapshot({ nick: '', coin: 0, earn: { day: today(), n: 0 }, bests: {} });
+  toast('已退出，数据已保存在这台设备');
+  renderMe();
+}
+
+function newUid() { return 'u' + (Date.now() % 100000) + Math.floor(Math.random() * 900 + 100); }
+
+function doRegister(kind, v, pass, vm, code) {
+  if (kind === 'phone' && !/^1[0-9]{10}$/.test(v)) { toast('手机号格式不对'); return false; }
+  if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('邮箱格式不对'); return false; }
+  if (!pass || pass.length < 6) { toast('密码至少 6 位'); return false; }
+  if (code !== LS.get(CODE_KEY, '')) { toast('验证码不对'); return false; }
+  if (accts().filter(function (a) { return (a.phone && a.phone === (kind === 'phone' ? v : '')) || (a.email && a.email.toLowerCase() === (kind === 'email' ? v.toLowerCase() : '')); }).length) {
+    toast('这个号码已经注册过'); return false;
+  }
+  var nick = vm || (kind === 'phone' ? '玩家' + v.slice(-4) : v.split('@')[0]);
+  var d0 = snapshot(); d0.nick = nick;
+  var acct = { id: newUid(), nick: nick, phone: kind === 'phone' ? v : '', email: kind === 'email' ? v : '', pass: hashPw(pass), created: today(), data: d0 };
+  var a = accts(); a.push(acct); saveAccts(a);
+  LS.set(CODE_KEY, '');
+  doLogin(acct);
+  return true;
+}
+
+/* ---------- 验证码（本地生成，离线可用） ---------- */
+function sendCode(hint) {
+  var c = String(Math.floor(Math.random() * 9000) + 1000);
+  LS.set(CODE_KEY, c);
+  alertBox('验证码已生成', '本机没有短信通道，这一步是本地模拟。\n\n你的验证码：' + c + '\n\n' + (hint || '') + '\n（4 位数字，10 分钟内有效）', '填好了');
+}
+
+/* ---------- 页面：登录 / 注册 ---------- */
+function renderAuth(mode) {
+  view = 'auth';
+  var tab = mode === 'reg' ? 'reg' : 'login';
+  var html = '<div class="sec"><b>' + (tab === 'reg' ? '注册账号' : '登录账号') + '</b><span>账号只在本地保存，不实名</span></div>';
+  if (tab === 'reg') {
+    html += '<div class="panel"><div class="list">' +
+      '<div class="item" id="aKindP"><i>📱</i>用手机号注册<em>' + (AUTH_KIND === 'phone' ? '✓' : '') + '</em></div>' +
+      '<div class="item" id="aKindE"><i>✉️</i>用邮箱注册<em>' + (AUTH_KIND === 'email' ? '✓' : '') + '</em></div></div>' +
+      '<div class="row" style="margin-top:10px"><input id="aId" placeholder="' + (AUTH_KIND === 'phone' ? '11 位手机号' : '邮箱地址') + '"></div>' +
+      '<div class="row" style="margin-top:8px"><input id="aCode" placeholder="验证码"><button class="btn" id="aSend">获取</button></div>' +
+      '<div class="row" style="margin-top:8px"><input id="aPw" type="password" placeholder="密码（≥6 位）"></div>' +
+      '<div class="row" style="margin-top:8px"><input id="aNick" maxlength="10" placeholder="账号名（2-10 字，可留空）"></div>' +
+      '<div class="bar"><button class="btn pri" id="aDo">注册并登录</button><button class="btn" id="aBack">返回</button></div>' +
+      '<div class="note">注册只需手机号或邮箱二选一，不需要身份证、不做人脸。</div></div>';
+  } else {
+    html += '<div class="panel"><div class="row"><input id="aUser" placeholder="账号名 / 手机号 / 邮箱"></div>' +
+      '<div class="row" style="margin-top:8px"><input id="aPw" type="password" placeholder="密码"><button class="btn" id="aForgot">忘记密码</button></div>' +
+      '<div class="bar"><button class="btn pri" id="aDo">登录</button><button class="btn" id="aReg">注册</button></div>' +
+      '<div class="note">免登录也能玩，登录只是让分数和金币跟着账号走。</div></div>';
+  }
+  homeMain.innerHTML = html;
+
+  if (tab === 'reg') {
+    document.getElementById('aKindP').onclick = function () { AUTH_KIND = 'phone'; renderAuth('reg'); };
+    document.getElementById('aKindE').onclick = function () { AUTH_KIND = 'email'; renderAuth('reg'); };
+    document.getElementById('aSend').onclick = function () { sendCode('验证码用于注册。'); };
+    document.getElementById('aDo').onclick = function () {
+      doRegister(AUTH_KIND, document.getElementById('aId').value.trim(),
+        document.getElementById('aPw').value, document.getElementById('aNick').value.trim(),
+        document.getElementById('aCode').value.trim());
+    };
+  } else {
+    document.getElementById('aDo').onclick = function () {
+      var q = document.getElementById('aUser').value, p = document.getElementById('aPw').value;
+      var acct = findAcct(q);
+      if (!acct) { toast('没有这个账号，先注册'); return; }
+      if (acct.pass !== hashPw(p)) { toast('密码不对'); return; }
+      doLogin(acct);
+    };
+    document.getElementById('aReg').onclick = function () { renderAuth('reg'); };
+    document.getElementById('aForgot').onclick = resetFlow;
+  }
+  var ab = document.getElementById('aBack');
+  if (ab) ab.onclick = renderMe;
+}
+
+var AUTH_KIND = 'phone';
+
+/* ---------- 忘记密码 ---------- */
+function resetFlow() {
+  homeMain.innerHTML = '<div class="sec"><b>忘记密码</b><span>验证后可直接设新密码</span></div>' +
+    '<div class="panel"><div class="row"><input id="rUser" placeholder="手机号 / 邮箱 / 账号名"></div>' +
+    '<div class="row" style="margin-top:8px"><input id="rCode" placeholder="验证码"><button class="btn" id="rSend">获取</button></div>' +
+    '<div class="row" style="margin-top:8px"><input id="rPw" type="password" placeholder="新密码（≥6 位）"></div>' +
+    '<div class="bar"><button class="btn pri" id="rDo">重置并登录</button><button class="btn" id="rBack">返回</button></div>' +
+    '<div class="note">输入的信息没注册过，会直接按这个号码给你注册一个新账号。</div></div>';
+  document.getElementById('rSend').onclick = function () {
+    var q = document.getElementById('rUser').value.trim();
+    if (!q) { toast('先填手机号或邮箱'); return; }
+    sendCode('这一步用于找回或注册。');
+  };
+  document.getElementById('rBack').onclick = function () { renderAuth('login'); };
+  document.getElementById('rDo').onclick = function () {
+    var q = document.getElementById('rUser').value.trim();
+    var pw = document.getElementById('rPw').value;
+    var code = document.getElementById('rCode').value.trim();
+    if (pw.length < 6) { toast('密码至少 6 位'); return; }
+    if (code !== LS.get(CODE_KEY, '')) { toast('验证码不对'); return; }
+    var acct = findAcct(q);
+    if (acct) {
+      var a = accts();
+      a.forEach(function (x) { if (x.id === acct.id) x.pass = hashPw(pw); });
+      saveAccts(a); LS.set(CODE_KEY, ''); doLogin(acct);
+    } else {
+      var kind = /^1[0-9]{10}$/.test(q) ? 'phone' : 'email';
+      doRegister(kind, q, pw, '', code);
+    }
+  };
+}
+
+/* ---------- 管理员门 ---------- */
+var GATE_TAPS = 0, GATE_T = 0, GATE_HOLD = false, _holdTimer = null;
+
+function openAdminGate() {
+  if (isAdmin()) { renderAdmin(); return; }
+  homeMain.innerHTML = '<div class="sec"><b>管理员验证</b><span>特殊权限，仅限本人</span></div>' +
+    '<div class="panel"><div class="row"><input id="gPhone" placeholder="绑定手机号" inputmode="numeric"></div>' +
+    '<div class="row" style="margin-top:8px"><input id="gKey" placeholder="管理密钥"></div>' +
+    '<div class="bar"><button class="btn pri" id="gOk">验证</button><button class="btn" id="gNo">取消</button></div>' +
+    '<div class="note">验证通过后，这个账号永久拥有管理员权限。</div></div>';
+  document.getElementById('gNo').onclick = renderMe;
+  document.getElementById('gOk').onclick = function () {
+    var p = document.getElementById('gPhone').value.trim(), k = document.getElementById('gKey').value.trim();
+    if (p === ADMIN_PHONE && k === ADMIN_KEY) {
+      LS.set(ADMIN_FLAG, true);
+      var a = curAcct();
+      if (a && a.phone !== ADMIN_PHONE) a.isAdmin = true, saveAccts(accts());
+      toast('管理员已开启');
+      renderAdmin();
+    } else { toast('手机号或密钥不对'); }
+  };
+}
+
+/* ---------- 管理员面板 ---------- */
+function renderAdmin() {
+  view = 'admin';
+  var a = accts();
+  var html = '<div class="sec"><b>管理员</b><span>仅本机数据</span></div>';
+  html += '<div class="panel"><h3>数据概览</h3>' +
+    '<div class="kv"><span>平台用户</span><b>' + a.length + ' 人</span></div>' +
+    '<div class="kv"><span>本机昵称</span><b>' + (nick()) + '</b></div></div>';
+  html += '<div class="panel"><div class="list">' +
+    '<div class="item" id="adUser"><i>👥</i>平台用户<em>' + a.length + ' ›</em></div>' +
+    '<div class="item" id="adComp"><i>📮</i>投诉与投诉人<em>›</em></div>' +
+    '<div class="item" id="adClear"><i>🧹</i>清除某个玩家数据<em>›</em></div>' +
+    '<div class="item" id="adBack"><i>↩️</i>退出管理员</div></div></div>';
+  html += '<div class="note">清除数据只删「账号 + 金币 + 最高分」，投诉记录不会被删除。</div>';
+  homeMain.innerHTML = html;
+  document.getElementById('adUser').onclick = renderAdminUsers;
+  document.getElementById('adComp').onclick = renderAdminComps;
+  document.getElementById('adClear').onclick = renderAdminClear;
+  document.getElementById('adBack').onclick = function () { LS.set(ADMIN_FLAG, false); renderMe(); };
+}
+
+function renderAdminUsers() {
+  var a = accts(), html = '<div class="sec"><b>平台用户</b><span>' + a.length + ' 个账号</span></div><div class="panel">';
+  if (!a.length) html += '<div class="note">还没有注册用户。</div>';
+  a.forEach(function (u) {
+    var played = Object.keys((u.data && u.data.bests) || {}).length;
+    html += '<div class="kv"><span>' + (u.nick || '未命名') + '<br><font size="1" color="#9a8fae">' +
+      (u.phone ? maskPhone(u.phone) : maskMail(u.email)) + ' · 注册 ' + (u.created || '-') + '</font></span>' +
+      '<b>🪙' + ((u.data && u.data.coin) || 0) + '<br><font size="1" color="#9a8fae">' + played + ' 款有分</font></b></div>';
+  });
+  html += '</div><div class="bar"><button class="btn" id="auBack">返回</button></div>';
+  homeMain.innerHTML = html;
+  document.getElementById('auBack').onclick = renderAdmin;
+}
+
+function renderAdminComps() {
+  var html = '<div class="sec"><b>投诉与投诉人</b><span>云端 + 本机</span></div><div class="panel"><div id="cpList" class="note">读取中…</div></div>' +
+    '<div class="bar"><button class="btn" id="cpBack">返回</button></div>';
+  homeMain.innerHTML = html;
+  document.getElementById('cpBack').onclick = renderAdmin;
+  var local = LS.get('lb2_comp', []);
+  var box = document.getElementById('cpList');
+  function paint(list) {
+    if (!list.length) { box.innerHTML = '暂无投诉。'; return; }
+    var h = '';
+    list.forEach(function (c) {
+      h += '<div class="kv" style="align-items:flex-start"><span><b>' + (c.nick || '匿名') + '</b><br><font size="1" color="#6d6382">' +
+        (c.t || '').slice(0, 200) + '</font></span><b>' + (c.time || '') + '</b></div>';
+    });
+    box.innerHTML = h;
+  }
+  paint(local);
+  fetch(SB.url + "/rest/v1/scores?nick=like.投诉%7C*&select=nick,game,created_at&order=created_at.desc&limit=30", { headers: sbHead() })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      if (!rows || !rows.length) return;
+      paint(rows.map(function (r) {
+        return { nick: (r.nick || '').replace('投诉|', ''), t: r.game, time: (r.created_at || '').slice(5, 16).replace('T', ' ') };
+      }));
+    })
+    .catch(function () {});
+}
+
+function renderAdminClear() {
+  var a = accts(), html = '<div class="sec"><b>清除玩家数据</b><span>不可恢复</span></div><div class="panel">';
+  if (!a.length) html += '<div class="note">没有可清除的账号。</div>';
+  a.forEach(function (u) {
+    html += '<div class="kv"><span>' + (u.nick || '未命名') + '<br><font size="1" color="#9a8fae">' +
+      (u.phone ? maskPhone(u.phone) : maskMail(u.email)) + '</font></span>' +
+      '<b><button class="btn" data-del="' + u.id + '" style="padding:6px 12px;font-size:12px">清除</button></b></div>';
+  });
+  html += '</div><div class="note">清除后该玩家旧账号消失，最高分和金币一起清空，只能重新注册。</div>' +
+    '<div class="bar"><button class="btn" id="acBack">返回</button></div>';
+  homeMain.innerHTML = html;
+  document.getElementById('acBack').onclick = renderAdmin;
+  Array.prototype.forEach.call(homeMain.querySelectorAll('[data-del]'), function (b) {
+    b.onclick = function () {
+      var id = b.getAttribute('data-del');
+      var target = accts().filter(function (x) { return x.id === id; })[0];
+      askBox('确认清除？', '账号「' + ((target && target.nick) || id) + '」的金币、最高分、昵称会全部删除，之后只能重新注册。投诉记录不删。', function () {
+        var rest = accts().filter(function (x) { return x.id !== id; });
+        saveAccts(rest);
+        if (id === curId()) { LS.set(CUR_KEY, ''); applySnapshot({}); }
+        toast('已清除');
+        renderAdminClear();
+      });
+    };
+  });
+}
+
+/* ---------- 覆盖「我的」点击：10 下 + 长按 5 秒 ---------- */
+tabMe.addEventListener('pointerdown', function () {
+  clearTimeout(_holdTimer);
+  _holdTimer = setTimeout(function () {
+    GATE_HOLD = true;
+    toast('长按达成（1/2）：再点「我的」10 下');
+  }, 5000);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+  tabMe.addEventListener(ev, function () { clearTimeout(_holdTimer); });
+});
+
+tabMe.onclick = function () {
+  if (view !== 'me') { renderMe(); return; }
+  var now = Date.now();
+  if (now - GATE_T > 8000) GATE_TAPS = 0;
+  GATE_T = now;
+  GATE_TAPS++;
+  if (GATE_TAPS === 10) toast('点击达成（2/2）');
+  if (GATE_TAPS >= 10 && GATE_HOLD) { GATE_TAPS = 0; openAdminGate(); }
+};
 </script>
 <script>
 /* ============ 棋类：五子棋 ============ */
