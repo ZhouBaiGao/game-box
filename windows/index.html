@@ -314,7 +314,7 @@ function renderMe() {
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.4.5 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.4.6 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -322,7 +322,7 @@ function renderMe() {
   var lo = document.getElementById('meLogin'), ro = document.getElementById('meReg'), ou = document.getElementById('meOut');
   if (lo) lo.onclick = function () { renderAuth('login'); };
   if (ro) ro.onclick = function () { renderAuth('reg'); };
-  if (ou) ou.onclick = function () { if (curId()) doLogout(); else renderMe(); };
+  if (ou) ou.onclick = function () { if (curId()) { doLogout(); forceAuth('login'); } else forceAuth('reg'); };
   Array.prototype.forEach.call(homeMain.querySelectorAll('[data-me]'), function (it) {
     it.onclick = function () {
       var k = it.getAttribute('data-me');
@@ -504,7 +504,8 @@ function doLogin(acct) {
   applySnapshot(acct.data);
   LS.set(ADMIN_FLAG, acct.phone === ADMIN_PHONE);
   toast('已登录：' + (acct.nick || acct.phone || acct.email));
-  renderMe();
+  if (FORCE_AUTH) { endForceAuth(); renderHome(); }
+  else renderMe();
 }
 
 function doLogout() {
@@ -520,17 +521,18 @@ function doLogout() {
 
 function newUid() { return 'u' + (Date.now() % 100000) + Math.floor(Math.random() * 900 + 100); }
 
-function doRegister(kind, v, pass, vm, code) {
-  if (kind === 'phone' && !/^1[0-9]{10}$/.test(v)) { toast('手机号格式不对'); return false; }
-  if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('邮箱格式不对'); return false; }
+function doRegister(phone, email, pass, nick, code) {
+  if (!/^1[0-9]{10}$/.test(phone || '')) { toast('手机号要 11 位'); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '')) { toast('邮箱格式不对'); return false; }
   if (!pass || pass.length < 6) { toast('密码至少 6 位'); return false; }
   if (code !== LS.get(CODE_KEY, '')) { toast('验证码不对'); return false; }
-  if (accts().filter(function (a) { return (a.phone && a.phone === (kind === 'phone' ? v : '')) || (a.email && a.email.toLowerCase() === (kind === 'email' ? v.toLowerCase() : '')); }).length) {
-    toast('这个号码已经注册过'); return false;
-  }
-  var nick = vm || (kind === 'phone' ? '玩家' + v.slice(-4) : v.split('@')[0]);
-  var d0 = snapshot(); d0.nick = nick;
-  var acct = { id: newUid(), nick: nick, phone: kind === 'phone' ? v : '', email: kind === 'email' ? v : '', pass: hashPw(pass), created: today(), data: d0 };
+  var dup = accts().some(function (a) {
+    return (a.phone && a.phone === phone) || (a.email && a.email.toLowerCase() === email.toLowerCase());
+  });
+  if (dup) { toast('手机号或邮箱已注册，直接登录'); return false; }
+  var nm = (nick || '').trim() || ('玩家' + phone.slice(-4));
+  var d0 = snapshot(); d0.nick = nm;
+  var acct = { id: newUid(), nick: nm, phone: phone, email: email, pass: hashPw(pass), created: today(), data: d0 };
   var a = accts(); a.push(acct); saveAccts(a);
   LS.set(CODE_KEY, '');
   doLogin(acct);
@@ -550,15 +552,14 @@ function renderAuth(mode) {
   var tab = mode === 'reg' ? 'reg' : 'login';
   var html = '<div class="sec"><b>' + (tab === 'reg' ? '注册账号' : '登录账号') + '</b><span>账号只在本地保存，不实名</span></div>';
   if (tab === 'reg') {
-    html += '<div class="panel"><div class="list">' +
-      '<div class="item" id="aKindP"><i>📱</i>用手机号注册<em>' + (AUTH_KIND === 'phone' ? '✓' : '') + '</em></div>' +
-      '<div class="item" id="aKindE"><i>✉️</i>用邮箱注册<em>' + (AUTH_KIND === 'email' ? '✓' : '') + '</em></div></div>' +
-      '<div class="row" style="margin-top:10px"><input id="aId" placeholder="' + (AUTH_KIND === 'phone' ? '11 位手机号' : '邮箱地址') + '"></div>' +
+    html += '<div class="panel">' +
+      '<div class="row"><input id="aPhone" inputmode="numeric" placeholder="手机号（11 位）"></div>' +
+      '<div class="row" style="margin-top:8px"><input id="aMail" placeholder="电子邮箱"></div>' +
       '<div class="row" style="margin-top:8px"><input id="aCode" placeholder="验证码"><button class="btn" id="aSend">获取</button></div>' +
       '<div class="row" style="margin-top:8px"><input id="aPw" type="password" placeholder="密码（≥6 位）"></div>' +
       '<div class="row" style="margin-top:8px"><input id="aNick" maxlength="10" placeholder="账号名（2-10 字，可留空）"></div>' +
-      '<div class="bar"><button class="btn pri" id="aDo">注册并登录</button><button class="btn" id="aBack">返回</button></div>' +
-      '<div class="note">注册只需手机号或邮箱二选一，不需要身份证、不做人脸。</div></div>';
+      '<div class="bar"><button class="btn pri" id="aDo">注册并进入</button><button class="btn" id="aBack">已有账号</button></div>' +
+      '<div class="note">手机号和邮箱都要填，用于找回密码。不实名、不绑定身份证。</div></div>';
   } else {
     html += '<div class="panel"><div class="row"><input id="aUser" placeholder="账号名 / 手机号 / 邮箱"></div>' +
       '<div class="row" style="margin-top:8px"><input id="aPw" type="password" placeholder="密码"><button class="btn" id="aForgot">忘记密码</button></div>' +
@@ -568,11 +569,9 @@ function renderAuth(mode) {
   homeMain.innerHTML = html;
 
   if (tab === 'reg') {
-    document.getElementById('aKindP').onclick = function () { AUTH_KIND = 'phone'; renderAuth('reg'); };
-    document.getElementById('aKindE').onclick = function () { AUTH_KIND = 'email'; renderAuth('reg'); };
     document.getElementById('aSend').onclick = function () { sendCode('验证码用于注册。'); };
     document.getElementById('aDo').onclick = function () {
-      doRegister(AUTH_KIND, document.getElementById('aId').value.trim(),
+      doRegister(document.getElementById('aPhone').value.trim(), document.getElementById('aMail').value.trim(),
         document.getElementById('aPw').value, document.getElementById('aNick').value.trim(),
         document.getElementById('aCode').value.trim());
     };
@@ -619,8 +618,8 @@ function resetFlow() {
       a.forEach(function (x) { if (x.id === acct.id) x.pass = hashPw(pw); });
       saveAccts(a); LS.set(CODE_KEY, ''); doLogin(acct);
     } else {
-      var kind = /^1[0-9]{10}$/.test(q) ? 'phone' : 'email';
-      doRegister(kind, q, pw, '', code);
+      toast('这个号码还没注册，请到注册页填写手机号和邮箱');
+      renderAuth('reg');
     }
   };
 }
@@ -736,6 +735,23 @@ function renderAdminClear() {
       });
     };
   });
+}
+
+/* ---------- 首次进入强制注册 ---------- */
+var FORCE_AUTH = false;
+
+function forceAuth(mode) {
+  FORCE_AUTH = true;
+  var tabs = document.querySelector('.tabs');
+  if (tabs) tabs.style.display = 'none';
+  renderAuth(mode || 'reg');
+}
+
+function endForceAuth() {
+  if (!FORCE_AUTH) return;
+  FORCE_AUTH = false;
+  var tabs = document.querySelector('.tabs');
+  if (tabs) tabs.style.display = '';
 }
 
 /* ---------- 覆盖「我的」点击：10 下 + 长按 5 秒 ---------- */
@@ -2437,28 +2453,9 @@ paintCoin();
 document.getElementById('hdNick').textContent = nick();
 renderHome();
 
-/* 首次进入：起名（自定义弹层，不用原生 prompt） */
-if (!NICK) {
-  setTimeout(function () {
-    var ov = document.createElement('div');
-    ov.className = 'mask on';
-    ov.innerHTML = '<div class="dlg"><h2>起个名字</h2><p>2-10 个字，上全国榜时显示。只存在这台设备，随时能改。</p>' +
-      '<div class="row" style="margin-top:10px"><input id="nameIn" maxlength="10" placeholder="比如 阿豆"></div>' +
-      '<div class="bar"><button class="btn ghost" id="nameSkip">以后再起</button><button class="btn pri" id="nameOk">就叫这个</button></div></div>';
-    document.body.appendChild(ov);
-    var inp = ov.querySelector('#nameIn');
-    inp.focus();
-    function ok() {
-      var v = (inp.value || '').trim();
-      if (v.length < 2) { toast('至少 2 个字'); return; }
-      setNick(v.slice(0, 10));
-      ov.remove();
-      if (view === 'home') renderHome(); else renderMe();
-    }
-    ov.querySelector('#nameOk').onclick = ok;
-    ov.querySelector('#nameSkip').onclick = function () { ov.remove(); };
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') ok(); });
-  }, 400);
+/* 首次进入：必须先注册/登录（手机号 + 邮箱） */
+if (!curId()) {
+  setTimeout(function () { forceAuth('reg'); }, 200);
 }
 </script>
 </body>
