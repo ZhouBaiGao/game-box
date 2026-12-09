@@ -1,0 +1,12 @@
+{
+  "name": "lewan-box",
+  "version": "1.4.4",
+  "description": "乐玩游戏盒 桌面版",
+  "main": "main.js",
+  "author": "ZhouBaiGao",
+  "license": "MIT",
+  "dependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^22.3.3"
+  }
+}

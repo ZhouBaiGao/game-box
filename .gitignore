@@ -18,3 +18,6 @@ keystore.properties
 .idea/
 .vscode/
 *.log
+windows/node_modules/
+windows/dist/
+dist/
