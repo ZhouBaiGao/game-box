@@ -2,7 +2,7 @@
 
 一个**单文件、离线、免登录、无广告**的游戏合集。网页版、APK、Windows 桌面版共用同一套代码，核心就是一个自包含的 `index.html`。
 
-- 当前版本：**1.0.30**
+- 当前版本：**1.0.31**
 - 包名：`com.doubao.gamebox`
 - minSdk 21 / targetSdk 33
 - 网页源码约 110 KB，APK 约 173 KB

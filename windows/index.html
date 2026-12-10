@@ -354,7 +354,7 @@ function renderMe() {
           '<div class="item" data-me="pad"><i>🕹️</i>控制方式<em>' + pm + '</em></div>' +
           (isAdmin() ? '<div class="item" data-me="admin"><i>🛡️</i>管理员面板<em>›</em></div>' : '') +
           '</div></div>';
-  html += '<div class="note">乐玩游戏盒 · 版本 1.0.30 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
+  html += '<div class="note">乐玩游戏盒 · 版本 1.0.31 · 单文件离线版<br>不申请通讯录、位置、相机等任何权限。</div>';
   homeMain.innerHTML = html;
 
   var ni = document.getElementById('nickIn');
@@ -538,7 +538,19 @@ function noteBox(body, text) {
 <script>
 /* ---------- 常量 ---------- */
 var ACCT_KEY = 'lb2_accts', CUR_KEY = 'lb2_cur', ADMIN_FLAG = 'lb2_admin', CODE_KEY = 'lb2_code';
-var ADMIN_PHONE = '19167759707', ADMIN_KEY = 'ab123000';
+/* 只存校验指纹，不存手机号与密钥原文（原文一旦进仓库就等于公开） */
+var ADMIN_UID_H = '160de591', ADMIN_GATE_H = '6bcdf9ca';
+function imul(a, b) {
+  if (Math.imul) return Math.imul(a, b);
+  var ah = (a >>> 16) & 0xffff, al = a & 0xffff, bh = (b >>> 16) & 0xffff, bl = b & 0xffff;
+  return ((al * bl) + (((ah * bl + al * bh) << 16) >>> 0)) | 0;
+}
+function hh(s) {
+  var h = 2166136261 >>> 0;
+  for (var i = 0; i < s.length; i++) { h = (imul(h ^ s.charCodeAt(i), 16777619)) >>> 0; }
+  h ^= h >>> 13; h = imul(h, -2048144789) >>> 0; h ^= h >>> 16;
+  return ('0000000' + h.toString(16)).slice(-8);
+}
 
 /* ---------- 数据快照（每个账号一套） ---------- */
 function allBests() {
@@ -575,7 +587,7 @@ function findAcct(q) {
 }
 function isAdmin() {
   var a = curAcct();
-  return !!LS.get(ADMIN_FLAG, false) || (!!a && a.phone === ADMIN_PHONE);
+  return !!LS.get(ADMIN_FLAG, false) || (!!a && !!a.phone && hh('u' + a.phone) === ADMIN_UID_H);
 }
 function maskPhone(p) { return p ? p.slice(0, 3) + '****' + p.slice(7) : ''; }
 function maskMail(m) { if (!m) return ''; var s = m.split('@'); return s[0].slice(0, 2) + '***@' + s[1]; }
@@ -594,7 +606,7 @@ function doLogin(acct) {
   saveAccts(a);
   LS.set(CUR_KEY, acct.id);
   applySnapshot(acct.data);
-  LS.set(ADMIN_FLAG, acct.phone === ADMIN_PHONE);
+  LS.set(ADMIN_FLAG, !!acct.phone && hh('u' + acct.phone) === ADMIN_UID_H);
   toast('已登录：' + (acct.nick || acct.phone || acct.email));
   if (FORCE_AUTH) { endForceAuth(); renderHome(); }
   else renderMe();
@@ -728,10 +740,8 @@ function openAdminGate() {
   document.getElementById('gNo').onclick = renderMe;
   document.getElementById('gOk').onclick = function () {
     var p = document.getElementById('gPhone').value.trim(), k = document.getElementById('gKey').value.trim();
-    if (p === ADMIN_PHONE && k === ADMIN_KEY) {
+    if (!!p && !!k && hh(p + '|' + k) === ADMIN_GATE_H) {
       LS.set(ADMIN_FLAG, true);
-      var a = curAcct();
-      if (a && a.phone !== ADMIN_PHONE) a.isAdmin = true, saveAccts(accts());
       toast('管理员已开启');
       renderAdmin();
     } else { toast('手机号或密钥不对'); }
