@@ -29,8 +29,14 @@ cp "$ROOT/index.html" "$OUT/assets/game.html"
 
 # 2. 编译并链接资源
 "$BT/aapt2" compile --dir "$HERE/res" -o "$WORK/res.zip"
+# aapt2 的 --version-code/--version-name 会被清单里的写死值覆盖，所以先按环境变量生成一份临时清单
+VC="${VERSION_CODE:-24}"; VN="${VERSION_NAME:-1.4.3}"
+sed -e "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"$VC\"/" \
+    -e "s/android:versionName=\"[^\"]*\"/android:versionName=\"$VN\"/" \
+    "$HERE/AndroidManifest.xml" > "$WORK/AndroidManifest.xml"
+
 "$BT/aapt2" link -o "$WORK/base.apk" -I "$AJ" \
-  --manifest "$HERE/AndroidManifest.xml" \
+  --manifest "$WORK/AndroidManifest.xml" \
   -A "$OUT/assets" \
   --min-sdk-version 21 --target-sdk-version 33 \
   --version-code "${VERSION_CODE:-24}" --version-name "${VERSION_NAME:-1.4.3}" \
